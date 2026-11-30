@@ -27,10 +27,11 @@ This document specifies the simulation engine, every mechanic and constant, the 
 
 ## 1. Architecture
 
-- **One file**: `index.html`, containing the [CSS](#g-html) (lines 11–552), the markup for all screens (554–932) and the script (934–2523). It has no dependencies, build step or server. The only external resource is Google Fonts, which have system fallbacks.
-- **Screens** are `div.screen`s. Exactly one has `.active` at a time (`showScreen`, line 2469): `screen-briefing`, `screen-command`, `screen-event`, `screen-report`, `screen-debrief`, `screen-scorecard`.
+- **One file**: `index.html`, containing the [CSS](#g-html) (lines 11–554), the markup for all screens (556–939) and the script (940–2710). It has no dependencies, build step or server. The only external resource is Google Fonts, which have system fallbacks.
+- **Screens** are `div.screen`s. Exactly one has `.active` at a time (`showScreen`, line 2651): `screen-briefing`, `screen-command`, `screen-event`, `screen-report`, `screen-debrief`, `screen-scorecard`.
 - **[Global state](#g-global-state)**: `G` (the current game, built by `init()`), `SETUP` (scenario, difficulty and [lobby](#g-lobby) count chosen on the briefing), plus the display flags `CLASSMODE`, `DEBATEVIEW` and `SHOWSCORES`.
-- **Pure core**: `computeStep(comp, econ, sat, week, d, sc, mods)` (line 1297) has no [side effects](#g-side-effect) and does not touch the [DOM](#g-dom). Gameplay (`advanceWeek`), forecasting (`updateForecast`) and the [reference strategies](#g-reference-strategy) (`runStrategy`) all call it, so all three use exactly the same dynamics.
+- **Pure core**: `computeStep(comp, econ, sat, week, d, sc, mods)` (line 1402) has no [side effects](#g-side-effect) and does not touch the [DOM](#g-dom). Gameplay (`advanceWeek`), forecasting (`updateForecast`) and the [reference strategies](#g-reference-strategy) (`runStrategy`) all call it, so all three use exactly the same dynamics.
+- **Pure game loop**: `newGame`, `beginWeek`, `pickEvent`, `openEvent`, `applyEventOption`, `decisionCost` and `stepGame` hold every state change of a played week without touching the [DOM](#g-dom). The page's handlers (`init`, `enterWeek`, `showEventModal`, `chooseEventOption`, `advanceWeek`, `getDecisions`) wrap them, and `tools/calibrate.js` calls them directly, so the [calibration](#g-calibration) harness plays exactly the game the page plays.
 - **The [DOM](#g-dom) holds the decision state**: slider and toggle values are read back from the [DOM](#g-dom) by `getDecisions()` every time they are needed. Tiered policies and vaccine priority are kept in `G` (`G.lock`, `G.shield`, `G.finance`, `G.vaxPriority`). Neither is reset between weeks, so the plan persists.
 - **Persistence**: only `localStorage['outbreak-mode']` (`solo` | `class`). Game state is not saved.
 
@@ -42,11 +43,12 @@ This document specifies the simulation engine, every mechanic and constant, the 
 | CLASSROOM [LOBBY](#g-lobby) SCORING | `LOBBY_CAL`, [`LOBBIES`](#g-lobby), [`logIndex`](#g-logindex), `gradeOf`, `computeLobbyScores` |
 | [SEEDED](#g-seed) [RNG](#g-rng) | `makeRng` ([mulberry32](#g-mulberry32)) |
 | EVENT LIBRARY | `baseMods`, `EVENTS` |
-| STATE | `scenarioParams`, `freshComp`, `totals`, `buildEventSchedule`, `init` |
+| STATE | `scenarioParams`, `freshComp`, `totals`, `buildEventSchedule`, `init`, `newGame` |
 | CORE MODEL | `computeStep` |
+| GAME LOOP (pure) | `decisionCost`, `beginWeek`, `pickEvent`, `openEvent`, `applyEventOption`, `stepGame` |
 | DECISIONS | `getDecisions` |
 | BUDGET + FORECAST | `onSlide`, `updateForecast` |
-| ADVANCE WEEK / REPORT / EVENTS | `advanceWeek`, `buildReport`, `afterReport`, `pickEvent`, `enterWeek`, `showEventModal`, `chooseEventOption` |
+| ADVANCE WEEK / REPORT / EVENTS | `advanceWeek`, `buildReport`, `afterReport`, `enterWeek`, `showEventModal`, `chooseEventOption` |
 | PANELS | `showCommand`, `updateStatsPanel`, `updateTicker`, `ADVISORS` |
 | CHARTS | `setupCanvas`, `drawEpiChart`, `drawReffChart`, `drawEconSatChart`, `drawSeirChart`, `drawCompareChart` |
 | DEBRIEF / SCORECARD / EXPORTS | `runStrategy`, `REF_STRATS`, `buildDebrief`, `buildScorecard`, `runRecord`, `exportCSV`, `exportJSON`, `copyScorecard` |
@@ -327,12 +329,12 @@ Across 4,000 random 12-week policies (4 scenarios × Standard/Hard × 500), chan
 
 ## 5. Decisions and costing
 
-`getDecisions()` (line 1408) reads:
+`getDecisions()` (line 1603) reads:
 - the sliders `r-perm … r-comms` (integers 0–5); `vax` is forced to 0 if `G.week < sc.vaxWeek`;
 - the toggles `p-masks`, `p-schools`, `p-travel`;
 - `G.lock`, `G.shield`, `G.finance`, `G.vaxPriority`.
 
-From these it computes:
+From these, `decisionCost(d)` computes:
 
 ```
 resCost = Σ level_k · RES_COST[k]
@@ -349,7 +351,7 @@ Available budget = `G.budget + G.eventMods.bonusBudget`. After a week runs, the 
 
 ## 6. Forecasting engine
 
-`updateForecast(d)` (line 1473).
+`updateForecast(d)` (line 1663).
 
 ### Gating
 - `funded = G.lastEpi` (the level committed in the previous completed week). `pending = d.epi` (the live slider).
@@ -394,13 +396,13 @@ baseMods() = { r0Delta:0, ifrMult:1, lockEffMult:1, complyMult:1, capMult:1,
 
 `enterWeek` resets `G.eventMods` to `baseMods()` and `G.eventCost` to 0, then adds any [banked](#g-bank) vaccine doses (§4.6). An event response's `apply(m)` changes `G.eventMods`, and its `cost` sets `G.eventCost`. **All event effects last one week**, and the event text says so: the [variant](#g-variant) card describes a "one-week surge", and the burnout and misinformation cards state the effect "this week" and no longer claim that staffing or communications reduce them, since neither is modelled.
 
-### 7.2 Scheduling (`buildEventSchedule`, line 1246)
+### 7.2 Scheduling (`buildEventSchedule`, line 1345)
 Uses the [seeded](#g-seed) [RNG](#g-rng):
 1. A **[variant](#g-variant)** is placed in week `3 + floor(rng·3)`, which is week 3, 4 or 5.
 2. Further events, up to `df.events` in total, are placed in distinct weeks chosen uniformly from `[3..11]`. Each event type is drawn uniformly from the pool `['variant','fatigue','misinfo','erosion','aid','vaxboost']`. For `storm`, a second `'variant'` entry is added at the front, giving 2/7 odds per draw. There is a guard of 100 iterations.
 3. The same event type can occur more than once. Weeks 1, 2 and 12 never hold a [scheduled event](#g-scheduled-event). (The code comment says "weeks 2..11"; the candidate list actually starts at 3.)
 
-### 7.3 Triggered events (`pickEvent`, line 1646)
+### 7.3 Triggered events (`pickEvent`, line 1548)
 These are evaluated in `enterWeek` only if the week has no [scheduled event](#g-scheduled-event) and `G.week − G.lastCondWeek ≥ 2`. The conditions use `last = G.history[-1]` (the week just completed) and its `dec`. They are checked in this order, and the first match fires:
 
 | Event | Condition |
@@ -467,7 +469,7 @@ afterReport()                                   (CONTINUE)
 
 ## 9. Debrief scoring and reference strategies
 
-### Composite (`buildDebrief`, line 2128)
+### Composite (`buildDebrief`, line 2302)
 
 ```
 deathScore = max(0, 100 − totalDeaths/100)
@@ -512,17 +514,17 @@ In a "do nothing" run the economy reaches 0 because of deaths (−newDeaths/90),
 
 ## 10. Lobby scoring (Class Scorecard)
 
-`computeLobbyScores()` (line 1040). Here `wk` is the set of history records with week > 0, and `cal = LOBBY_CAL[difficulty]`, falling back to `hard`.
+`computeLobbyScores()` (line 1076). Here `wk` is the set of history records with week > 0, and `cal = LOBBY_CAL[difficulty]`, falling back to `hard`.
 
 ### Calibration table
 
-| Difficulty | `vd` (vulnerable deaths best/worst) | `util` ([peak](#g-peak) % best/worst) | `effK` | `bands` (A+, A, B, C, D) |
-|---|---|---|---|---|
-| standard | 30 / 12,000 | 25 / 800 | 0.85 | 90, 78, 62, 46, 30 |
-| hard | 40 / 20,000 | 60 / 1,000 | 0.90 | 82, 70, 55, 40, 25 |
-| nightmare | — (uses hard; `calIsExact()` = false) | | | |
+| Difficulty | `vd` (vulnerable deaths best/worst) | `util` ([peak](#g-peak) % best/worst) | `effK` | `bands` (A+, A, B, C, D) | `gd` (working-age deaths best/worst) | `yb` (youth burden scoring 0) |
+|---|---|---|---|---|---|---|
+| standard | 30 / 12,000 | 25 / 800 | 0.85 | 90, 78, 62, 46, 30 | 23 / 5,600 | 0.55 |
+| hard | 40 / 20,000 | 60 / 1,000 | 0.90 | 82, 70, 55, 40, 25 | 36 / 11,000 | 0.55 |
+| nightmare | — (uses hard; `calIsExact()` = false) | | | | | |
 
-According to the code comment, these [anchors](#g-anchor) were [calibrated](#g-calibration) empirically against about 60,000 simulated policies and named [reference strategies](#g-reference-strategy) over 8 [seeds](#g-seed). The [calibration](#g-calibration) harness is not part of the repository.
+According to the code comment, the `vd`, `util`, `effK` and `bands` values were [calibrated](#g-calibration) empirically against about 60,000 simulated policies and named [reference strategies](#g-reference-strategy) over 8 [seeds](#g-seed). The harness that produced them is not part of the repository. The `gd` and `yb` values were produced by `tools/calibrate.js` (see *[Calibration](#g-calibration) of the 7-group [lobbies](#g-lobby)* below). `yb` is the constant `YOUTH_YB`, shared by every difficulty.
 
 ### Indices
 
@@ -537,13 +539,65 @@ H = logIndex(max over wk of hospLoad/hospCap · 100, util.best, util.worst)
 core = cbrt(E · S · P)
 frac = clamp(totalSpent / (BASE_BUDGET · budgetMult · 12), 0, 1)
 T = clamp(round(core · (2 − frac) · effK), 0, 100)
-gov = round((Π active indices)^(1/n)),   n = 3 (E, S, P) or 5 (E, S, P, H, T)
+
+# Trade Unions (7-group mode)
+W     = logIndex(max(1, Dg), gd.best, gd.worst)                 # working-age deaths
+dmg_w = LOCK_ECON[lock] + 2·schools + 1.5·travel + SHIELD_ECON[shield]   # per week
+cover = 100 · Σ dmg_w · FIN_RELIEF[finance_w] / FIN_RELIEF[2]  ÷  Σ dmg_w   (100 if Σ dmg_w = 0)
+U     = round(0.6·W + 0.4·cover)                                # UNION_W
+
+# Young People (7-group mode)
+b_w    = 0.45·schools + 0.35·lock/3 + 0.10·travel + 0.10·masks  # YOUTH_W, per week, 0..1
+burden = mean over wk of b_w
+Y      = clamp(round(100 · (1 − burden / yb)), 0, 100)
+
+gov = round((Π active indices)^(1/n)),   n = 3 (E, S, P), 5 (+ H, T) or 7 (+ U, Y)
 spread = max − min of the active indices; "captured" if spread ≥ 45
 ```
 
-Before week 1, the means fall back to the current values, and [peak](#g-peak) utilisation is 0, so H is 100.
+Before week 1, the means fall back to the current values, and [peak](#g-peak) utilisation is 0, so H is 100. U and Y are also 100 before week 1.
 
-`T` always uses the three core [lobbies](#g-lobby), even in 5-lobby mode. A zero in any active [index](#g-index) makes `gov` 0.
+`T` always uses the three core [lobbies](#g-lobby), even in 5- and 7-lobby mode. A zero in any active [index](#g-index) makes `gov` 0.
+
+Each entry in [`LOBBIES`](#g-lobby) has a `tier` (3, 5 or 7): the smallest setup [lobby](#g-lobby) count that includes it. `activeLobbies()` returns the entries with `tier ≤ SETUP.lobbies`.
+
+`cover` weights each week by the economic damage its restrictions do, which is the quantity financial support relieves in `computeStep`. It measures how much of the pay lost to restrictions was replaced: full support in every restricted week gives 100, none gives 0. With no restrictions at all, nothing is lost and `cover` is 100, so the union [index](#g-index) then rests on deaths alone.
+
+The Young People burden counts school closures most heavily because the young carry almost none of the mortality risk but all of the lost schooling. [Shielding](#g-shielding) is excluded: it restricts the vulnerable group, not the young. The [index](#g-index) depends only on decisions, so a class can see in advance what each plan will cost this [lobby](#g-lobby).
+
+### Calibration of the 7-group lobbies (`tools/calibrate.js`)
+
+Run with `node tools/calibrate.js [--difficulty standard|hard|nightmare|all] [--n 20000] [--seeds 8]`. It needs [Node.js](#g-node-js) and nothing else, and takes a few seconds.
+
+**Engine.** The tool reads `index.html` and evaluates the sections from `CONSTANTS` up to `DECISIONS FROM DOM`, plus `FORMATTERS`, in a Node `vm` context. It contains no copy of the model. Each run plays the full game through the pure game loop: [scheduled events](#g-scheduled-event) from the [seed](#g-seed), [triggered events](#g-triggered-event) by `pickEvent`'s rules, an event response, the weekly budget and vaccine banking.
+
+**Sampling.** For each difficulty, `n` runs are split evenly between three policy families, each on a random scenario and one of [`seeds`](#g-seed) [seed](#g-seed) words (`cal1`…`cal8`):
+- *uniform*: a fresh random plan every week;
+- *sticky*: a random plan that changes one to three levers in about one week in four;
+- *rule-based*: lockdown escalates and relaxes on lagged [Rₑ](#g-re) and hospital-load thresholds, with school closures, travel restrictions and financial support tied to the lockdown level.
+
+On top of these, eight named strategies run on every scenario × [seed](#g-seed) × event-response mode: do nothing, strict-only, the debrief's balanced strategy, shield-focused, economy-first, suppression-first, union-first and youth-first. Event responses are random, cheapest or most expensive, chosen per run. Every weekly plan is trimmed to the budget by dropping levers in random order. The harness uses `makeRng`, so its output is reproducible.
+
+**[Anchor](#g-anchor) rules.**
+- `gd`: the percentiles of sampled working-age deaths that match the percentiles the existing `vd` [anchors](#g-anchor) occupy in sampled vulnerable deaths (Standard: p0.8 and p76.7). The union death component is then exactly as demanding, relative to play, as the Vulnerable [lobby](#g-lobby). Rounded to two significant figures.
+- `yb`: the 95th percentile of mean youth burden in Standard sampled play (0.55), used for every difficulty. The burden is a policy quantity: difficulty changes what restrictions achieve, not what they impose on the young. The 99th percentile (0.80) was tried first and left the [index](#g-index) bunched near the top (median 80), so this [lobby](#g-lobby) was almost never the weakest. The per-difficulty 95th percentiles (Hard 0.44, Nightmare 0.35) are lower only because tighter budgets make sampled plans less restrictive.
+- `UNION_W` was set to 0.6 / 0.4 after comparing 0.7 / 0.3, 0.6 / 0.4 and 0.5 / 0.5 on Standard. Raising the pay-coverage weight lowers the union [index](#g-index)'s correlation with the Vulnerable [index](#g-index) (0.83, 0.73, 0.58), but raises what "do nothing" scores (30, 40, 50), because a run with no restrictions has full pay coverage. 0.6 / 0.4 keeps "do nothing" at a D on Standard.
+
+**Results (`--n 20000`, 2026-11-30).**
+
+| | Standard | Hard |
+|---|---|---|
+| U median (p10–p90) | 23 (3–49) | 16 (2–37) |
+| Y median (p10–p90) | 63 (21–89) | 73 (37–93) |
+| U pinned at 0 / 100 | 6.0% / 0.0% | 6.9% / 0.0% |
+| Y pinned at 0 / 100 | 5.2% / 3.0% | 2.3% / 3.8% |
+| Correlation of U with P / E | 0.77 / 0.45 | 0.68 / 0.53 |
+| Correlation of Y with P / S | −0.20 / 0.34 | −0.13 / 0.28 |
+| Government median, 5 / 7 groups | 30 / 30 | 23 / 25 |
+
+The Young People [index](#g-index) is the only one that runs against the health [lobbies](#g-lobby) (negative correlation with Vulnerable and Healthcare). The government score has a similar distribution with 5 and 7 groups, so the existing [grade bands](#g-grade-band) are kept for 7-group mode.
+
+**Acceptance checks.** Every sampled run that maxes one [lobby](#g-lobby) (≥ 90) and zeroes another grades F. Do-nothing grades F in every scenario and mode. Strict-only grades F except on Slow Burn, where it reaches D in some modes. The check on the balanced strategy fails: trimmed to the budget, its median government grade is B or C on Novel Respiratory, Slow Burn and [Variant](#g-variant) Storm (A on Hard / Slow Burn with 3 or 5 groups) and F on Fast & Deadly, **with 3 and 5 groups as well as 7**. It does not reach the A that the [calibration](#g-calibration) brief (`docs/prompts/mechanics-and-calibration.md`) asks for. That points to the original `vd`/`util`/`effK`/`bands` values, which predate the mechanics changes to [variants](#g-variant), vaccination and events; it is not caused by the new [lobbies](#g-lobby). Re-deriving those values would change grades in 3- and 5-group mode, so it has been left for a separate change.
 
 ### Grade (`gradeOf`)
 Compares a value against `cal.bands`: ≥ b0 is A+, ≥ b1 A, ≥ b2 B, ≥ b3 C, ≥ b4 D, otherwise F. The same bands apply to every [lobby](#g-lobby) and to the government.
@@ -572,8 +626,9 @@ if finance > 0: served += '+Public'
   scores: { <LobbyName>: { metric, index, grade } },
   government: { index, grade, captureSpread, strongest, weakest },
   raw: { finalEconomy, meanEconomy, finalSatisfaction, meanSatisfaction,
-         totalDeaths, vulnerableDeaths, generalDeaths, peakHospitalUtilPct,
-         totalSpent, budgetAvailable },
+         totalDeaths, totalVaccinated, vaccineProtectedFinal, variantR0Final,
+         vulnerableDeaths, generalDeaths, payCoveredPct, youthBurden,
+         schoolClosedWeeks, peakHospitalUtilPct, totalSpent, budgetAvailable },
   weeks_detail: [ { week, event, decisions, economy, satisfaction, newCases,
                     newDeaths, cumulativeDeaths, infectious, Reff, hospitalUtilPct } ] }
 ```
@@ -612,7 +667,7 @@ The chart helpers `CFS` (font ×1.8), `CLW` (line ×1.9), `CDOT` (dot ×1.7), `C
 - **Keys**: Ctrl/Cmd+Alt+C works globally. Bare `D` and `S` work only in class mode on the command screen, and are ignored while focus is in a text input, textarea or contenteditable element.
 
 ### Advisors and ticker
-Both are [pure functions](#g-pure-function) of `G`, the current decisions and the last history record. They hold no state of their own. See `ADVISORS` (line 1774) and `updateTicker` (line 1753) for the exact conditions.
+Both are [pure functions](#g-pure-function) of `G`, the current decisions and the last history record. They hold no state of their own. See `ADVISORS` (line 1948) and `updateTicker` (line 1927) for the exact conditions.
 
 ---
 
@@ -761,7 +816,7 @@ The terms below appear in this guide or in the code, and are not plain English. 
 
 | Term | Definition |
 |---|---|
-| <a id="g-lobby"></a>**Lobby** | An interest group that scores the government on one outcome: Business, General Public, Vulnerable, Healthcare or Treasury. |
+| <a id="g-lobby"></a>**Lobby** | An interest group that scores the government on one outcome: Business, General Public, Vulnerable, Healthcare, Treasury, Trade Unions or Young People. |
 | <a id="g-capture"></a>**Capture / capture spread** | "Capture" is when a government serves one interest group at others' expense. "Capture spread" is the gap between the best- and worst-scoring [lobbies](#g-lobby); 45 or more is reported as captured. |
 | <a id="g-non-substitutable"></a>**Non-substitutable** | Unable to compensate for a poor score in one area with a high score in another. This is the property the [geometric mean](#g-geometric-mean) gives the government score. |
 | <a id="g-grade-band"></a>**Grade band** | The score range that maps to a letter grade. |

@@ -2486,6 +2486,7 @@ function runRecord(){
            totalVaccinated:Math.round(G.totalVaccinated), vaccineProtectedFinal:Math.round(totals(G.comp).V),
            variantR0Final:+(G.r0Variant||0).toFixed(2),
            vulnerableDeaths:Math.round(s.vDeaths), generalDeaths:Math.round(G.comp.Dg),
+           payCoveredPct:+s.cover.toFixed(1), youthBurden:+s.burden.toFixed(3), schoolClosedWeeks:s.schoolWks,
            peakHospitalUtilPct:+s.peakUtil.toFixed(1),
            totalSpent:Math.round(s.spent), budgetAvailable:Math.round(s.maxBudget) },
     weeks_detail: G.history.filter(h=>h.week>0).map(h=>({
