@@ -1320,10 +1320,12 @@ function buildEventSchedule(sc, df, rng){
   return sched;
 }
 
-function init(){
+function init(){ newGame(document.getElementById('seed-input').value || 'meridian'); }
+// Builds G from SETUP and a seed word. No DOM access, so tools/calibrate.js can call it.
+function newGame(seed){
   const sc = scenarioParams();
   const df = DIFFICULTIES[SETUP.difficulty];
-  const seedStr = (document.getElementById('seed-input').value || 'meridian') + '|' + SETUP.scenario + '|' + SETUP.difficulty;
+  const seedStr = seed + '|' + SETUP.scenario + '|' + SETUP.difficulty;
   // The event schedule uses `rng`; the forecast builds its own RNG from seedStr
   // per week and level, so forecasting never consumes the schedule's sequence.
   const rng = makeRng(seedStr);
@@ -1477,6 +1479,82 @@ function computeStep(comp, econ, sat, week, d, sc, mods){
   };
 }
 
+// ══ GAME LOOP (pure) ═══════════════════════════════════════
+// The state transitions of a played week, without the DOM. The page wraps these
+// (enterWeek, showEventModal, chooseEventOption, advanceWeek); tools/calibrate.js
+// calls them directly, so the harness plays exactly the game the page plays.
+function decisionCost(d){
+  d.resCost = d.perm*RES_COST.perm + d.surge*RES_COST.surge + d.staff*RES_COST.staff + d.test*RES_COST.test
+            + d.vax*RES_COST.vax + d.epi*RES_COST.epi + d.poe*RES_COST.poe + d.comms*RES_COST.comms;
+  d.polCost = LOCK_COST[d.lock] + SHIELD_COST[d.shield] + FIN_COST[d.finance]
+            + (d.masks?0.5e6:0) + (d.schools?1e6:0) + (d.travel?0.5e6:0);
+  d.total = d.resCost + d.polCost + G.eventCost;
+  return d;
+}
+
+// Start-of-week bookkeeping. Returns the event to show this week, or null.
+function beginWeek(){
+  G.eventMods = baseMods(); G.eventCost=0; G.activeEvent=null;
+  if (G.week >= G.sc.vaxWeek && G.vaxBank > 0){
+    G.eventMods.bonusVax += G.vaxBank; G.vaxReleased = G.vaxBank; G.vaxBank = 0;
+  }
+  return pickEvent();
+}
+
+function pickEvent(){
+  // scripted takes priority; else conditional if cooldown passed
+  const sched = G.eventSchedule[G.week];
+  if (sched) return sched;
+  if (G.week - G.lastCondWeek < 2) return null;
+  const last = G.history[G.history.length-1];
+  const loadPct = last.hospLoad/(last.hospCap||CAP_BASE);
+  const rising = G.history.length>=2 && last.I > G.history[G.history.length-2].I;
+  const d = last.dec || {};
+  if (G.lockStreak>=2 && G.satisfaction<55) return 'protests';
+  if ((d.test<=1) && rising && last.I>3000) return 'superspreader';
+  if ((d.staff<=1) && loadPct>0.8) return 'strike';
+  return null;
+}
+
+function openEvent(evId){
+  G.activeEvent = evId;
+  if (!G.eventSchedule[G.week]) G.lastCondWeek = G.week;
+  const e = EVENTS[evId];
+  const ctx = e.build(G, G.df.sev) || {};
+  return { e, ctx, opts:e.opts(ctx) };
+}
+function applyEventOption(opt){
+  opt.apply(G.eventMods);
+  G.eventCost = opt.cost;
+}
+
+// Runs the week on decisions `d` and records it. The caller has already checked
+// the budget, and afterwards clears G.vaxReleased and increments G.week.
+function stepGame(d){
+  const res = computeStep(G.comp, G.econX, G.satX, G.week, d, G.sc, G.eventMods);
+  if (G.week < G.sc.vaxWeek) G.vaxBank += G.eventMods.bonusVax||0;
+  const prev = G.history[G.history.length-1];
+  G.poeCum += d.poe;
+  G.lastEpi = d.epi;
+  G.lockStreak = d.lock>=2 ? G.lockStreak+1 : 0;
+  G.history.push({
+    week:G.week, S:res.S, E:res.E, I:res.I, R:res.R, V:res.V, D:res.D,
+    newCases:res.newCases, newDeaths:res.newDeaths, vaxGiven:res.vaxGiven, r0Variant:res.r0Variant,
+    hospLoad:res.hospLoad, hospCap:res.hospCap, Reff:res.Reff, Rpolicy:res.Rpolicy,
+    economy:res.economy, satisfaction:res.satisfaction, compliance:res.compliance,
+    dec:{ perm:d.perm, surge:d.surge, staff:d.staff, test:d.test, vax:d.vax, epi:d.epi, poe:d.poe, comms:d.comms,
+          lock:d.lock, shield:d.shield, finance:d.finance,
+          masks:d.masks, schools:d.schools, travel:d.travel, vaxPriority:d.vaxPriority, spend:d.total },
+    event: G.activeEvent ? { icon:EVENTS[G.activeEvent].icon, title:EVENTS[G.activeEvent].title } : null,
+  });
+  G.totalSpent += d.total;
+  G.totalVaccinated += res.vaxGiven;
+  G.r0Variant = res.r0Variant;
+  G.comp=res.comp; G.economy=res.economy; G.satisfaction=res.satisfaction;
+  G.econX=res.economyX; G.satX=res.satisfactionX;
+  return { prev, res };
+}
+
 // ══ DECISIONS FROM DOM ═════════════════════════════════════
 function getDecisions(){
   const v = id => parseInt(document.getElementById(id).value);
@@ -1487,12 +1565,7 @@ function getDecisions(){
   const masks=c('p-masks'), schools=c('p-schools'), travel=c('p-travel');
   const d = { perm, surge, staff, test, vax, epi, poe, comms, masks, schools, travel,
               lock:G.lock, shield:G.shield, finance:G.finance, vaxPriority:G.vaxPriority };
-  d.resCost = perm*RES_COST.perm + surge*RES_COST.surge + staff*RES_COST.staff + test*RES_COST.test
-            + vax*RES_COST.vax + epi*RES_COST.epi + poe*RES_COST.poe + comms*RES_COST.comms;
-  d.polCost = LOCK_COST[d.lock] + SHIELD_COST[d.shield] + FIN_COST[d.finance]
-            + (masks?0.5e6:0) + (schools?1e6:0) + (travel?0.5e6:0);
-  d.total = d.resCost + d.polCost + G.eventCost;
-  return d;
+  return decisionCost(d);
 }
 
 // ══ FORMATTERS ═════════════════════════════════════════════
@@ -1650,27 +1723,7 @@ function advanceWeek(){
   const d = getDecisions();
   const budget = G.budget + (G.eventMods.bonusBudget||0);
   if (d.total > budget) return;
-  const res = computeStep(G.comp, G.econX, G.satX, G.week, d, G.sc, G.eventMods);
-  if (G.week < G.sc.vaxWeek) G.vaxBank += G.eventMods.bonusVax||0;
-  const prev = G.history[G.history.length-1];
-  G.poeCum += d.poe;
-  G.lastEpi = d.epi;
-  G.lockStreak = d.lock>=2 ? G.lockStreak+1 : 0;
-  G.history.push({
-    week:G.week, S:res.S, E:res.E, I:res.I, R:res.R, V:res.V, D:res.D,
-    newCases:res.newCases, newDeaths:res.newDeaths, vaxGiven:res.vaxGiven, r0Variant:res.r0Variant,
-    hospLoad:res.hospLoad, hospCap:res.hospCap, Reff:res.Reff, Rpolicy:res.Rpolicy,
-    economy:res.economy, satisfaction:res.satisfaction, compliance:res.compliance,
-    dec:{ perm:d.perm, surge:d.surge, staff:d.staff, test:d.test, vax:d.vax, epi:d.epi, poe:d.poe, comms:d.comms,
-          lock:d.lock, shield:d.shield, finance:d.finance,
-          masks:d.masks, schools:d.schools, travel:d.travel, vaxPriority:d.vaxPriority, spend:d.total },
-    event: G.activeEvent ? { icon:EVENTS[G.activeEvent].icon, title:EVENTS[G.activeEvent].title } : null,
-  });
-  G.totalSpent += d.total;
-  G.totalVaccinated += res.vaxGiven;
-  G.r0Variant = res.r0Variant;
-  G.comp=res.comp; G.economy=res.economy; G.satisfaction=res.satisfaction;
-  G.econX=res.economyX; G.satX=res.satisfactionX;
+  const { prev, res } = stepGame(d);
   // Permanent capacity is a one-off purchase: the beds stay, the order does not repeat.
   document.getElementById('r-perm').value = 0;
   buildReport(G.week, prev, res, d);
@@ -1743,26 +1796,8 @@ function afterReport(){
 }
 
 // ══ WEEK ENTRY + EVENTS ════════════════════════════════════
-function pickEvent(){
-  // scripted takes priority; else conditional if cooldown passed
-  const sched = G.eventSchedule[G.week];
-  if (sched) return sched;
-  if (G.week - G.lastCondWeek < 2) return null;
-  const last = G.history[G.history.length-1];
-  const loadPct = last.hospLoad/(last.hospCap||CAP_BASE);
-  const rising = G.history.length>=2 && last.I > G.history[G.history.length-2].I;
-  const d = last.dec || {};
-  if (G.lockStreak>=2 && G.satisfaction<55) return 'protests';
-  if ((d.test<=1) && rising && last.I>3000) return 'superspreader';
-  if ((d.staff<=1) && loadPct>0.8) return 'strike';
-  return null;
-}
-
 function enterWeek(){
-  G.eventMods = baseMods(); G.eventCost=0; G.activeEvent=null;
-  if (G.week >= G.sc.vaxWeek && G.vaxBank > 0){
-    G.eventMods.bonusVax += G.vaxBank; G.vaxReleased = G.vaxBank; G.vaxBank = 0;
-  }
+  const evId = beginWeek();
   document.getElementById('ev-panel').style.display='none';
   // unlock vaccination
   if (G.week >= G.sc.vaxWeek){
@@ -1771,17 +1806,12 @@ function enterWeek(){
     document.getElementById('vax-fx').textContent=vaxText(G.sc, false);
   }
   document.getElementById('hdr-wk').textContent=G.week;
-  const evId = pickEvent();
   if (evId){ showEventModal(evId); }
   else { showCommand(); }
 }
 
 function showEventModal(evId){
-  G.activeEvent = evId;
-  if (!G.eventSchedule[G.week]) G.lastCondWeek = G.week;
-  const e = EVENTS[evId];
-  const sev = G.df.sev;
-  const ctx = e.build(G, sev) || {};
+  const { e, ctx, opts } = openEvent(evId);
   document.getElementById('evt-ico').textContent = e.icon;
   document.getElementById('evt-kicker').textContent = e.kicker;
   document.getElementById('evt-title').innerHTML = e.title;
@@ -1789,7 +1819,7 @@ function showEventModal(evId){
   document.querySelector('.evt-card').style.borderTopColor = e.positive ? 'var(--green)' : 'var(--red)';
   document.querySelector('.evt-kicker').style.color = e.positive ? 'var(--green)' : 'var(--red)';
   const box = document.getElementById('evt-opts'); box.innerHTML='';
-  e.opts(ctx).forEach(opt=>{
+  opts.forEach(opt=>{
     if (/doses/.test(opt.note) && G.week < G.sc.vaxWeek)
       opt = Object.assign({}, opt, { note: opt.note + ` — held until vaccination opens in week ${G.sc.vaxWeek}` });
     const div=document.createElement('div'); div.className='evt-opt';
@@ -1802,9 +1832,7 @@ function showEventModal(evId){
 }
 
 function chooseEventOption(opt){
-  const m = G.eventMods;
-  opt.apply(m);
-  G.eventCost = opt.cost;
+  applyEventOption(opt);
   const e = EVENTS[G.activeEvent];
   document.getElementById('ev-panel').style.display='block';
   document.getElementById('ev-body').innerHTML = `<b>${e.title.replace(/&amp;/g,'&')}</b> — you chose: ${opt.name}. `
