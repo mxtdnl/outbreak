@@ -138,6 +138,7 @@ The choice is remembered by the browser.
 Sets how many interest groups score the government on the Class Scorecard.
 - **3 groups** — Business, General Public, Vulnerable.
 - **5 groups** (default) — adds Healthcare and Treasury.
+- **7 groups** — adds Trade Unions and Young People as well. Use it for larger classes, or when you want the cost of restrictions to be argued for by a group of people rather than only through the economy.
 
 ### Summary tiles
 Four tiles update as you change the settings: Population, Effective [R₀](#g-r0) (after the difficulty [multiplier](#g-multiplier)), Vulnerable [fatality rate](#g-fatality-rate), and Weekly [Budget](#g-budget).
@@ -564,6 +565,8 @@ About 9,000 × [severity](#g-severity) extra people are infected at once at the 
 | Bring in agency & military reserves | $0.5M | Capacity ×0.85 |
 | Refuse to negotiate | Free | Capacity ×0.68; −4 [satisfaction](#g-satisfaction) |
 
+In 7-group mode the card also warns that the Trade Unions are watching. Bringing in agency staff and military reserves breaks the strike and costs **4 points** on the Trade Unions score; refusing to negotiate costs **8**. Meeting the demands costs nothing with the unions. The deduction lasts for the rest of the game and applies again at each walkout. In 3- and 5-group mode the card is unchanged and nothing is deducted.
+
 ---
 
 ## 13. Screen 4 — Weekly report
@@ -654,7 +657,7 @@ The scorecard scores the same run from the point of view of each interest group,
 
 ![The Class Scorecard](images/scorecard.jpg)
 
-*The Class Scorecard in 5-lobby mode.*
+*The Class Scorecard in 5-lobby mode. In 7-lobby mode, Trade Unions and Young People are added and the cards wrap onto a second row.*
 
 ### Lobby cards (0–100 each)
 
@@ -665,6 +668,8 @@ The scorecard scores the same run from the point of view of each interest group,
 | 🛡️ **Vulnerable** | Protection [Index](#g-index) | Vulnerable-group deaths, on a [log scale](#g-log-scale) (fewer is better) |
 | 🏥 **Healthcare** (5-group mode) | Capacity [Index](#g-index) | [Peak](#g-peak) [hospital load](#g-hospital-load) as a percentage of capacity, on a [log scale](#g-log-scale) |
 | 🏛️ **Treasury** (5-group mode) | Value for Money | How well Business, Public and Vulnerable did, with a bonus for spending less of the total [budget](#g-budget). Spending nothing and achieving nothing scores 0 |
+| 👷 **Trade Unions** (7-group mode) | Worker Protection | 60% working-age (general-group) deaths, on a [log scale](#g-log-scale) (fewer is better), plus 40% the share of pay lost to restrictions that financial support replaced. With no restrictions, no pay is lost and that part scores full marks. Points are then deducted for breaking or refusing a hospital staff walkout (−4 or −8 each time) |
+| 🎓 **Young People** (7-group mode) | Education & Freedom | How lightly restrictions fell on the young over the 12 weeks: school closures count most, then [lockdown](#g-lockdown) level, travel restrictions and masks. It depends only on decisions, not on outcomes |
 
 Each card shows the [index](#g-index), its grade and the raw figure behind it.
 
@@ -685,7 +690,7 @@ All [lobbies](#g-lobby) and the government use the same bands, which depend on d
 | D | 30–45 | 25–39 |
 | F | below 30 | below 25 |
 
-Nightmare has no bands of its own; it uses the Hard bands and shows a warning that grades are indicative.
+Nightmare has no bands of its own; it uses the Hard bands and shows a warning that grades are indicative. 7-group mode uses the same bands: across about 20,000 simulated games per difficulty, the government score came out on a similar scale with 7 groups as with 5. For how the two new groups were [calibrated](#g-calibration), see the [Technical Guide](TECHNICAL_GUIDE.md), §10.
 
 ### Government Decision Log
 A table with one row per week: [lockdown](#g-lockdown), [shielding](#g-shielding), financial support, masks, schools, travel, testing, communications, staff, vaccine level and priority, spending, economy, [satisfaction](#g-satisfaction), deaths, [hospital load](#g-hospital-load), and a **"Served"** label suggesting whose interests that week favoured:
@@ -820,7 +825,7 @@ The simulation is a simplified teaching model. The behaviours below are delibera
 | **Individual** | Solo mode. Useful as homework or preparation; the advisors panel and model notes are visible in Solo mode only |
 
 ### Assigning lobbies
-In 3-lobby mode, use Business, General Public and Vulnerable. In 5-lobby mode, add Healthcare and Treasury. Give each [lobby](#g-lobby) its [index](#g-index) from the Class Scorecard ([§15](#15-screen-6--class-scorecard)), so that each knows exactly what it is arguing for. Because the government is scored on a [geometric mean](#g-geometric-mean), a group that wins every argument for one [lobby](#g-lobby) will still score badly; this tension is the core of the exercise.
+In 3-lobby mode, use Business, General Public and Vulnerable. In 5-lobby mode, add Healthcare and Treasury. In 7-lobby mode, add Trade Unions and Young People. Give each [lobby](#g-lobby) its [index](#g-index) from the Class Scorecard ([§15](#15-screen-6--class-scorecard)), so that each knows exactly what it is arguing for. Because the government is scored on a [geometric mean](#g-geometric-mean), a group that wins every argument for one [lobby](#g-lobby) will still score badly; this tension is the core of the exercise.
 
 ### Weekly rhythm
 A suggested pattern for each week (adjust the time to your session length):

@@ -59,7 +59,7 @@ Rules that slow the disease, such as a [lockdown](#g-lockdown), usually hurt the
 
 At the end you get two sets of results:
 - a **letter grade** on the Debrief screen;
-- a **Class Scorecard**, where each interest group in the city (business, the public, the vulnerable, and possibly hospitals and the city treasury) scores you separately. See [§11](#11-after-the-game).
+- a **Class Scorecard**, where each interest group in the city (business, the public and the vulnerable; possibly also hospitals and the city treasury; and in the largest setting, trade unions and young people) scores you separately. See [§11](#11-after-the-game).
 
 ---
 
@@ -328,7 +328,7 @@ These only happen in weeks without a planned event, and never two weeks running.
 | 💉 **Vaccine Supply Windfall** (good news) | Extra vaccine doses this week | Fast-track ($0.4M, 22,000 doses) · standard (free, 13,000 doses) |
 | 📢 **Anti-Restriction Protests** | [Satisfaction](#g-satisfaction) and [compliance](#g-compliance) hit | Ease restrictions (free, [lockdown](#g-lockdown) weaker) · hold firm (free, big [satisfaction](#g-satisfaction) loss) · dialogue and support ($1.0M) |
 | 🦠 **[Super-Spreader](#g-super-spreader) Cluster** | A sudden jump of about 9,000 or more infections | Mass testing ($1.2M) · local [lockdown](#g-lockdown) ($0.5M) · [contact tracing](#g-contact-tracing) only (free) |
-| ⛑️ **Hospital Staff Walkout** | Fewer working hospital beds this week | Meet demands ($1.2M) · agency and military staff ($0.5M) · refuse (free, big capacity loss) |
+| ⛑️ **Hospital Staff Walkout** | Fewer working hospital beds this week | Meet demands ($1.2M) · agency and military staff ($0.5M) · refuse (free, big capacity loss). When Trade Unions score you, agency staff costs 4 of their points and refusing costs 8 |
 
 The card tells you, in teal text, when an earlier investment has softened the blow.
 
@@ -370,8 +370,12 @@ Each **[lobby](#g-lobby)**, an interest group that pushes the government to serv
 | 🛡️ Vulnerable | How few vulnerable people died |
 | 🏥 Healthcare | How full the hospitals got at their worst |
 | 🏛️ Treasury | Good results for the money spent. Spending little and achieving nothing scores 0 |
+| 👷 Trade Unions | How few working-age people died, how much of the pay that workers lost to restrictions you replaced with financial support, and how you treated striking hospital staff |
+| 🎓 Young People | How lightly restrictions fell on young people. Closing schools costs most, then [lockdowns](#g-lockdown), travel restrictions and masks |
 
-The Vulnerable and Healthcare scores use a **[log scale](#g-log-scale)**, a scale where each step means "ten times more" rather than "ten more". Cutting deaths from 1,000 to 100 improves the score as much as cutting them from 10,000 to 1,000.
+Your facilitator chooses whether 3, 5 or 7 groups score you. With 3, only Business, General Public and Vulnerable take part. With 5, Healthcare and Treasury join. With 7, Trade Unions and Young People join as well.
+
+The Vulnerable and Healthcare scores, and the deaths part of the Trade Unions score, use a **[log scale](#g-log-scale)**, a scale where each step means "ten times more" rather than "ten more". Cutting deaths from 1,000 to 100 improves the score as much as cutting them from 10,000 to 1,000.
 
 **The government score** combines all the [lobby](#g-lobby) scores using a **[geometric mean](#g-geometric-mean)**, a kind of average in which one very low score drags the whole result down, and a zero makes it zero. **You cannot do well by pleasing one group and abandoning another.**
 
