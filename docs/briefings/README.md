@@ -13,6 +13,7 @@ Each briefing tells one lobby who it speaks for, why it matters in Meridian City
 | [🏛️ Treasury](TREASURY.md) | Value for Money | 5 and 7 groups |
 | [👷 Trade Unions](TRADE_UNIONS.md) | Worker Protection | 7 groups |
 | [🎓 Young People](YOUNG_PEOPLE.md) | Education & Freedom | 7 groups |
+| [🧭 Government](GOVERNMENT.md) | Government score (geometric mean of the lobbies) and Debrief grade | Every mode; for whoever enters the plan |
 
 ## Rules that apply to every lobby
 
