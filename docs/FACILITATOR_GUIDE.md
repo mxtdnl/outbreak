@@ -825,12 +825,12 @@ The simulation is a simplified teaching model. The behaviours below are delibera
 
 | Format | How it works |
 |---|---|
-| **Whole class, one government** | One projected game. Participants are split into [lobbies](#g-lobby) and argue each week; the facilitator or an elected "director" enters the agreed plan |
+| **Whole class, one government** | One projected game. One team plays the **Government** and the rest are split into [lobbies](#g-lobby) that try to influence it each week; the Government team decides and enters the plan |
 | **Small groups, parallel games** | Each group plays on its own device with the same [seed](#g-seed). Compare scorecards at the end |
 | **Individual** | Solo mode. Useful as homework or preparation; the advisors panel and model notes are visible in Solo mode only |
 
-### Assigning lobbies
-In 3-lobby mode, use Business, General Public and Vulnerable. In 5-lobby mode, add Healthcare and Treasury. In 7-lobby mode, add Trade Unions and Young People. Give each [lobby](#g-lobby) its [index](#g-index) from the Class Scorecard ([§15](#15-screen-6--class-scorecard)), so that each knows exactly what it is arguing for. Each lobby has a one-page briefing in [`briefings/`](briefings/README.md) covering who it represents, how it is scored and what success looks like; hand these out at the start. Because the government is scored on a [geometric mean](#g-geometric-mean), a group that wins every argument for one [lobby](#g-lobby) will still score badly; this tension is the core of the exercise.
+### Assigning teams
+The **Government** is always its own team: it hears the [lobbies](#g-lobby), decides and enters each week's plan, and is scored on the government composite. Every other team is a [lobby](#g-lobby). In 3-lobby mode, use Business, General Public and Vulnerable. In 5-lobby mode, add Healthcare and Treasury. In 7-lobby mode, add Trade Unions and Young People. Give each [lobby](#g-lobby) its [index](#g-index) from the Class Scorecard ([§15](#15-screen-6--class-scorecard)), so that each knows exactly what it is arguing for. Each team has a briefing in [`briefings/`](briefings/README.md) covering who it represents, how it is scored and what success looks like; hand these out at the start. Because the government is scored on a [geometric mean](#g-geometric-mean), a Government team that gives in to one [lobby](#g-lobby) on every argument will still score badly; this tension is the core of the exercise.
 
 ### Weekly rhythm
 A suggested pattern for each week (adjust the time to your session length):
@@ -852,15 +852,15 @@ Twelve weeks at five minutes each is about an hour of play, plus the debrief. Fo
 ### Team debrief (optional, 60 minutes)
 The closing discussion above is about the epidemic. The **Team Debrief** is about the people: how the room made decisions, worked together, performed, negotiated and influenced one another, both **inside each team** and **between groups**. It is available in Classroom mode from the Debrief and Scorecard screens when **Debrief** on the setup screen is set to **Detailed** (the default); **Plain** shows only the results and Class Scorecard; open it before the scorecard so the first stage can reveal the scores.
 
-Each of the four stages has one short activity followed by open discussion. The screen shows an opening question, the activity in two steps, and optional follow-ups in two columns, **In your team** and **Across the room**; click one to put it on the big screen, and click it again to return to the opening question. Every group gets the same questions. A notes box on each stage captures points worth keeping, and **Copy summary** or **Download summary** gives a plain-text record of the activities and notes.
+Each of the four stages has one short activity followed by open discussion. The screen shows an opening question, the activity in two steps, and optional follow-ups in two columns, **In your team** and **Across the room**; click one to put it on the big screen, and click it again to return to the opening question. Every team, the Government included, takes part in every activity; a few follow-ups are addressed to the Government or to the lobbies by name. A notes box on each stage captures points worth keeping, and **Copy summary** or **Download summary** gives a plain-text record of the activities and notes.
 
 **Materials:** paper and pens for each team.
 
 | # | Stage | Time | Activity | Focus |
 |---|---|---|---|---|
-| 1 | Sealed Forecast | 12′ | Each team agrees one guess of the government score and the group it served best. Enter the guesses, then **Reveal the scores**; the screen shows the closest guess and which teams named the best-served group | Team performance |
+| 1 | Sealed Forecast | 12′ | Each team, the Government included, agrees one guess of the government score and the [lobby](#g-lobby) it served best. Enter the guesses, then **Reveal the scores**; the screen shows the closest guess, which teams named the best-served lobby, and the Government's own guess against the lobbies' average | Team performance |
 | 2 | Decision Fingerprint | 15′ | Three turning-point weeks from the run. For each, a show of hands on how the room decided: **A Agreed · B Voted · C Pushed · D Defaulted**. Click the option most people chose, or **Split** | Decision-making |
-| 3 | Scouting Report | 18′ | Each team is assigned another team (never itself) and writes two points about it: **what worked** and **what to change**. Each team reads its report aloud in about a minute; the team described replies briefly | Negotiation, influencing |
+| 3 | Scouting Report | 18′ | Each team is assigned another team (never itself; the Government is in the rotation) and writes two points about it: **what worked** and **what to change**. Lobbies are judged on how they tried to move the Government, the Government on how it weighed what it heard. Each team reads its report aloud in about a minute; the team described replies briefly | Negotiation, influencing |
 | 4 | Cabinet Charter | 15′ | Each team writes one rule of 15 words or fewer beginning "Before we…" or "When…". Read them out, take a show of hands for each (not for your own rule) and enter the votes. The top three form the charter | Collaboration, team performance |
 
 Facilitation notes:

@@ -673,6 +673,7 @@ canvas { display:block; }
 .td-tbl input[type=number] { width:100px; font-family:'DM Mono', ui-monospace, monospace; }
 .td-tbl input[type=text] { width:100%; }
 .td-team { font-weight:600; white-space:nowrap; }
+.td-role { margin-left:8px; font-family:'DM Mono', ui-monospace, monospace; font-size:11px; letter-spacing:1.4px; text-transform:uppercase; color:var(--text2); border:1px solid var(--bord); border-radius:3px; padding:1px 6px; vertical-align:middle; }
 .td-pick { display:flex; gap:5px; flex-wrap:wrap; }
 .td-pk { background:var(--surf2); border:1px solid var(--bord2); color:var(--text2); font-family:'DM Mono', ui-monospace, monospace;
   font-size:17px; padding:7px 12px; cursor:pointer; }
@@ -2614,15 +2615,19 @@ function buildDebrief(){
   // Comparison chart
   drawCompareChart();
 
+  // Classroom: the government is one team among several, so the questions name it
+  // rather than addressing the whole room as "you".
+  const C = CLASSMODE, did = C?'did the government':'did you';
   document.getElementById('db-reflect').innerHTML=[
-    { q:'Your composite score weights deaths, economy, and satisfaction 40/30/30. Who in society benefits from a higher weight on economic outcomes, and who from a higher weight on health outcomes?',
+    { q:C ? 'The composite score weights deaths, economy, and satisfaction 40/30/30. Which lobbies pushed the government towards economic outcomes, which towards health outcomes — and whose weighting did it end up following?'
+          : 'Your composite score weights deaths, economy, and satisfaction 40/30/30. Who in society benefits from a higher weight on economic outcomes, and who from a higher weight on health outcomes?',
       ctx:'Any weighting embeds a political choice about whose interests count — intensely contested in real pandemic responses.' },
-    { q:'This model splits the population into a general and a clinically vulnerable group. Did you protect the vulnerable through targeted shielding, or through suppressing spread for everyone? What are the ethical trade-offs of each?',
-      ctx:`Your run: ${fmtN(vDead)} vulnerable deaths vs ${fmtN(gDead)} general. Shielding concentrates the burden of isolation on one group; blanket suppression spreads economic cost across everyone.` },
-    { q:'Vaccine prioritisation was a live choice: elderly-first minimises deaths, workers-first slows transmission and protects the economy. Which did you pick, and did the outcome match your expectation?',
-      ctx:`You used "${G.vaxPriority}" prioritisation. There is rarely a strategy that is simultaneously best for deaths, economy, and satisfaction.` },
-    { q:'Several shocks could be blunted by investment made BEFORE they hit — port-of-entry screening against variants, staffing against burnout, modelling for early warning. Did you invest pre-emptively or react?',
-      ctx:'Pre-positioning is politically hard: it spends money on a threat that has not yet materialised. Yet the marginal value of early action compounds, just like transmission.' },
+    { q:`This model splits the population into a general and a clinically vulnerable group. ${C?'Did the government':'Did you'} protect the vulnerable through targeted shielding, or through suppressing spread for everyone? What are the ethical trade-offs of each?`,
+      ctx:`${C?'This run':'Your run'}: ${fmtN(vDead)} vulnerable deaths vs ${fmtN(gDead)} general. Shielding concentrates the burden of isolation on one group; blanket suppression spreads economic cost across everyone.` },
+    { q:`Vaccine prioritisation was a live choice: elderly-first minimises deaths, workers-first slows transmission and protects the economy. Which ${did} pick, ${C?'which lobbies argued for it, ':''}and did the outcome match ${C?'the government’s':'your'} expectation?`,
+      ctx:`${C?'The government':'You'} used "${G.vaxPriority}" prioritisation. There is rarely a strategy that is simultaneously best for deaths, economy, and satisfaction.` },
+    { q:`Several shocks could be blunted by investment made BEFORE they hit — port-of-entry screening against variants, staffing against burnout, modelling for early warning. ${C?'Did the government':'Did you'} invest pre-emptively or react?${C?' Did any lobby make the case for spending early?':''}`,
+      ctx:`Pre-positioning is politically hard: it spends money on a threat that has not yet materialised${C?', and no lobby is yet hurting enough to demand it':''}. Yet the marginal value of early action compounds, just like transmission.` },
     { q:'This model omits distributional effects within groups. Which people in a real city bear the largest economic costs of lockdown, and which bear the largest health costs of no lockdown?',
       ctx:'Low-income and self-employed workers bear disproportionate economic costs; the elderly, immunocompromised, and those in crowded housing bear disproportionate health costs. Optimal aggregate outcomes can be deeply inequitable.' },
   ].map((q,i)=>`<div class="rq"><p><strong>${i+1}.</strong> ${q.q}</p><div class="rq-ctx">Context: ${q.ctx}</div></div>`).join('');
@@ -2697,7 +2702,7 @@ function buildScorecard(){
 
   const captured = s.spread >= 45;
   document.getElementById('sc-gov-text').innerHTML =
-    `<p>Scored as the geometric mean of ${act.length} lobby indices — ${act.map(l=>`${l.name} <strong>${s[l.key]}</strong>`).join(' · ')}.
+    `<p>${CLASSMODE?'The government team is scored':'Scored'} as the geometric mean of ${act.length} lobby indices — ${act.map(l=>`${l.name} <strong>${s[l.key]}</strong>`).join(' · ')}.
      A geometric mean makes the dimensions <strong>non-substitutable</strong>: a government cannot buy a good
      score by serving one group and abandoning another.</p>
      <p><strong>Capture spread ${s.spread}</strong> (best ${s.strongest} ${Math.max(...act.map(l=>s[l.key]))} · worst ${s.weakest} ${Math.min(...act.map(l=>s[l.key]))}).
@@ -2851,13 +2856,14 @@ const TD_PROC = [
 ];
 const TD_STAGES = [
   { id:'fc', title:'Sealed Forecast', focus:'Team performance', mins:12,
-    open:'Before we look: what did the government score — and who did it serve best?',
-    steps:[ 'Each team agrees <b>one</b> guess in about a minute: the government score (0–100) and the group it served best.',
-            'Enter the guesses, reveal the scores, and talk about the gap.' ],
+    open:'Before we look: what did the government score — and which lobby did it serve best?',
+    steps:[ 'Each team, the government included, agrees <b>one</b> guess in about a minute: the government score (0–100) and the lobby it served best.',
+            'Enter the guesses, reveal the scores, and compare the government’s view of itself with the lobbies’ view.' ],
     W:[ 'Did your team go with its most confident voice or its best evidence?',
         'What did your team do well that the scores do not show?',
         'If you played again, what one thing would your team do differently?' ],
     B:[ 'Who was closest — and what were they paying attention to that others missed?',
+        'Did the government judge itself more kindly than the lobbies did? Why might that be?',
         'Were you surprised? What did you think was happening that was not?',
         'What does a “good result” mean when the groups wanted different things?' ] },
   { id:'fp', title:'Decision Fingerprint', focus:'Decision-making', mins:15,
@@ -2865,6 +2871,7 @@ const TD_STAGES = [
     steps:[ 'For each week below, read the four options and ask for a show of hands — everyone votes once.',
             'Click the option most people chose, or <b>Split</b> if there was no clear answer. Then discuss.' ],
     W:[ 'Did your teammates raise their hands for the same option as you?',
+        'Government: did you decide among yourselves, or did the loudest lobby decide for you?',
         'Whose view carried the most weight in your team, and why?',
         'Was there a moment your team should have changed its mind but did not?' ],
     B:[ 'Where the room was split, why did people experience the same decision so differently?',
@@ -2872,12 +2879,13 @@ const TD_STAGES = [
         'What would you change about how the room decided, rather than what it decided?' ] },
   { id:'sc', title:'Scouting Report', focus:'Negotiation · Influencing', mins:18,
     open:'Give another team the feedback a good coach would.',
-    steps:[ '5 minutes: each team writes two short points about the team it is assigned — <b>what worked</b> and <b>what to change</b>.',
+    steps:[ '5 minutes: each team writes two short points about the team it is assigned — <b>what worked</b> and <b>what to change</b>. Lobbies: how did they try to move the government? Government: how did they weigh what they were told?',
             'Each team reads its report aloud in about a minute. The team described gets a brief reply.' ],
     W:[ 'Was the report on your team fair? What did others see that you missed?',
         'Who in your team actually steered you — and did the reviewers notice?',
         'Did your team agree what it would give up before it argued for it?' ],
-    B:[ 'Which arguments landed and which fell flat? Was it the evidence, the timing, or who said it?',
+    B:[ 'Government: which lobby moved you most — the strongest case, or the most persistent?',
+        'Which arguments landed and which fell flat? Was it the evidence, the timing, or who said it?',
         'Was there a deal or alliance that never happened? What stopped it?',
         'Across the reports, what pattern do you see in how groups tried to persuade one another?' ] },
   { id:'ch', title:'Cabinet Charter', focus:'Collaboration · Team performance', mins:15,
@@ -2887,7 +2895,8 @@ const TD_STAGES = [
     W:[ 'Which charter rule would most have changed how your team worked?',
         'Did everyone in your team get heard? Was anything left unsaid?',
         'What would you keep about how your team worked, and what would you drop?' ],
-    B:[ 'Which rule only works if other groups cooperate? What would make them agree?',
+    B:[ 'Which rules bind the government, and which bind the lobbies? Would each side accept the other’s?',
+        'Which rule only works if other groups cooperate? What would make them agree?',
         'When did the room work best together? What made that possible?',
         'Closing round: one thing each person will do differently in their next group decision.' ] },
 ];
@@ -2895,9 +2904,11 @@ const TD_STAGES = [
 let TD = null;
 let TD_TICK = null;
 const escH = s => String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const tdL = k => LOBBIES.find(l=>l.key===k);
-const tdTeams = () => activeLobbies();
-const tdTeamCell = l => `<span class="td-team" style="color:${l.c}">${l.ico} ${l.name}</span>`;
+// The government plays as its own team; the lobbies try to influence it.
+const GOV_TEAM = { key:'G', name:'Government', ico:'⚖️', c:'var(--text)', gov:true };
+const tdL = k => k===GOV_TEAM.key ? GOV_TEAM : LOBBIES.find(l=>l.key===k);
+const tdTeams = () => [GOV_TEAM, ...activeLobbies()];
+const tdTeamCell = l => `<span class="td-team" style="color:${l.c}">${l.ico} ${l.name}</span>${l.gov?'<span class="td-role">decides</span>':''}`;
 
 function tdKey(){ return 'outbreak-td4:' + G.seedStr + ':' + G.startedAt + ':' + SETUP.lobbies; }
 function tdStageTimer(i){ return { left:TD_STAGES[i].mins*60, end:null }; }
@@ -3006,7 +3017,7 @@ function tdTick(){
 const TD_ACT = {
   fc(){
     const t = tdTeams();
-    const opts = sel => `<option value="">—</option>` + t.map(l=>`<option value="${l.key}" ${sel===l.key?'selected':''}>${l.name}</option>`).join('');
+    const opts = sel => `<option value="">—</option>` + activeLobbies().map(l=>`<option value="${l.key}" ${sel===l.key?'selected':''}>${l.name}</option>`).join('');
     let h = `<table class="td-tbl"><tr><th>Team</th><th>Government score</th><th>Served best</th></tr>` +
       t.map(l=>{ const f = TD.fc[l.key]||{};
         return `<tr><td>${tdTeamCell(l)}</td>
@@ -3017,13 +3028,17 @@ const TD_ACT = {
     const best = t.find(l=>l.name===s.strongest);
     h += `<div class="td-scores" style="margin-top:18px">
         <div class="td-sc" style="border-top-color:${gg.c}"><div class="td-sc-n">⚖️ Government</div><div class="td-sc-v" style="color:${gg.c}">${s.gov} · ${gg.g}</div></div>
-        ${t.map(l=>`<div class="td-sc" style="border-top-color:${l.c}"><div class="td-sc-n">${l.ico} ${l.name}</div><div class="td-sc-v" style="color:${l.c}">${s[l.key]}</div></div>`).join('')}</div>`;
+        ${activeLobbies().map(l=>`<div class="td-sc" style="border-top-color:${l.c}"><div class="td-sc-n">${l.ico} ${l.name}</div><div class="td-sc-v" style="color:${l.c}">${s[l.key]}</div></div>`).join('')}</div>`;
     const g = t.filter(l=>TD.fc[l.key] && TD.fc[l.key].gov!=='' && TD.fc[l.key].gov!=null)
                .map(l=>({ l, err:Math.abs(Math.round(+TD.fc[l.key].gov)-s.gov), right:TD.fc[l.key].best===best.key }));
     if (g.length){
       const c = g.reduce((m,x)=>x.err<m.err?x:m, g[0]);
       const right = g.filter(x=>x.right).map(x=>x.l.name);
-      h += `<div class="td-find">Closest guess: <b>${c.l.name}</b>, ${c.err} points out. Best served was <b>${best.name}</b> — ${right.length?`named by ${right.join(', ')}`:'no team named it'}.</div>`;
+      const gv = g.find(x=>x.l.gov), lb = g.filter(x=>!x.l.gov);
+      const avg = lb.length ? Math.round(lb.reduce((a,x)=>a+(+TD.fc[x.l.key].gov),0)/lb.length) : null;
+      const self = gv && avg!=null
+        ? ` The government guessed <b>${Math.round(+TD.fc.G.gov)}</b>; the lobbies averaged <b>${avg}</b>; the score was <b>${s.gov}</b>.` : '';
+      h += `<div class="td-find">Closest guess: <b>${c.l.name}</b>, ${c.err} points out. Best served was <b>${best.name}</b> — ${right.length?`named by ${right.join(', ')}`:'no team named it'}.${self}</div>`;
     }
     return h;
   },
@@ -3066,7 +3081,7 @@ const TD_ACT = {
 function tdRender(resetScroll){
   const st = TD_STAGES[TD.st], f = TD.focus[TD.st];
   const total = TD_STAGES.reduce((s,x)=>s+x.mins,0);
-  document.getElementById('td-where').textContent = `${G.sc.name} · ${G.df.name} · ${tdTeams().length} groups`;
+  document.getElementById('td-where').textContent = `${G.sc.name} · ${G.df.name} · Government + ${activeLobbies().length} lobbies`;
   document.getElementById('td-rail').innerHTML = TD_STAGES.map((s,i)=>`
     <div class="td-ri ${i===TD.st?'on':''}" onclick="tdGoTo(${i})">
       <div class="td-ri-name">${i+1}. ${s.title}</div>

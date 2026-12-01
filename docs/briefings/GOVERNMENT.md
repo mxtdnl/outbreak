@@ -1,10 +1,10 @@
 # 🧭 Government — Briefing
 
-**Role: Emergency Public Health Director (or the facilitator, or an elected director) · Scored in every mode**
+**Team: the Government (the Emergency Public Health Director) · Scored in every mode**
 
 ## Who you represent
 
-All of Meridian City. You are the official who enters the plan each week. The lobbies argue; you decide. You answer to every group at once, and no single group can make you succeed on its own.
+All of Meridian City. Your team is the Government: you hear the lobbies, decide, and enter the plan each week. The lobbies try to influence you; you decide. You answer to every group at once, and no single group can make you succeed on its own.
 
 ## Background
 

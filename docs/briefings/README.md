@@ -1,8 +1,8 @@
 # OUTBREAK — Lobby Briefings
 
-**For participants assigned to a lobby in Classroom mode.**
+**For participants in Classroom mode: the Government team and each lobby.**
 
-Each briefing tells one lobby who it speaks for, why it matters in Meridian City, exactly how the Class Scorecard grades the government on its behalf, and what a good result looks like. Hand each group its own briefing at the start of the session. The facilitator should read all of them.
+Each briefing tells one team who it speaks for, why it matters in Meridian City, exactly how the Class Scorecard grades the government on its behalf, and what a good result looks like. Hand each group its own briefing at the start of the session. The facilitator should read all of them.
 
 | Briefing | Index | Takes part with |
 |---|---|---|
@@ -13,7 +13,7 @@ Each briefing tells one lobby who it speaks for, why it matters in Meridian City
 | [🏛️ Treasury](TREASURY.md) | Value for Money | 5 and 7 groups |
 | [👷 Trade Unions](TRADE_UNIONS.md) | Worker Protection | 7 groups |
 | [🎓 Young People](YOUNG_PEOPLE.md) | Education & Freedom | 7 groups |
-| [🧭 Government](GOVERNMENT.md) | Government score (geometric mean of the lobbies) and Debrief grade | Every mode; for whoever enters the plan |
+| [🧭 Government](GOVERNMENT.md) | Government score (geometric mean of the lobbies) and Debrief grade | Every mode; the Government team |
 
 ## Rules that apply to every lobby
 
