@@ -4,7 +4,7 @@
 
 ## Who you represent
 
-The city's finance department, its taxpayers and its future budgets. You speak for every pound of public money and for the services that will have to be cut later to pay for this emergency.
+The city's finance department, its taxpayers and its future budgets. You speak for every dollar of public money and for the services that will have to be cut later to pay for this emergency.
 
 ## Background
 
