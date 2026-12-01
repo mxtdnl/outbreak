@@ -647,6 +647,7 @@ Five discussion questions on how the score is weighted, [shielding](#g-shielding
 
 ### Buttons
 - **CLASS SCORECARD →** opens the [lobby](#g-lobby) scorecard.
+- **TEAM DEBRIEF · 60 MIN →** (Classroom mode only) opens the optional facilitated debrief ([§20](#team-debrief-optional-60-minutes)). Open it **before** the scorecard.
 - **CONFIGURE NEW SIMULATION** returns to the briefing.
 
 ---
@@ -712,6 +713,7 @@ A table with one row per week: [lockdown](#g-lockdown), [shielding](#g-shielding
 | Download [JSON](#g-json) | The full record of the run, for collating a class's results: `outbreak-<scenario>-<difficulty>-<seed>.json` |
 | Print / PDF | Prints the scorecard only, on a light background, ready to save as PDF |
 | ← Back to debrief | Returns to the debrief |
+| Team debrief · 60 min → | Classroom mode only: opens the optional Team Debrief ([§20](#team-debrief-optional-60-minutes)) |
 
 ---
 
@@ -755,8 +757,11 @@ Shows a live **[lobby](#g-lobby) scoreboard** under the ticker: each [lobby](#g-
 | Ctrl+Alt+C / Cmd+Alt+C | Anywhere | Toggle Solo / Classroom mode |
 | D | Command Centre, Classroom mode | Toggle Debate view |
 | S | Command Centre, Classroom mode | Toggle the [lobby](#g-lobby) scoreboard |
+| → / Page Down | Team Debrief | Next stage |
+| ← / Page Up | Team Debrief | Previous stage |
+| T | Team Debrief | Start or pause the stage timer |
 
-D and S are ignored while you are typing in a text field.
+D, S, T and the arrow keys are ignored while you are typing in a text field. Page Up and Page Down are what most presenter remotes send.
 
 ---
 
@@ -843,6 +848,26 @@ Twelve weeks at five minutes each is about an hour of play, plus the debrief. Fo
 - Use the **Class Reflection Questions**, which are designed for group discussion.
 - Move to the **Class Scorecard**. Ask: which [lobby](#g-lobby) was best served, which worst, and was the government "[captured](#g-capture)"? Which week in the decision log decided the outcome?
 - Ask what the model leaves out: the debrief's fifth reflection question addresses who bears the costs within groups. [§19](#19-model-behaviours-to-pre-empt) gives further examples of simplifications to discuss.
+
+### Team debrief (optional, 60 minutes)
+The closing discussion above is about the epidemic. The **Team Debrief** is about the people: how the room made decisions, worked together, performed, negotiated and influenced one another, both **inside each team** and **between groups**. It is available in Classroom mode from the Debrief and Scorecard screens; open it before the scorecard so the first stage can reveal the scores.
+
+Each of the four stages has one short activity followed by open discussion. The screen shows an opening question, the activity in two steps, and optional follow-ups in two columns, **In your team** and **Across the room**; click one to put it on the big screen, and click it again to return to the opening question. Every group gets the same questions. A notes box on each stage captures points worth keeping, and **Copy summary** or **Download summary** gives a plain-text record of the activities and notes.
+
+**Materials:** paper and pens for each team.
+
+| # | Stage | Time | Activity | Focus |
+|---|---|---|---|---|
+| 1 | Sealed Forecast | 12′ | Each team agrees one guess of the government score and the group it served best. Enter the guesses, then **Reveal the scores**; the screen shows the closest guess and which teams named the best-served group | Team performance |
+| 2 | Decision Fingerprint | 15′ | Three turning-point weeks from the run. For each, a show of hands on how the room decided: **A Agreed · B Voted · C Pushed · D Defaulted**. Click the option most people chose, or **Split** | Decision-making |
+| 3 | Scouting Report | 18′ | Each team is assigned another team (never itself) and writes two points about it: **what worked** and **what to change**. Each team reads its report aloud in about a minute; the team described replies briefly | Negotiation, influencing |
+| 4 | Cabinet Charter | 15′ | Each team writes one rule of 15 words or fewer beginning "Before we…" or "When…". Read them out, take a show of hands for each (not for your own rule) and enter the votes. The top three form the charter | Collaboration, team performance |
+
+Facilitation notes:
+- Keep the activities short; they exist to give the discussion something concrete. Most of each stage's time is for talking.
+- Use the follow-ups when the discussion stalls; you do not need to cover them all.
+- Close stage 4 with one sentence from each person: what will they take into their next group decision?
+- The timer never advances the stage. Press **+1 min** rather than cutting a good discussion short.
 
 ---
 

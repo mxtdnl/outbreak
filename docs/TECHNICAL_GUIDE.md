@@ -27,10 +27,10 @@ This document specifies the simulation engine, every mechanic and constant, the 
 
 ## 1. Architecture
 
-- **One file**: `index.html`, containing the [CSS](#g-html) (lines 11–554), the markup for all screens (556–939) and the script (940–2710). It has no dependencies, build step or server. The only external resource is Google Fonts, which have system fallbacks.
-- **Screens** are `div.screen`s. Exactly one has `.active` at a time (`showScreen`, line 2651): `screen-briefing`, `screen-command`, `screen-event`, `screen-report`, `screen-debrief`, `screen-scorecard`.
+- **One file**: `index.html`, containing the [CSS](#g-html) (lines 11–667), the markup for all screens (669–1075) and the script (1077–3153). It has no dependencies, build step or server. The only external resource is Google Fonts, which have system fallbacks.
+- **Screens** are `div.screen`s. Exactly one has `.active` at a time (`showScreen`, line 3088): `screen-briefing`, `screen-command`, `screen-event`, `screen-report`, `screen-debrief`, `screen-scorecard`, and in Classroom mode the optional `screen-teamdebrief`.
 - **[Global state](#g-global-state)**: `G` (the current game, built by `init()`), `SETUP` (scenario, difficulty and [lobby](#g-lobby) count chosen on the briefing), plus the display flags `CLASSMODE`, `DEBATEVIEW` and `SHOWSCORES`.
-- **Pure core**: `computeStep(comp, econ, sat, week, d, sc, mods)` (line 1402) has no [side effects](#g-side-effect) and does not touch the [DOM](#g-dom). Gameplay (`advanceWeek`), forecasting (`updateForecast`) and the [reference strategies](#g-reference-strategy) (`runStrategy`) all call it, so all three use exactly the same dynamics.
+- **Pure core**: `computeStep(comp, econ, sat, week, d, sc, mods)` (line 1552) has no [side effects](#g-side-effect) and does not touch the [DOM](#g-dom). Gameplay (`advanceWeek`), forecasting (`updateForecast`) and the [reference strategies](#g-reference-strategy) (`runStrategy`) all call it, so all three use exactly the same dynamics.
 - **Pure game loop**: `newGame`, `beginWeek`, `pickEvent`, `openEvent`, `applyEventOption`, `decisionCost` and `stepGame` hold every state change of a played week without touching the [DOM](#g-dom). The page's handlers (`init`, `enterWeek`, `showEventModal`, `chooseEventOption`, `advanceWeek`, `getDecisions`) wrap them, and `tools/calibrate.js` calls them directly, so the [calibration](#g-calibration) harness plays exactly the game the page plays.
 - **The [DOM](#g-dom) holds the decision state**: slider and toggle values are read back from the [DOM](#g-dom) by `getDecisions()` every time they are needed. Tiered policies and vaccine priority are kept in `G` (`G.lock`, `G.shield`, `G.finance`, `G.vaxPriority`). Neither is reset between weeks, so the plan persists.
 - **Persistence**: only `localStorage['outbreak-mode']` (`solo` | `class`). Game state is not saved.
@@ -52,13 +52,14 @@ This document specifies the simulation engine, every mechanic and constant, the 
 | PANELS | `showCommand`, `updateStatsPanel`, `updateTicker`, `ADVISORS` |
 | CHARTS | `setupCanvas`, `drawEpiChart`, `drawReffChart`, `drawEconSatChart`, `drawSeirChart`, `drawCompareChart` |
 | DEBRIEF / SCORECARD / EXPORTS | `runStrategy`, `REF_STRATS`, `buildDebrief`, `buildScorecard`, `runRecord`, `exportCSV`, `exportJSON`, `copyScorecard` |
+| TEAM DEBRIEF | `TD_STAGES`, `TD_ACT`, `openTeamDebrief`, `tdTurningPoints`, `tdPairs`, `tdCharter`, `tdRender`, `tdText`, `tdCopy`, `tdExport` |
 | DISPLAY MODE | `setMode`, `setDebate`, `applyViewState`, `updateProposalBar`, `updateLobbyBar` |
 
 ---
 
 ## 2. Constants and parameter tables
 
-### Global (lines 938–948)
+### Global (lines 1081–1091)
 
 | Constant | Value | Meaning |
 |---|---|---|
@@ -329,7 +330,7 @@ Across 4,000 random 12-week policies (4 scenarios × Standard/Hard × 500), chan
 
 ## 5. Decisions and costing
 
-`getDecisions()` (line 1603) reads:
+`getDecisions()` (line 1756) reads:
 - the sliders `r-perm … r-comms` (integers 0–5); `vax` is forced to 0 if `G.week < sc.vaxWeek`;
 - the toggles `p-masks`, `p-schools`, `p-travel`;
 - `G.lock`, `G.shield`, `G.finance`, `G.vaxPriority`.
@@ -351,7 +352,7 @@ Available budget = `G.budget + G.eventMods.bonusBudget`. After a week runs, the 
 
 ## 6. Forecasting engine
 
-`updateForecast(d)` (line 1663).
+`updateForecast(d)` (line 1816).
 
 ### Gating
 - `funded = G.lastEpi` (the level committed in the previous completed week). `pending = d.epi` (the live slider).
@@ -396,13 +397,13 @@ baseMods() = { r0Delta:0, ifrMult:1, lockEffMult:1, complyMult:1, capMult:1,
 
 `enterWeek` resets `G.eventMods` to `baseMods()` and `G.eventCost` to 0, then adds any [banked](#g-bank) vaccine doses (§4.6). An event response's `apply(m)` changes `G.eventMods`, and its `cost` sets `G.eventCost`. **All event effects last one week**, and the event text says so: the [variant](#g-variant) card describes a "one-week surge", and the burnout and misinformation cards state the effect "this week" and no longer claim that staffing or communications reduce them, since neither is modelled.
 
-### 7.2 Scheduling (`buildEventSchedule`, line 1345)
+### 7.2 Scheduling (`buildEventSchedule`, line 1494)
 Uses the [seeded](#g-seed) [RNG](#g-rng):
 1. A **[variant](#g-variant)** is placed in week `3 + floor(rng·3)`, which is week 3, 4 or 5.
 2. Further events, up to `df.events` in total, are placed in distinct weeks chosen uniformly from `[3..11]`. Each event type is drawn uniformly from the pool `['variant','fatigue','misinfo','erosion','aid','vaxboost']`. For `storm`, a second `'variant'` entry is added at the front, giving 2/7 odds per draw. There is a guard of 100 iterations.
 3. The same event type can occur more than once. Weeks 1, 2 and 12 never hold a [scheduled event](#g-scheduled-event). (The code comment says "weeks 2..11"; the candidate list actually starts at 3.)
 
-### 7.3 Triggered events (`pickEvent`, line 1548)
+### 7.3 Triggered events (`pickEvent`, line 1698)
 These are evaluated in `enterWeek` only if the week has no [scheduled event](#g-scheduled-event) and `G.week − G.lastCondWeek ≥ 2`. The conditions use `last = G.history[-1]` (the week just completed) and its `dec`. They are checked in this order, and the first match fires:
 
 | Event | Condition |
@@ -469,7 +470,7 @@ afterReport()                                   (CONTINUE)
 
 ## 9. Debrief scoring and reference strategies
 
-### Composite (`buildDebrief`, line 2302)
+### Composite (`buildDebrief`, line 2456)
 
 ```
 deathScore = max(0, 100 − totalDeaths/100)
@@ -514,7 +515,7 @@ In a "do nothing" run the economy reaches 0 because of deaths (−newDeaths/90),
 
 ## 10. Lobby scoring (Class Scorecard)
 
-`computeLobbyScores()` (line 1076). Here `wk` is the set of history records with week > 0, and `cal = LOBBY_CAL[difficulty]`, falling back to `hard`.
+`computeLobbyScores()` (line 1217). Here `wk` is the set of history records with week > 0, and `cal = LOBBY_CAL[difficulty]`, falling back to `hard`.
 
 ### Calibration table
 
@@ -672,7 +673,7 @@ The chart helpers `CFS` (font ×1.8), `CLW` (line ×1.9), `CDOT` (dot ×1.7), `C
 - **Keys**: Ctrl/Cmd+Alt+C works globally. Bare `D` and `S` work only in class mode on the command screen, and are ignored while focus is in a text input, textarea or contenteditable element.
 
 ### Advisors and ticker
-Both are [pure functions](#g-pure-function) of `G`, the current decisions and the last history record. They hold no state of their own. See `ADVISORS` (line 1948) and `updateTicker` (line 1927) for the exact conditions.
+Both are [pure functions](#g-pure-function) of `G`, the current decisions and the last history record. They hold no state of their own. See `ADVISORS` (line 2102) and `updateTicker` (line 2081) for the exact conditions.
 
 ---
 
