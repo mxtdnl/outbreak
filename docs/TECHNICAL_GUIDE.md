@@ -426,7 +426,7 @@ Each event has `build(G, sev) → ctx` (body text and parameters) and `opts(ctx)
 | **vaxboost** | — | $0.4M: bonusVax +22,000 · free: bonusVax +13,000 |
 | **protests** | (sev unused) | free: sat −1, lockEff ×0.68 · free: sat −8, comply ×0.75 · $1.0M: sat −2 |
 | **superspreader** | `extra = 9000·sev` | $1.2M: extraInf += 0.2·extra · $0.5M: extraInf += 0.5·extra, sat −2 · free: extraInf += extra |
-| **strike** | `mult = 0.68` (not scaled by sev) | $1.2M: cap ×0.95 · $0.5M: cap ×0.85 · free: cap ×0.68, sat −4 |
+| **strike** | `mult = 0.68` (not scaled by sev) | $1.2M: cap ×0.95 · $0.5M: cap ×0.85 · free: cap ×0.68, sat −4. 7-group mode: Trade Unions −8 ($0.5M) / −15 (free) |
 
 `satDelta` from an event is added inside the satisfaction formula, so it is applied once, in the same week.
 
@@ -544,7 +544,8 @@ T = clamp(round(core · (2 − frac) · effK), 0, 100)
 W     = logIndex(max(1, Dg), gd.best, gd.worst)                 # working-age deaths
 dmg_w = LOCK_ECON[lock] + 2·schools + 1.5·travel + SHIELD_ECON[shield]   # per week
 cover = 100 · Σ dmg_w · FIN_RELIEF[finance_w] / FIN_RELIEF[2]  ÷  Σ dmg_w   (100 if Σ dmg_w = 0)
-U     = round(0.6·W + 0.4·cover)                                # UNION_W
+strike = Σ over wk of event.unionPenalty                        # STRIKE_PENALTY per walkout response
+U     = max(0, round(0.6·W + 0.4·cover) − strike)               # UNION_W
 
 # Young People (7-group mode)
 b_w    = 0.45·schools + 0.35·lock/3 + 0.10·travel + 0.10·masks  # YOUTH_W, per week, 0..1
@@ -562,6 +563,10 @@ Before week 1, the means fall back to the current values, and [peak](#g-peak) ut
 Each entry in [`LOBBIES`](#g-lobby) has a `tier` (3, 5 or 7): the smallest setup [lobby](#g-lobby) count that includes it. `activeLobbies()` returns the entries with `tier ≤ SETUP.lobbies`.
 
 `cover` weights each week by the economic damage its restrictions do, which is the quantity financial support relieves in `computeStep`. It measures how much of the pay lost to restrictions was replaced: full support in every restricted week gives 100, none gives 0. With no restrictions at all, nothing is lost and `cover` is 100, so the union [index](#g-index) then rests on deaths alone.
+
+`strike` is the Hospital Staff Walkout deduction. Each walkout response carries a `unionPenalty` (agency and military reserves 8, refusing to negotiate 15, meeting demands 0, from `STRIKE_PENALTY`), set only when Trade Unions is an active [lobby](#g-lobby). `applyEventOption` stores the choice in `G.eventChoice`, and `stepGame` copies its name and penalty into the week's `history[].event`. The event card states the penalties in 7-group mode only.
+
+The walkout penalty is the main reason Trade Unions scores 0 more often than before (Standard 6.0% → 14.4%, Hard 6.9% → 23.0% of sampled runs). Walkouts trigger when hospitals are over 80% full, so they come in games where working-age deaths are already high, and the harness's "cheapest response" mode refuses every walkout. Real players see the penalty on the card, so the sampled share is probably an upper bound; this is an inference, not a measured result.
 
 The Young People burden counts school closures most heavily because the young carry almost none of the mortality risk but all of the lost schooling. [Shielding](#g-shielding) is excluded: it restricts the vulnerable group, not the young. The [index](#g-index) depends only on decisions, so a class can see in advance what each plan will cost this [lobby](#g-lobby).
 
@@ -583,17 +588,17 @@ On top of these, eight named strategies run on every scenario × [seed](#g-seed)
 - `yb`: the 95th percentile of mean youth burden in Standard sampled play (0.55), used for every difficulty. The burden is a policy quantity: difficulty changes what restrictions achieve, not what they impose on the young. The 99th percentile (0.80) was tried first and left the [index](#g-index) bunched near the top (median 80), so this [lobby](#g-lobby) was almost never the weakest. The per-difficulty 95th percentiles (Hard 0.44, Nightmare 0.35) are lower only because tighter budgets make sampled plans less restrictive.
 - `UNION_W` was set to 0.6 / 0.4 after comparing 0.7 / 0.3, 0.6 / 0.4 and 0.5 / 0.5 on Standard. Raising the pay-coverage weight lowers the union [index](#g-index)'s correlation with the Vulnerable [index](#g-index) (0.83, 0.73, 0.58), but raises what "do nothing" scores (30, 40, 50), because a run with no restrictions has full pay coverage. 0.6 / 0.4 keeps "do nothing" at a D on Standard.
 
-**Results (`--n 20000`, 2026-11-30).**
+**Results (`--n 20000`, 2026-12-01, including the walkout penalty).**
 
 | | Standard | Hard |
 |---|---|---|
-| U median (p10–p90) | 23 (3–49) | 16 (2–37) |
+| U median (p10–p90) | 22 (0–49) | 13 (0–36) |
 | Y median (p10–p90) | 63 (21–89) | 73 (37–93) |
-| U pinned at 0 / 100 | 6.0% / 0.0% | 6.9% / 0.0% |
+| U pinned at 0 / 100 | 14.4% / 0.0% | 23.0% / 0.0% |
 | Y pinned at 0 / 100 | 5.2% / 3.0% | 2.3% / 3.8% |
-| Correlation of U with P / E | 0.77 / 0.45 | 0.68 / 0.53 |
+| Correlation of U with P / E | 0.79 / 0.46 | 0.69 / 0.52 |
 | Correlation of Y with P / S | −0.20 / 0.34 | −0.13 / 0.28 |
-| Government median, 5 / 7 groups | 30 / 30 | 23 / 25 |
+| Government median, 5 / 7 groups | 30 / 30 | 23 / 22 |
 
 The Young People [index](#g-index) is the only one that runs against the health [lobbies](#g-lobby) (negative correlation with Vulnerable and Healthcare). The government score has a similar distribution with 5 and 7 groups, so the existing [grade bands](#g-grade-band) are kept for 7-group mode.
 
@@ -627,14 +632,14 @@ if finance > 0: served += '+Public'
   government: { index, grade, captureSpread, strongest, weakest },
   raw: { finalEconomy, meanEconomy, finalSatisfaction, meanSatisfaction,
          totalDeaths, totalVaccinated, vaccineProtectedFinal, variantR0Final,
-         vulnerableDeaths, generalDeaths, payCoveredPct, youthBurden,
+         vulnerableDeaths, generalDeaths, payCoveredPct, strikePenalty, youthBurden,
          schoolClosedWeeks, peakHospitalUtilPct, totalSpent, budgetAvailable },
-  weeks_detail: [ { week, event, decisions, economy, satisfaction, newCases,
+  weeks_detail: [ { week, event, eventChoice, decisions, economy, satisfaction, newCases,
                     newDeaths, cumulativeDeaths, infectious, Reff, hospitalUtilPct } ] }
 ```
 
 - **[JSON](#g-json)** — `JSON.stringify(runRecord(), null, 2)`.
-- **[CSV](#g-csv)** — four blocks separated by blank lines: `SUMMARY`, `LOBBY SCORES` (with a Government row), `RAW OUTCOMES` (key,value) and `WEEK BY WEEK`. The week-by-week columns are: `week,event,lock,shield,finance,masks,schools,travel,perm,surge,staff,test,vax,vaxPriority,epi,poe,comms,spend,economy,satisfaction,newCases,newDeaths,cumulativeDeaths,infectious,Reff,hospitalUtilPct`. Fields containing a quote, comma or newline are quoted.
+- **[CSV](#g-csv)** — four blocks separated by blank lines: `SUMMARY`, `LOBBY SCORES` (with a Government row), `RAW OUTCOMES` (key,value) and `WEEK BY WEEK`. The week-by-week columns are: `week,event,eventChoice,lock,shield,finance,masks,schools,travel,perm,surge,staff,test,vax,vaxPriority,epi,poe,comms,spend,economy,satisfaction,newCases,newDeaths,cumulativeDeaths,infectious,Reff,hospitalUtilPct`. Fields containing a quote, comma or newline are quoted.
 - **Filename** — `outbreak-<scenario key>-<difficulty key>-<seed with non-alphanumerics removed>.{json,csv}`.
 - **Copy** — a fixed-width text summary through `navigator.clipboard`, falling back to `execCommand('copy')` and then `window.prompt`.
 - **Print** — the `@media print` rules hide every screen except the scorecard and use a light, single-column layout.

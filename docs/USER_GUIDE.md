@@ -328,7 +328,7 @@ These only happen in weeks without a planned event, and never two weeks running.
 | 💉 **Vaccine Supply Windfall** (good news) | Extra vaccine doses this week | Fast-track ($0.4M, 22,000 doses) · standard (free, 13,000 doses) |
 | 📢 **Anti-Restriction Protests** | [Satisfaction](#g-satisfaction) and [compliance](#g-compliance) hit | Ease restrictions (free, [lockdown](#g-lockdown) weaker) · hold firm (free, big [satisfaction](#g-satisfaction) loss) · dialogue and support ($1.0M) |
 | 🦠 **[Super-Spreader](#g-super-spreader) Cluster** | A sudden jump of about 9,000 or more infections | Mass testing ($1.2M) · local [lockdown](#g-lockdown) ($0.5M) · [contact tracing](#g-contact-tracing) only (free) |
-| ⛑️ **Hospital Staff Walkout** | Fewer working hospital beds this week | Meet demands ($1.2M) · agency and military staff ($0.5M) · refuse (free, big capacity loss) |
+| ⛑️ **Hospital Staff Walkout** | Fewer working hospital beds this week | Meet demands ($1.2M) · agency and military staff ($0.5M) · refuse (free, big capacity loss). When Trade Unions score you, agency staff costs 8 of their points and refusing costs 15 |
 
 The card tells you, in teal text, when an earlier investment has softened the blow.
 
@@ -370,7 +370,7 @@ Each **[lobby](#g-lobby)**, an interest group that pushes the government to serv
 | 🛡️ Vulnerable | How few vulnerable people died |
 | 🏥 Healthcare | How full the hospitals got at their worst |
 | 🏛️ Treasury | Good results for the money spent. Spending little and achieving nothing scores 0 |
-| 👷 Trade Unions | How few working-age people died, and how much of the pay that workers lost to restrictions you replaced with financial support |
+| 👷 Trade Unions | How few working-age people died, how much of the pay that workers lost to restrictions you replaced with financial support, and how you treated striking hospital staff |
 | 🎓 Young People | How lightly restrictions fell on young people. Closing schools costs most, then [lockdowns](#g-lockdown), travel restrictions and masks |
 
 Your facilitator chooses whether 3, 5 or 7 groups score you. With 3, only Business, General Public and Vulnerable take part. With 5, Healthcare and Treasury join. With 7, Trade Unions and Young People join as well.

@@ -1035,7 +1035,8 @@ const LOBBIES = [
   { key:'T', name:'Treasury',       metric:'Value for Money',    ico:'🏛️', c:'#f5a000', core:false,
     raw:s=>`${fmt(s.spent)} of ${fmt(s.maxBudget)} (${Math.round(s.frac*100)}%)` },
   { key:'U', name:'Trade Unions',   metric:'Worker Protection',  ico:'👷', c:'#e74c3c', tier:7,
-    raw:s=>`${fmtN(s.gDeaths)} working-age deaths · ${Math.round(s.cover)}% of lost pay covered` },
+    raw:s=>`${fmtN(s.gDeaths)} working-age deaths · ${Math.round(s.cover)}% of lost pay covered`
+          + (s.strikePenalty ? ` · −${s.strikePenalty} for strike handling` : ``) },
   { key:'Y', name:'Young People',   metric:'Education & Freedom', ico:'🎓', c:'#ff7eb6', tier:7,
     raw:s=>`schools shut ${s.schoolWks} wk · mean lockdown ${s.meanLock.toFixed(1)}/3` },
 ];
@@ -1049,6 +1050,9 @@ function activeLobbies(){ return LOBBIES.filter(l=>l.tier<=SETUP.lobbies); }
 const YOUTH_W = { schools:0.45, lock:0.35, travel:0.10, masks:0.10 };
 // Trade Unions: 60% working-age deaths, 40% share of lost pay covered by support.
 const UNION_W = { deaths:0.6, cover:0.4 };
+// Trade Unions: points deducted for each Hospital Staff Walkout handled by
+// strike-breaking (agency staff and military reserves) or by refusing to negotiate.
+const STRIKE_PENALTY = { reserves:8, refuse:15 };
 function lobbyCal(){ return LOBBY_CAL[SETUP.difficulty] || LOBBY_CAL[CAL_FALLBACK]; }
 function calIsExact(){ return !!LOBBY_CAL[SETUP.difficulty]; }
 
@@ -1106,7 +1110,8 @@ function computeLobbyScores(){
     const dmg = LOCK_ECON[d.lock||0] + (d.schools?2:0) + (d.travel?1.5:0) + SHIELD_ECON[d.shield||0];
     lost += dmg; covered += dmg * FIN_RELIEF[d.finance||0] / FIN_RELIEF[FIN_RELIEF.length-1]; });
   const cover = lost>0 ? 100*covered/lost : 100;
-  const U = Math.round(UNION_W.deaths*W + UNION_W.cover*cover);
+  const strikePenalty = wk.reduce((a,h)=>a+((h.event&&h.event.unionPenalty)||0), 0);
+  const U = Math.max(0, Math.round(UNION_W.deaths*W + UNION_W.cover*cover) - strikePenalty);
 
   // Young People: mean weekly restriction burden, scaled so cal.yb maps to 0.
   const burden = wk.length ? wk.reduce((a,h)=>{ const d = h.dec||{};
@@ -1118,7 +1123,7 @@ function computeLobbyScores(){
 
   const s = { E,S,P,H,T,U,Y, finalE:G.economy, finalS:G.satisfaction, meanE, meanS,
               vDeaths, peakUtil, spent:G.totalSpent, maxBudget, frac,
-              gDeaths, workerIdx:W, cover, burden, schoolWks, meanLock };
+              gDeaths, workerIdx:W, cover, strikePenalty, burden, schoolWks, meanLock };
 
   // Geometric mean across active lobbies — non-substitutable, so a government
   // cannot buy a good score by serving one group and abandoning another.
@@ -1289,14 +1294,21 @@ const EVENTS = {
   },
   strike: {
     icon:'⛑️', kicker:'WORKFORCE ALERT', title:'Hospital Staff Walkout', conditional:true,
-    build(G, sev){ return { body:`Understaffing under a heavy patient load has triggered industrial action. Effective hospital capacity is cut by up to ${Math.round(32*sev)}% this week.`, sev }; },
-    opts(ctx){ const v = ctx.sev; return [
+    // unionPenalty: points off the Trade Unions index for the rest of the game.
+    // Only shown, and only scored, when Trade Unions is an active lobby.
+    build(G, sev){
+      const unions = activeLobbies().some(l=>l.key==='U');
+      let body = `Understaffing under a heavy patient load has triggered industrial action. Effective hospital capacity is cut by up to ${Math.round(32*sev)}% this week.`;
+      if (unions) body += ` <span class="evt-syn">The Trade Unions are watching how you treat the strikers. Replacing them with agency staff and military reserves costs ${STRIKE_PENALTY.reserves} points on the Trade Unions score, and refusing to negotiate costs ${STRIKE_PENALTY.refuse}. Meeting the staff's demands costs nothing with the unions.</span>`;
+      return { body, sev, unions };
+    },
+    opts(ctx){ const v = ctx.sev, u = n => ctx.unions ? ` · −${n} Trade Unions` : ``; return [
       { name:'Meet staffing demands', cost:1.2e6, note:`Capacity almost fully restored (−${Math.round(5*v)}%)`,
-        apply(m){ m.capMult *= (1 - 0.05*v); } },
-      { name:'Bring in agency & military reserves', cost:0.5e6, note:`Partly restores capacity (−${Math.round(15*v)}%)`,
-        apply(m){ m.capMult *= (1 - 0.15*v); } },
-      { name:'Refuse to negotiate', cost:0, note:`Capacity cut hard (−${Math.round(32*v)}%) · −4 satisfaction`,
-        apply(m){ m.capMult *= (1 - 0.32*v); m.satDelta -= 4; } },
+        unionPenalty:0, apply(m){ m.capMult *= (1 - 0.05*v); } },
+      { name:'Bring in agency & military reserves', cost:0.5e6, note:`Partly restores capacity (−${Math.round(15*v)}%)${u(STRIKE_PENALTY.reserves)}`,
+        unionPenalty:ctx.unions?STRIKE_PENALTY.reserves:0, apply(m){ m.capMult *= (1 - 0.15*v); } },
+      { name:'Refuse to negotiate', cost:0, note:`Capacity cut hard (−${Math.round(32*v)}%) · −4 satisfaction${u(STRIKE_PENALTY.refuse)}`,
+        unionPenalty:ctx.unions?STRIKE_PENALTY.refuse:0, apply(m){ m.capMult *= (1 - 0.32*v); m.satDelta -= 4; } },
     ]; }
   },
   aid: {
@@ -1538,7 +1550,7 @@ function decisionCost(d){
 
 // Start-of-week bookkeeping. Returns the event to show this week, or null.
 function beginWeek(){
-  G.eventMods = baseMods(); G.eventCost=0; G.activeEvent=null;
+  G.eventMods = baseMods(); G.eventCost=0; G.activeEvent=null; G.eventChoice=null;
   if (G.week >= G.sc.vaxWeek && G.vaxBank > 0){
     G.eventMods.bonusVax += G.vaxBank; G.vaxReleased = G.vaxBank; G.vaxBank = 0;
   }
@@ -1570,6 +1582,7 @@ function openEvent(evId){
 function applyEventOption(opt){
   opt.apply(G.eventMods);
   G.eventCost = opt.cost;
+  G.eventChoice = { name:opt.name, unionPenalty:opt.unionPenalty||0 };
 }
 
 // Runs the week on decisions `d` and records it. The caller has already checked
@@ -1589,7 +1602,9 @@ function stepGame(d){
     dec:{ perm:d.perm, surge:d.surge, staff:d.staff, test:d.test, vax:d.vax, epi:d.epi, poe:d.poe, comms:d.comms,
           lock:d.lock, shield:d.shield, finance:d.finance,
           masks:d.masks, schools:d.schools, travel:d.travel, vaxPriority:d.vaxPriority, spend:d.total },
-    event: G.activeEvent ? { icon:EVENTS[G.activeEvent].icon, title:EVENTS[G.activeEvent].title } : null,
+    event: G.activeEvent ? { icon:EVENTS[G.activeEvent].icon, title:EVENTS[G.activeEvent].title,
+                             choice:G.eventChoice?G.eventChoice.name:null,
+                             unionPenalty:G.eventChoice?G.eventChoice.unionPenalty:0 } : null,
   });
   G.totalSpent += d.total;
   G.totalVaccinated += res.vaxGiven;
@@ -1880,7 +1895,8 @@ function chooseEventOption(opt){
   const e = EVENTS[G.activeEvent];
   document.getElementById('ev-panel').style.display='block';
   document.getElementById('ev-body').innerHTML = `<b>${e.title.replace(/&amp;/g,'&')}</b> — you chose: ${opt.name}. `
-    + (G.activeEvent==='variant' ? `The variant's R₀ increase is permanent and builds from this week.` : `Effects apply to this week.`);
+    + (G.activeEvent==='variant' ? `The variant's R₀ increase is permanent and builds from this week.` : `Effects apply to this week.`)
+    + (opt.unionPenalty ? ` The Trade Unions score loses ${opt.unionPenalty} points for the rest of the game.` : ``);
   showCommand();
 }
 
@@ -2486,11 +2502,12 @@ function runRecord(){
            totalVaccinated:Math.round(G.totalVaccinated), vaccineProtectedFinal:Math.round(totals(G.comp).V),
            variantR0Final:+(G.r0Variant||0).toFixed(2),
            vulnerableDeaths:Math.round(s.vDeaths), generalDeaths:Math.round(G.comp.Dg),
-           payCoveredPct:+s.cover.toFixed(1), youthBurden:+s.burden.toFixed(3), schoolClosedWeeks:s.schoolWks,
+           payCoveredPct:+s.cover.toFixed(1), strikePenalty:s.strikePenalty, youthBurden:+s.burden.toFixed(3), schoolClosedWeeks:s.schoolWks,
            peakHospitalUtilPct:+s.peakUtil.toFixed(1),
            totalSpent:Math.round(s.spent), budgetAvailable:Math.round(s.maxBudget) },
     weeks_detail: G.history.filter(h=>h.week>0).map(h=>({
       week:h.week, event:h.event?h.event.title.replace(/&amp;/g,'&'):null,
+      eventChoice:h.event?h.event.choice:null,
       decisions:h.dec, economy:h.economy, satisfaction:h.satisfaction,
       newCases:Math.round(h.newCases), newDeaths:Math.round(h.newDeaths),
       cumulativeDeaths:Math.round(h.D), infectious:Math.round(h.I),
@@ -2530,8 +2547,8 @@ function exportCSV(){
   lines.push('');
   lines.push('WEEK BY WEEK');
   const dk = ['lock','shield','finance','masks','schools','travel','perm','surge','staff','test','vax','vaxPriority','epi','poe','comms','spend'];
-  lines.push(['week','event',...dk,'economy','satisfaction','newCases','newDeaths','cumulativeDeaths','infectious','recovered','vaccinated','newlyVaccinated','variantR0','Reff','hospitalUtilPct'].join(','));
-  r.weeks_detail.forEach(w=>lines.push([w.week,w.event,...dk.map(k=>(w.decisions||{})[k]),
+  lines.push(['week','event','eventChoice',...dk,'economy','satisfaction','newCases','newDeaths','cumulativeDeaths','infectious','recovered','vaccinated','newlyVaccinated','variantR0','Reff','hospitalUtilPct'].join(','));
+  r.weeks_detail.forEach(w=>lines.push([w.week,w.event,w.eventChoice,...dk.map(k=>(w.decisions||{})[k]),
     w.economy,w.satisfaction,w.newCases,w.newDeaths,w.cumulativeDeaths,w.infectious,w.recovered,w.vaccinated,w.newlyVaccinated,w.variantR0,w.Reff,w.hospitalUtilPct].map(esc).join(',')));
   download(runSlug()+'.csv', lines.join('\n'), 'text/csv');
 }
