@@ -346,10 +346,10 @@ canvas { display:block; }
    ══════════════════════════════════════════════════════════ */
 .mode-row { display:flex; align-items:center; gap:8px; margin-top:12px; }
 .mode-row label { font-family:'DM Mono', ui-monospace, 'SF Mono', Consolas, monospace; font-size:10px; letter-spacing:1px; color:var(--text3); text-transform:uppercase; }
-.mode-btn, .lob-btn { background:var(--surf2); border:1px solid var(--bord); color:var(--text2);
+.mode-btn, .lob-btn, .dbm-btn { background:var(--surf2); border:1px solid var(--bord); color:var(--text2);
   font-family:'DM Mono', ui-monospace, 'SF Mono', Consolas, monospace; font-size:10px; padding:6px 12px; cursor:pointer; transition:all .12s; }
-.mode-btn:hover, .lob-btn:hover { border-color:var(--amber-d); color:var(--text); }
-.mode-btn.on, .lob-btn.on { background:rgba(245,160,0,.10); border-color:var(--amber); color:var(--amber); }
+.mode-btn:hover, .lob-btn:hover, .dbm-btn:hover { border-color:var(--amber-d); color:var(--text); }
+.mode-btn.on, .lob-btn.on, .dbm-btn.on { background:rgba(245,160,0,.10); border-color:var(--amber); color:var(--amber); }
 
 [data-mode="class"] { --bg:#0a1826; --surf:#11253a; --surf2:#173049; --bord:#2d5074; --bord2:#42688d; --text3:#a3c6e0; }
 [data-mode="class"] body { font-size:19px; }
@@ -540,6 +540,9 @@ canvas { display:block; }
   font-family:'Bebas Neue', 'Arial Narrow', Impact, sans-serif; font-size:22px; letter-spacing:3px; padding:11px 40px; cursor:pointer; transition:all .15s; }
 .td-entry:hover { background:var(--teal); color:#000; }
 [data-mode="class"] .td-entry { display:block; }
+[data-mode="class"][data-debrief="plain"] .td-entry { display:none; }
+.debrief-row { display:none; }
+[data-mode="class"] .debrief-row { display:flex; }
 .sc-actions .td-entry { margin:0; font-size:18px; padding:9px 22px; }
 
 #screen-teamdebrief { flex-direction:column; height:100vh; overflow:hidden; }
@@ -696,6 +699,11 @@ canvas { display:block; }
           <label>Display</label>
           <button class="mode-btn on" data-m="solo"  onclick="setMode('solo')">Solo</button>
           <button class="mode-btn"    data-m="class" onclick="setMode('class')">Classroom</button>
+        </div>
+        <div class="mode-row debrief-row">
+          <label>Debrief</label>
+          <button class="dbm-btn"    data-d="plain"    onclick="setDebriefMode('plain')" title="Results and Class Scorecard only">Plain</button>
+          <button class="dbm-btn on" data-d="detailed" onclick="setDebriefMode('detailed')" title="Adds the four-stage Team Debrief (about 60 min)">Detailed</button>
         </div>
         <div class="mode-row">
           <label>Lobbies</label>
@@ -3055,6 +3063,13 @@ function updateProposalBar(){
   bar.innerHTML = html;
   bar.classList.add('on');
 }
+// Plain: results and scorecard only. Detailed: also offers the four-stage Team Debrief.
+function setDebriefMode(m){
+  m = (m === 'plain') ? 'plain' : 'detailed';
+  document.documentElement.dataset.debrief = m;
+  try { localStorage.setItem('outbreak-debrief', m); } catch(e){}
+  document.querySelectorAll('.dbm-btn').forEach(b=>b.classList.toggle('on', b.dataset.d===m));
+}
 function setLobbyCount(n){
   SETUP.lobbies = n;
   document.querySelectorAll('.lob-btn').forEach(b=>b.classList.toggle('on', +b.dataset.l===n));
@@ -3148,6 +3163,9 @@ updateBriefStats();
   let m = 'solo';
   try { m = localStorage.getItem('outbreak-mode') || 'solo'; } catch(e){}
   setMode(m === 'class' ? 'class' : 'solo');
+  let d = 'detailed';
+  try { d = localStorage.getItem('outbreak-debrief') || 'detailed'; } catch(e){}
+  setDebriefMode(d);
   setLobbyCount(SETUP.lobbies);
 })();
 </script>
