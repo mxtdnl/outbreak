@@ -560,6 +560,10 @@ canvas { display:block; }
   [data-mode="class"] .db-stats { grid-column:1 / -1; }
 }
 @media (max-width: 1100px) { [data-mode="class"] .db-cols { grid-template-columns:1fr; } }
+/* Detailed debrief: the headline grade and score tiles stay off screen so the
+   Team Debrief's Sealed Forecast is not anchored by them. */
+[data-mode="class"][data-debrief="detailed"] .db-grade,
+[data-mode="class"][data-debrief="detailed"] .db-stats { display:none; }
 @media (max-height: 850px) {
   [data-mode="class"] .db-title { font-size:44px; }
   [data-mode="class"] .grade-badge { font-size:56px; }
