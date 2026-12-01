@@ -282,6 +282,8 @@ canvas { display:block; }
 .rq .rq-ctx { font-family:'DM Mono', ui-monospace, 'SF Mono', Consolas, monospace; font-size:10px; color:var(--text3); line-height:1.5; }
 .btn-restart { display:block; margin:24px auto 0; background:transparent; color:var(--amber); border:1px solid var(--amber); font-family:'Bebas Neue', 'Arial Narrow', Impact, sans-serif; font-size:20px; letter-spacing:3px; padding:11px 40px; cursor:pointer; transition:all .15s; }
 .btn-restart:hover { background:var(--amber); color:#000; }
+.db-actions { display:flex; flex-direction:column; align-items:center; margin-top:24px; }
+.db-actions .btn-restart { margin-top:24px; }
 
 /* ══════════════════════════════════════════════════════════
    LOBBY SCOREBOARD (classroom)
@@ -520,7 +522,55 @@ canvas { display:block; }
 [data-mode="class"] .ev { font-size:18px; }
 [data-mode="class"] .rpt-reflect p { font-size:18px; }
 
-[data-mode="class"] .db-inner, [data-mode="class"] .sc-inner { max-width:1100px; }
+[data-mode="class"] .sc-inner { max-width:1100px; }
+/* Classroom debrief: one-screen layout. Head row (title · grade · stats),
+   then evidence on the left and the reflection questions on the right. */
+[data-mode="class"] #screen-debrief { padding:22px 28px 28px; }
+[data-mode="class"] .db-inner { max-width:1760px; }
+[data-mode="class"] .db-head { display:grid; grid-template-columns:auto auto 1fr; align-items:center; gap:28px; margin-bottom:16px; }
+[data-mode="class"] .db-title { font-size:56px; text-align:left; line-height:1; margin:0; }
+[data-mode="class"] .db-sub { font-size:15px; letter-spacing:1px; text-align:left; margin:6px 0 0; }
+[data-mode="class"] .db-grade { margin:0; }
+[data-mode="class"] .grade-badge { font-size:72px; padding:0 18px; }
+[data-mode="class"] .grade-lbl { font-size:13px; letter-spacing:1px; margin-top:4px; }
+[data-mode="class"] .db-stats { margin:0; }
+[data-mode="class"] .db-stats .bstat { padding:10px 8px; }
+[data-mode="class"] .db-cols { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:16px; align-items:start; }
+[data-mode="class"] .db-sec { padding:16px 20px; }
+[data-mode="class"] .db-sec h3 { margin-bottom:10px; }
+[data-mode="class"] .cmp-wrap { height:clamp(200px, 30vh, 330px); }
+[data-mode="class"] .cmp-legend { gap:6px 16px; }
+[data-mode="class"] .db-outcomes { line-height:1.6; }
+[data-mode="class"] .rq { margin-bottom:12px; padding-bottom:12px; }
+[data-mode="class"] .rq p { line-height:1.45; margin-bottom:4px; }
+[data-mode="class"] .db-actions { flex-direction:row; justify-content:center; gap:14px; margin-top:18px; }
+[data-mode="class"] .db-actions .td-entry, [data-mode="class"] .db-actions .btn-restart { margin:0; }
+@media (max-width: 1500px) {
+  [data-mode="class"] .db-head { gap:18px; }
+  [data-mode="class"] .db-title { font-size:40px; }
+  [data-mode="class"] .db-sub { font-size:12px; letter-spacing:.5px; }
+  [data-mode="class"] .grade-badge { font-size:52px; padding:0 14px; }
+  [data-mode="class"] .grade-lbl { font-size:11px; }
+  [data-mode="class"] .db-stats { gap:8px; }
+  [data-mode="class"] .bstat-val { font-size:30px; }
+  [data-mode="class"] .bstat-label { font-size:11px; }
+}
+@media (max-width: 1180px) {
+  [data-mode="class"] .db-head { grid-template-columns:auto 1fr; }
+  [data-mode="class"] .db-stats { grid-column:1 / -1; }
+}
+@media (max-width: 1100px) { [data-mode="class"] .db-cols { grid-template-columns:1fr; } }
+/* Detailed debrief: the headline grade and score tiles stay off screen so the
+   Team Debrief's Sealed Forecast is not anchored by them. */
+[data-mode="class"][data-debrief="detailed"] .db-grade,
+[data-mode="class"][data-debrief="detailed"] .db-stats { display:none; }
+@media (max-height: 850px) {
+  [data-mode="class"] .db-title { font-size:44px; }
+  [data-mode="class"] .grade-badge { font-size:56px; }
+  [data-mode="class"] .bstat-val { font-size:34px; }
+  [data-mode="class"] .db-outcomes, [data-mode="class"] .rq p { font-size:16px; }
+  [data-mode="class"] .rq .rq-ctx { font-size:13px; }
+}
 [data-mode="class"] .db-outcomes { font-size:18px; }
 [data-mode="class"] .db-sec h3, [data-mode="class"] .sc-sec h3 { font-size:14px; }
 [data-mode="class"] .rq p { font-size:18px; }
@@ -651,6 +701,47 @@ canvas { display:block; }
 
 @media (max-width: 1250px) { .td-body { grid-template-columns:240px 1fr; } .td-cols { grid-template-columns:1fr; } }
 @media (max-height: 850px) { .td-title { font-size:52px; } .td-prompt { font-size:30px; padding:18px 24px; } .td-hdr { height:62px; } .td-timer { font-size:44px; } }
+
+/* Activity and discussion side by side, so the questions stay on screen
+   while the activity runs. Narrower screens stack them. */
+.td-stage { padding:22px 32px 40px; }
+.td-wrap { max-width:1640px; }
+.td-title { font-size:56px; margin:6px 0 14px; }
+.td-prompt { font-size:34px; padding:20px 26px; }
+.td-steps { margin:14px 0 16px; }
+.td-stp { padding:10px 14px; font-size:18px; }
+.td-main-r .td-disc-h { margin-top:26px; }
+.td-tbl td { padding:6px 8px; }
+.td-week { padding:8px 0; }
+@media (max-width: 1600px) { .td-body { grid-template-columns:230px 1fr; } }
+@media (min-width: 1240px) {
+  .td-main { display:grid; grid-template-columns:minmax(0,1.55fr) minmax(340px,1fr); gap:24px; align-items:start; }
+  .td-main-r .td-disc-h { margin-top:14px; }
+  .td-main-r .td-cols { grid-template-columns:1fr; gap:12px; }
+  .td-col { padding:12px 16px; }
+  .td-fu { font-size:18px; padding:7px 12px; line-height:1.4; }
+  .td-notes { margin-top:14px; }
+  .td-notes textarea { min-height:80px; font-size:17px; }
+}
+@media (max-height: 850px) {
+  .td-stage { padding:16px 24px 30px; }
+  .td-title { font-size:44px; margin:4px 0 10px; }
+  .td-prompt { font-size:26px; padding:14px 20px; }
+  .td-stp { font-size:16px; padding:8px 12px; }
+  .td-stp b.n { font-size:24px; }
+  .td-kicker { font-size:13px; }
+  .td-ri { padding:10px 16px; }
+  .td-ri-name { font-size:17px; }
+  .td-fu { font-size:17px; }
+  .td-week-h { font-size:24px; }
+  .td-week-d { font-size:13px; }
+  .td-pk { font-size:15px; padding:5px 10px; }
+  .td-tbl, .td-tbl input[type=number], .td-tbl input[type=text], .td-tbl select { font-size:17px; }
+  .td-tbl input[type=number], .td-tbl input[type=text], .td-tbl select { padding:5px 8px; }
+  .td-sc-v { font-size:38px; }
+  .td-lg { font-size:15px; padding:6px 10px; }
+  .td-lg span { font-size:13px; }
+}
 
 /* ══════════════════════════════════════════════════════════
    PRINT — light, single column, no chrome
@@ -1006,20 +1097,32 @@ canvas { display:block; }
 <!-- DEBRIEF -->
 <div id="screen-debrief" class="screen">
   <div class="db-inner">
-    <div class="db-title">SIMULATION COMPLETE</div>
-    <div class="db-sub" id="db-sub">12-Week Response Summary — Meridian City, Pop. 500,000</div>
-    <div class="db-grade"><div class="grade-badge" id="db-badge">A</div><div class="grade-lbl" id="db-badge-lbl">EXCELLENT</div></div>
-    <div class="db-stats" id="db-stats"></div>
-    <div class="db-sec">
-      <h3>How Your Run Compared</h3>
-      <div class="cmp-wrap"><canvas id="cmp-chart"></canvas></div>
-      <div class="cmp-legend" id="cmp-legend"></div>
+    <div class="db-head">
+      <div class="db-titles">
+        <div class="db-title">SIMULATION COMPLETE</div>
+        <div class="db-sub" id="db-sub">12-Week Response Summary — Meridian City, Pop. 500,000</div>
+      </div>
+      <div class="db-grade"><div class="grade-badge" id="db-badge">A</div><div class="grade-lbl" id="db-badge-lbl">EXCELLENT</div></div>
+      <div class="db-stats" id="db-stats"></div>
     </div>
-    <div class="db-sec"><h3>Final Outcomes</h3><div class="db-outcomes" id="db-outcomes"></div></div>
-    <div class="db-sec"><h3>Class Reflection Questions</h3><div id="db-reflect"></div></div>
-    <button class="btn-primary" style="display:block;margin:24px auto 0" onclick="buildScorecard()">CLASS SCORECARD →</button>
-    <button class="td-entry" onclick="openTeamDebrief()" title="Optional facilitated discussion, about 60 minutes. Start it before opening the scorecard.">TEAM DEBRIEF · 60 MIN →</button>
-    <button class="btn-restart" onclick="showScreen('screen-briefing')">CONFIGURE NEW SIMULATION</button>
+    <div class="db-cols">
+      <div class="db-col">
+        <div class="db-sec">
+          <h3>How Your Run Compared</h3>
+          <div class="cmp-wrap"><canvas id="cmp-chart"></canvas></div>
+          <div class="cmp-legend" id="cmp-legend"></div>
+        </div>
+        <div class="db-sec"><h3>Final Outcomes</h3><div class="db-outcomes" id="db-outcomes"></div></div>
+      </div>
+      <div class="db-col">
+        <div class="db-sec"><h3>Class Reflection Questions</h3><div id="db-reflect"></div></div>
+      </div>
+    </div>
+    <div class="db-actions">
+      <button class="btn-primary" onclick="buildScorecard()">CLASS SCORECARD →</button>
+      <button class="td-entry" onclick="openTeamDebrief()" title="Optional facilitated discussion, about 60 minutes. Start it before opening the scorecard.">TEAM DEBRIEF · 60 MIN →</button>
+      <button class="btn-restart" onclick="showScreen('screen-briefing')">CONFIGURE NEW SIMULATION</button>
+    </div>
   </div>
 </div>
 
@@ -2538,7 +2641,7 @@ function drawCompareChart(){
   canvas.width=W*dpr; canvas.height=H*dpr; canvas.style.width=W+'px'; canvas.style.height=H+'px';
   const ctx=canvas.getContext('2d'); ctx.setTransform(dpr,0,0,dpr,0,0);
   ctx.clearRect(0,0,W,H);
-  const PAD=CPAD({t:14,r:14,b:24,l:52});
+  const PAD=CPAD({t:24,r:14,b:24,l:52});
   const PW=W-PAD.l-PAD.r, PH=H-PAD.t-PAD.b;
 
   const player=G.history.map(h=>({week:h.week,I:h.I}));
@@ -2555,7 +2658,7 @@ function drawCompareChart(){
   const yv=v=>PAD.t+PH-(v/yMax)*PH;
   for(let i=0;i<=4;i++){ const y=PAD.t+PH-(i/4)*PH; ctx.strokeStyle=CC('grid'); ctx.lineWidth=CLW(0.5); ctx.beginPath(); ctx.moveTo(PAD.l,y); ctx.lineTo(PAD.l+PW,y); ctx.stroke(); ctx.fillStyle=CC('axis'); ctx.font=CFS(9); ctx.textAlign='right'; ctx.fillText(fmtN(Math.round((i/4)*yMax)),PAD.l-4,y+3); }
   for(let w=2;w<=WEEKS;w+=2){ ctx.fillStyle=CC('axis'); ctx.font=CFS(9); ctx.textAlign='center'; ctx.fillText(w,xW(w),H-4); }
-  ctx.fillStyle=CC('axis3'); ctx.font=CFS(8); ctx.textAlign='left'; ctx.fillText('Simultaneous infections — reference strategies exclude events and budget limits',PAD.l,PAD.t-4);
+  ctx.fillStyle=CC('axis3'); ctx.font=CFS(8); ctx.textAlign='left'; ctx.fillText('Simultaneous infections · references ignore events and budget',PAD.l,PAD.t-(CLASSMODE?18:10));
   series.forEach(s=>{ if(s.data.length<2)return; ctx.setLineDash(s.dash); ctx.beginPath(); ctx.strokeStyle=s.c; ctx.lineWidth=CLW(s.name==='Your run'?2.8:1.5); ctx.lineJoin='round'; s.data.forEach((p,i)=>{const x=xW(p.week),y=yv(p.I); i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);}); ctx.stroke(); ctx.setLineDash([]); });
 
   document.getElementById('cmp-legend').innerHTML=series.map(s=>`<span class="cl"><span class="cl-swatch" style="background:${s.c}"></span>${s.name}${s.name!=='Your run'?' — '+fmtN((s===series[0]?refs.nothing:s===series[1]?refs.strict:refs.balanced).deaths)+' deaths':' — '+fmtN(totals(G.comp).D)+' deaths'}</span>`).join('');
@@ -2985,12 +3088,18 @@ function tdRender(resetScroll){
     <div class="td-kicker">Stage ${TD.st+1} of ${TD_STAGES.length} · <b>${st.focus}</b> · ${st.mins} min</div>
     <div class="td-title">${st.title}</div>
     <div class="td-prompt">${q}${f?`<div><span class="td-back" onclick="tdSpot('${f}')">← back to the opening question</span></div>`:''}</div>
-    <div class="td-steps">${st.steps.map((s,i)=>`<div class="td-stp"><b class="n">${i+1}</b>${s}</div>`).join('')}</div>
-    <div class="td-act">${TD_ACT[st.id]()}</div>
-    <div class="td-h" style="margin-top:26px">Discuss — click a question to put it on screen</div>
-    <div class="td-cols">${col('W','In your team')}${col('B','Across the room')}</div>
-    <div class="td-notes"><div class="td-h">Room notes (optional)</div>
-      <textarea placeholder="Points worth keeping from this discussion…" oninput="tdNote(this)">${escH(TD.notes[TD.st]||'')}</textarea></div>
+    <div class="td-main">
+      <div class="td-main-l">
+        <div class="td-steps">${st.steps.map((s,i)=>`<div class="td-stp"><b class="n">${i+1}</b>${s}</div>`).join('')}</div>
+        <div class="td-act">${TD_ACT[st.id]()}</div>
+      </div>
+      <div class="td-main-r">
+        <div class="td-h td-disc-h">Discuss — click a question to put it on screen</div>
+        <div class="td-cols">${col('W','In your team')}${col('B','Across the room')}</div>
+        <div class="td-notes"><div class="td-h">Room notes (optional)</div>
+          <textarea placeholder="Points worth keeping from this discussion…" oninput="tdNote(this)">${escH(TD.notes[TD.st]||'')}</textarea></div>
+      </div>
+    </div>
   </div>`;
   stage.scrollTop = keep;
 }
