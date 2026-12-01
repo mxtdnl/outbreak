@@ -1052,7 +1052,7 @@ const YOUTH_W = { schools:0.45, lock:0.35, travel:0.10, masks:0.10 };
 const UNION_W = { deaths:0.6, cover:0.4 };
 // Trade Unions: points deducted for each Hospital Staff Walkout handled by
 // strike-breaking (agency staff and military reserves) or by refusing to negotiate.
-const STRIKE_PENALTY = { reserves:8, refuse:15 };
+const STRIKE_PENALTY = { reserves:4, refuse:8 };
 function lobbyCal(){ return LOBBY_CAL[SETUP.difficulty] || LOBBY_CAL[CAL_FALLBACK]; }
 function calIsExact(){ return !!LOBBY_CAL[SETUP.difficulty]; }
 

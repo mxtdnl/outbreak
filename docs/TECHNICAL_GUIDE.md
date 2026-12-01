@@ -426,7 +426,7 @@ Each event has `build(G, sev) → ctx` (body text and parameters) and `opts(ctx)
 | **vaxboost** | — | $0.4M: bonusVax +22,000 · free: bonusVax +13,000 |
 | **protests** | (sev unused) | free: sat −1, lockEff ×0.68 · free: sat −8, comply ×0.75 · $1.0M: sat −2 |
 | **superspreader** | `extra = 9000·sev` | $1.2M: extraInf += 0.2·extra · $0.5M: extraInf += 0.5·extra, sat −2 · free: extraInf += extra |
-| **strike** | `mult = 0.68` (not scaled by sev) | $1.2M: cap ×0.95 · $0.5M: cap ×0.85 · free: cap ×0.68, sat −4. 7-group mode: Trade Unions −8 ($0.5M) / −15 (free) |
+| **strike** | `mult = 0.68` (not scaled by sev) | $1.2M: cap ×0.95 · $0.5M: cap ×0.85 · free: cap ×0.68, sat −4. 7-group mode: Trade Unions −4 ($0.5M) / −8 (free) |
 
 `satDelta` from an event is added inside the satisfaction formula, so it is applied once, in the same week.
 
@@ -564,9 +564,9 @@ Each entry in [`LOBBIES`](#g-lobby) has a `tier` (3, 5 or 7): the smallest setup
 
 `cover` weights each week by the economic damage its restrictions do, which is the quantity financial support relieves in `computeStep`. It measures how much of the pay lost to restrictions was replaced: full support in every restricted week gives 100, none gives 0. With no restrictions at all, nothing is lost and `cover` is 100, so the union [index](#g-index) then rests on deaths alone.
 
-`strike` is the Hospital Staff Walkout deduction. Each walkout response carries a `unionPenalty` (agency and military reserves 8, refusing to negotiate 15, meeting demands 0, from `STRIKE_PENALTY`), set only when Trade Unions is an active [lobby](#g-lobby). `applyEventOption` stores the choice in `G.eventChoice`, and `stepGame` copies its name and penalty into the week's `history[].event`. The event card states the penalties in 7-group mode only.
+`strike` is the Hospital Staff Walkout deduction. Each walkout response carries a `unionPenalty` (agency and military reserves 4, refusing to negotiate 8, meeting demands 0, from `STRIKE_PENALTY`), set only when Trade Unions is an active [lobby](#g-lobby). `applyEventOption` stores the choice in `G.eventChoice`, and `stepGame` copies its name and penalty into the week's `history[].event`. The event card states the penalties in 7-group mode only.
 
-The walkout penalty is the main reason Trade Unions scores 0 more often than before (Standard 6.0% → 14.4%, Hard 6.9% → 23.0% of sampled runs). Walkouts trigger when hospitals are over 80% full, so they come in games where working-age deaths are already high, and the harness's "cheapest response" mode refuses every walkout. Real players see the penalty on the card, so the sampled share is probably an upper bound; this is an inference, not a measured result.
+The walkout penalty is the main reason Trade Unions scores 0 more often than before (Standard 6.0% → 11.1%, Hard 6.9% → 16.2% of sampled runs; with the earlier trial values of 8 and 15 it was 14.4% and 23.0%, so the penalties were halved). Walkouts trigger when hospitals are over 80% full, so they come in games where working-age deaths are already high, and the harness's "cheapest response" mode refuses every walkout. Real players see the penalty on the card, so the sampled share is probably an upper bound; this is an inference, not a measured result.
 
 The Young People burden counts school closures most heavily because the young carry almost none of the mortality risk but all of the lost schooling. [Shielding](#g-shielding) is excluded: it restricts the vulnerable group, not the young. The [index](#g-index) depends only on decisions, so a class can see in advance what each plan will cost this [lobby](#g-lobby).
 
@@ -592,13 +592,13 @@ On top of these, eight named strategies run on every scenario × [seed](#g-seed)
 
 | | Standard | Hard |
 |---|---|---|
-| U median (p10–p90) | 22 (0–49) | 13 (0–36) |
+| U median (p10–p90) | 22 (0–49) | 14 (0–36) |
 | Y median (p10–p90) | 63 (21–89) | 73 (37–93) |
-| U pinned at 0 / 100 | 14.4% / 0.0% | 23.0% / 0.0% |
+| U pinned at 0 / 100 | 11.1% / 0.0% | 16.2% / 0.0% |
 | Y pinned at 0 / 100 | 5.2% / 3.0% | 2.3% / 3.8% |
-| Correlation of U with P / E | 0.79 / 0.46 | 0.69 / 0.52 |
+| Correlation of U with P / E | 0.79 / 0.46 | 0.70 / 0.53 |
 | Correlation of Y with P / S | −0.20 / 0.34 | −0.13 / 0.28 |
-| Government median, 5 / 7 groups | 30 / 30 | 23 / 22 |
+| Government median, 5 / 7 groups | 30 / 30 | 23 / 24 |
 
 The Young People [index](#g-index) is the only one that runs against the health [lobbies](#g-lobby) (negative correlation with Vulnerable and Healthcare). The government score has a similar distribution with 5 and 7 groups, so the existing [grade bands](#g-grade-band) are kept for 7-group mode.
 

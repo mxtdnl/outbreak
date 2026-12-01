@@ -565,7 +565,7 @@ About 9,000 × [severity](#g-severity) extra people are infected at once at the 
 | Bring in agency & military reserves | $0.5M | Capacity ×0.85 |
 | Refuse to negotiate | Free | Capacity ×0.68; −4 [satisfaction](#g-satisfaction) |
 
-In 7-group mode the card also warns that the Trade Unions are watching. Bringing in agency staff and military reserves breaks the strike and costs **8 points** on the Trade Unions score; refusing to negotiate costs **15**. Meeting the demands costs nothing with the unions. The deduction lasts for the rest of the game and applies again at each walkout. In 3- and 5-group mode the card is unchanged and nothing is deducted.
+In 7-group mode the card also warns that the Trade Unions are watching. Bringing in agency staff and military reserves breaks the strike and costs **4 points** on the Trade Unions score; refusing to negotiate costs **8**. Meeting the demands costs nothing with the unions. The deduction lasts for the rest of the game and applies again at each walkout. In 3- and 5-group mode the card is unchanged and nothing is deducted.
 
 ---
 
@@ -668,7 +668,7 @@ The scorecard scores the same run from the point of view of each interest group,
 | 🛡️ **Vulnerable** | Protection [Index](#g-index) | Vulnerable-group deaths, on a [log scale](#g-log-scale) (fewer is better) |
 | 🏥 **Healthcare** (5-group mode) | Capacity [Index](#g-index) | [Peak](#g-peak) [hospital load](#g-hospital-load) as a percentage of capacity, on a [log scale](#g-log-scale) |
 | 🏛️ **Treasury** (5-group mode) | Value for Money | How well Business, Public and Vulnerable did, with a bonus for spending less of the total [budget](#g-budget). Spending nothing and achieving nothing scores 0 |
-| 👷 **Trade Unions** (7-group mode) | Worker Protection | 60% working-age (general-group) deaths, on a [log scale](#g-log-scale) (fewer is better), plus 40% the share of pay lost to restrictions that financial support replaced. With no restrictions, no pay is lost and that part scores full marks. Points are then deducted for breaking or refusing a hospital staff walkout (−8 or −15 each time) |
+| 👷 **Trade Unions** (7-group mode) | Worker Protection | 60% working-age (general-group) deaths, on a [log scale](#g-log-scale) (fewer is better), plus 40% the share of pay lost to restrictions that financial support replaced. With no restrictions, no pay is lost and that part scores full marks. Points are then deducted for breaking or refusing a hospital staff walkout (−4 or −8 each time) |
 | 🎓 **Young People** (7-group mode) | Education & Freedom | How lightly restrictions fell on the young over the 12 weeks: school closures count most, then [lockdown](#g-lockdown) level, travel restrictions and masks. It depends only on decisions, not on outcomes |
 
 Each card shows the [index](#g-index), its grade and the raw figure behind it.
