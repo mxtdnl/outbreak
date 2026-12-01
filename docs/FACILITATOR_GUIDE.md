@@ -713,7 +713,7 @@ A table with one row per week: [lockdown](#g-lockdown), [shielding](#g-shielding
 | Download [JSON](#g-json) | The full record of the run, for collating a class's results: `outbreak-<scenario>-<difficulty>-<seed>.json` |
 | Print / PDF | Prints the scorecard only, on a light background, ready to save as PDF |
 | ← Back to debrief | Returns to the debrief |
-| Team debrief · 60 min → | Classroom mode only: opens the optional Team Debrief ([§20](#team-debrief-optional-60-minutes)) |
+| Team debrief · 60 min → | Classroom mode with Debrief set to Detailed: opens the optional Team Debrief ([§20](#team-debrief-optional-60-minutes)) |
 
 ---
 
@@ -850,7 +850,7 @@ Twelve weeks at five minutes each is about an hour of play, plus the debrief. Fo
 - Ask what the model leaves out: the debrief's fifth reflection question addresses who bears the costs within groups. [§19](#19-model-behaviours-to-pre-empt) gives further examples of simplifications to discuss.
 
 ### Team debrief (optional, 60 minutes)
-The closing discussion above is about the epidemic. The **Team Debrief** is about the people: how the room made decisions, worked together, performed, negotiated and influenced one another, both **inside each team** and **between groups**. It is available in Classroom mode from the Debrief and Scorecard screens; open it before the scorecard so the first stage can reveal the scores.
+The closing discussion above is about the epidemic. The **Team Debrief** is about the people: how the room made decisions, worked together, performed, negotiated and influenced one another, both **inside each team** and **between groups**. It is available in Classroom mode from the Debrief and Scorecard screens when **Debrief** on the setup screen is set to **Detailed** (the default); **Plain** shows only the results and Class Scorecard; open it before the scorecard so the first stage can reveal the scores.
 
 Each of the four stages has one short activity followed by open discussion. The screen shows an opening question, the activity in two steps, and optional follow-ups in two columns, **In your team** and **Across the room**; click one to put it on the big screen, and click it again to return to the opening question. Every group gets the same questions. A notes box on each stage captures points worth keeping, and **Copy summary** or **Download summary** gives a plain-text record of the activities and notes.
 
