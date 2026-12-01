@@ -533,8 +533,9 @@ canvas { display:block; }
 
 /* ══════════════════════════════════════════════════════════
    TEAM DEBRIEF (classroom only, optional, ~60 min)
-   Facilitator-driven: one projected screen, teams answer with
-   cards, tokens and hands; the facilitator enters the tallies.
+   Four open discussion stages. The screen holds the question,
+   a few optional follow-ups and some evidence from the run; the
+   room does the rest.
    ══════════════════════════════════════════════════════════ */
 .td-entry { display:none; margin:14px auto 0; background:transparent; color:var(--teal); border:1px solid var(--teal);
   font-family:'Bebas Neue', 'Arial Narrow', Impact, sans-serif; font-size:22px; letter-spacing:3px; padding:11px 40px; cursor:pointer; transition:all .15s; }
@@ -558,116 +559,51 @@ canvas { display:block; }
 .td-btn.done { border-color:var(--green); color:var(--green); }
 .td-grp { display:flex; gap:6px; }
 
-.td-body { flex:1; display:grid; grid-template-columns:310px 1fr; min-height:0; }
+.td-body { flex:1; display:grid; grid-template-columns:300px 1fr; min-height:0; }
 .td-rail { background:var(--surf); border-right:1px solid var(--bord); overflow-y:auto; padding:14px 0; display:flex; flex-direction:column; }
-.td-ri { padding:11px 18px; cursor:pointer; border-left:4px solid transparent; }
+.td-ri { padding:14px 18px; cursor:pointer; border-left:4px solid transparent; }
 .td-ri:hover { background:var(--surf2); }
 .td-ri.on { background:rgba(26,188,156,.10); border-left-color:var(--teal); }
-.td-ri-top { display:flex; justify-content:space-between; gap:10px; align-items:baseline; }
-.td-ri-name { font-size:18px; font-weight:600; }
+.td-ri-name { font-size:19px; font-weight:600; }
 .td-ri.on .td-ri-name { color:var(--teal); }
-.td-ri-min { font-family:'DM Mono', ui-monospace, monospace; font-size:13px; color:var(--text3); white-space:nowrap; flex-shrink:0; }
-.td-ri-dims { font-family:'DM Mono', ui-monospace, monospace; font-size:12px; color:var(--text3); margin-top:3px; }
-.td-ri-done { color:var(--green); font-size:13px; }
+.td-ri-sub { font-family:'DM Mono', ui-monospace, monospace; font-size:12px; color:var(--text3); margin-top:3px; }
 .td-rail-ftr { margin-top:auto; padding:16px 18px 6px; display:flex; flex-direction:column; gap:8px; border-top:1px solid var(--bord); }
-.td-rail-tot { font-family:'DM Mono', ui-monospace, monospace; font-size:13px; color:var(--text3); }
 
-.td-stage { overflow-y:auto; padding:28px 40px 60px; }
+.td-stage { overflow-y:auto; padding:30px 44px 60px; }
 .td-wrap { max-width:1180px; }
-.td-kicker { font-family:'DM Mono', ui-monospace, monospace; font-size:15px; letter-spacing:1.5px; text-transform:uppercase; color:var(--text3);
-  display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
-.td-chip { border:1px solid var(--bord2); padding:3px 9px; font-size:13px; letter-spacing:1px; color:var(--text2); }
-.td-chip b { color:var(--teal); font-weight:500; }
-.td-title { font-family:'Bebas Neue', 'Arial Narrow', Impact, sans-serif; font-size:64px; letter-spacing:3px; line-height:1; margin:10px 0 4px; }
-.td-method { font-size:20px; color:var(--text2); margin-bottom:18px; }
-.td-method b { color:var(--text); }
-.td-prompt { background:var(--surf); border-left:5px solid var(--teal); padding:18px 24px; font-size:30px; font-weight:600; line-height:1.3; margin-bottom:18px; }
-.td-steps { background:var(--surf); border:1px solid var(--bord); padding:12px 20px; margin-bottom:20px; }
-.td-steps summary { font-family:'DM Mono', ui-monospace, monospace; font-size:14px; letter-spacing:1.5px; text-transform:uppercase; color:var(--amber); cursor:pointer; }
-.td-steps ol { margin:10px 0 2px 24px; }
-.td-steps li { font-size:18px; line-height:1.55; margin-bottom:5px; color:var(--text2); }
-.td-steps li b { color:var(--text); }
-.td-h { font-family:'DM Mono', ui-monospace, monospace; font-size:14px; letter-spacing:1.5px; text-transform:uppercase; color:var(--amber); margin:22px 0 10px; }
-
-.td-tbl { border-collapse:collapse; width:100%; font-size:18px; }
-.td-tbl th { font-family:'DM Mono', ui-monospace, monospace; font-size:13px; letter-spacing:1px; text-transform:uppercase; color:var(--text3);
-  font-weight:400; text-align:left; padding:8px 8px; border-bottom:1px solid var(--bord2); }
-.td-tbl td { padding:8px 8px; border-bottom:1px solid var(--bord); vertical-align:middle; }
-.td-tbl td.num, .td-tbl th.num { text-align:center; }
-.td-team { font-weight:600; white-space:nowrap; }
-.td-tbl input[type=number], .td-tbl input[type=text], .td-tbl select {
-  background:var(--surf2); border:1px solid var(--bord2); color:var(--text); font-family:'DM Mono', ui-monospace, monospace; font-size:18px; padding:7px 9px; }
-.td-tbl input[type=number] { width:100px; }
-.td-tbl input[type=text] { width:100%; min-width:130px; font-family:'Raleway', 'Segoe UI', sans-serif; }
-.td-pick { display:flex; gap:4px; flex-wrap:wrap; }
-.td-pk { background:var(--surf2); border:1px solid var(--bord2); color:var(--text2); font-family:'DM Mono', ui-monospace, monospace;
-  font-size:17px; min-width:40px; padding:6px 9px; cursor:pointer; }
-.td-pk:hover { border-color:var(--teal); color:var(--text); }
-.td-pk.on { background:var(--teal); border-color:var(--teal); color:#000; }
-.td-pk.on.neg { background:var(--red); border-color:var(--red); color:#fff; }
-.td-pk.on.mid { background:var(--amber); border-color:var(--amber); color:#000; }
-.td-step { display:inline-flex; align-items:center; gap:2px; }
-.td-step button { background:var(--surf2); border:1px solid var(--bord2); color:var(--text2); width:32px; height:34px; font-size:18px; cursor:pointer; }
-.td-step button:hover { border-color:var(--teal); color:var(--text); }
-.td-step span { font-family:'Bebas Neue', 'Arial Narrow', Impact, sans-serif; font-size:28px; min-width:38px; text-align:center; }
-.td-bad { color:var(--red); }
-.td-ok  { color:var(--green); }
-
-.td-legend { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin-bottom:6px; }
-.td-lg { background:var(--surf); border:1px solid var(--bord); padding:9px 12px; font-size:17px; }
-.td-lg b { font-family:'Bebas Neue', 'Arial Narrow', Impact, sans-serif; font-size:28px; color:var(--teal); margin-right:8px; vertical-align:middle; }
-.td-lg span { color:var(--text3); font-size:15px; }
-.td-week { background:var(--surf); border:1px solid var(--bord); border-top:3px solid var(--amber); padding:14px 18px; margin:18px 0 8px; }
-.td-week-h { font-family:'Bebas Neue', 'Arial Narrow', Impact, sans-serif; font-size:34px; letter-spacing:1.5px; }
+.td-kicker { font-family:'DM Mono', ui-monospace, monospace; font-size:15px; letter-spacing:1.5px; text-transform:uppercase; color:var(--text3); }
+.td-kicker b { color:var(--teal); font-weight:500; }
+.td-title { font-family:'Bebas Neue', 'Arial Narrow', Impact, sans-serif; font-size:66px; letter-spacing:3px; line-height:1; margin:10px 0 18px; }
+.td-prompt { background:var(--surf); border-left:5px solid var(--teal); padding:26px 30px; font-size:38px; font-weight:600; line-height:1.3; }
+.td-back { display:inline-block; margin-top:12px; font-family:'DM Mono', ui-monospace, monospace; font-size:14px; color:var(--teal); cursor:pointer; }
+.td-hint { font-size:19px; color:var(--text2); margin:14px 0 26px; }
+.td-h { font-family:'DM Mono', ui-monospace, monospace; font-size:14px; letter-spacing:1.5px; text-transform:uppercase; color:var(--amber); margin:0 0 12px; }
+.td-cols { display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+.td-col { background:var(--surf); border:1px solid var(--bord); padding:16px 20px; }
+.td-col.b .td-h { color:var(--purple); }
+.td-fu { font-size:20px; line-height:1.45; padding:10px 12px; margin:0 -12px; cursor:pointer; border-left:3px solid transparent; }
+.td-fu:hover { background:var(--surf2); }
+.td-fu.on { border-left-color:var(--teal); background:rgba(26,188,156,.10); }
+.td-ev { margin-top:22px; background:var(--surf); border:1px solid var(--bord); padding:16px 20px; }
+.td-week { padding:10px 0; border-bottom:1px solid var(--bord); }
+.td-week:last-child { border-bottom:none; }
+.td-week-h { font-family:'Bebas Neue', 'Arial Narrow', Impact, sans-serif; font-size:28px; letter-spacing:1.5px; }
 .td-week-h span { color:var(--amber); }
-.td-week-d { font-family:'DM Mono', ui-monospace, monospace; font-size:15px; color:var(--text2); margin-top:4px; line-height:1.6; }
+.td-week-d { font-family:'DM Mono', ui-monospace, monospace; font-size:15px; color:var(--text2); margin-top:3px; line-height:1.6; }
+.td-scores { display:flex; flex-wrap:wrap; gap:12px; }
+.td-sc { background:var(--surf2); border:1px solid var(--bord); border-top:3px solid; padding:10px 16px; min-width:140px; text-align:center; }
+.td-sc-n { font-family:'DM Mono', ui-monospace, monospace; font-size:13px; letter-spacing:1px; text-transform:uppercase; color:var(--text2); }
+.td-sc-v { font-family:'Bebas Neue', 'Arial Narrow', Impact, sans-serif; font-size:48px; line-height:1.05; }
+.td-reveal-btn { background:var(--teal); color:#000; border:none; font-family:'Bebas Neue', 'Arial Narrow', Impact, sans-serif;
+  font-size:24px; letter-spacing:3px; padding:10px 34px; cursor:pointer; }
+.td-find { font-size:20px; line-height:1.55; margin-top:12px; color:var(--text2); }
+.td-find b { color:var(--text); }
+.td-notes { margin-top:22px; }
+.td-notes textarea { width:100%; min-height:110px; background:var(--surf); border:1px solid var(--bord2); color:var(--text);
+  font-family:'Raleway', 'Segoe UI', sans-serif; font-size:19px; line-height:1.5; padding:12px 14px; resize:vertical; }
 
-.td-reveal-btn { display:block; margin:26px 0 0; background:var(--teal); color:#000; border:none; font-family:'Bebas Neue', 'Arial Narrow', Impact, sans-serif;
-  font-size:26px; letter-spacing:3px; padding:11px 40px; cursor:pointer; }
-.td-reveal-btn.hide { background:transparent; color:var(--teal); border:1px solid var(--teal); }
-.td-reveal { margin-top:20px; background:var(--surf); border:1px solid var(--bord); border-top:3px solid var(--teal); padding:20px 24px; }
-.td-find { font-size:21px; line-height:1.55; margin-bottom:10px; }
-.td-find b { color:var(--teal); }
-.td-big { font-family:'Bebas Neue', 'Arial Narrow', Impact, sans-serif; font-size:64px; line-height:1; color:var(--teal); }
-.td-bar { height:14px; background:var(--bord); min-width:120px; position:relative; }
-.td-bar i { position:absolute; left:0; top:0; bottom:0; background:var(--teal); }
-.td-qs { margin-top:20px; border-top:1px solid var(--bord); padding-top:14px; }
-.td-q { display:grid; grid-template-columns:130px 1fr; gap:14px; margin-bottom:12px; font-size:21px; line-height:1.45; }
-.td-q-s { font-family:'DM Mono', ui-monospace, monospace; font-size:13px; letter-spacing:1px; text-transform:uppercase; color:var(--amber); padding-top:5px; }
-.td-q-s.b { color:var(--purple); }
-.td-q-s.y { color:var(--teal); }
-.td-legend4 { grid-template-columns:repeat(4,1fr); }
-.td-legend4 .td-lg { line-height:1.4; }
-.td-phases { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px; }
-.td-ph { display:flex; gap:12px; align-items:baseline; background:var(--surf); border:1px solid var(--bord2); color:var(--text2);
-  font-family:'DM Mono', ui-monospace, monospace; font-size:16px; padding:9px 14px; cursor:pointer; }
-.td-ph em { font-style:normal; color:var(--text3); font-size:14px; }
-.td-ph:hover { border-color:var(--teal); color:var(--text); }
-.td-ph.on { background:rgba(26,188,156,.14); border-color:var(--teal); color:var(--teal); }
-.td-phase-t { background:var(--surf); border:1px solid var(--bord); border-left:3px solid var(--amber); padding:14px 20px; font-size:21px; line-height:1.5; margin-bottom:20px; }
-.td-fp-row { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
-.td-fp-cell { display:flex; align-items:center; gap:10px; background:var(--surf2); border:1px solid var(--bord2); padding:7px 12px; font-size:18px; }
-.td-fp-cell b { font-family:'Bebas Neue', 'Arial Narrow', Impact, sans-serif; font-size:26px; color:var(--teal); font-weight:400; }
-.td-fp-cell input { background:var(--bg); border:1px solid var(--bord2); color:var(--text); font-family:'DM Mono', ui-monospace, monospace; font-size:20px; width:80px; padding:5px 8px; }
-.td-fp-n { margin-left:auto; color:var(--text3); }
-.td-ch .td-ch-top td { border-bottom:none; padding-bottom:2px; }
-
-.td-matrix { border-collapse:collapse; font-size:17px; }
-.td-matrix th, .td-matrix td { border:1px solid var(--bord); padding:8px 12px; text-align:center; }
-.td-matrix th { font-family:'DM Mono', ui-monospace, monospace; font-size:13px; font-weight:400; color:var(--text3); text-transform:uppercase; letter-spacing:.5px; }
-.td-matrix td:first-child { text-align:left; font-weight:600; }
-.td-cov { font-family:'DM Mono', ui-monospace, monospace; color:var(--teal); }
-.td-grid2 { display:grid; grid-template-columns:1fr 1fr; gap:18px 48px; }
-.td-card { background:var(--surf); border:1px solid var(--bord); padding:14px 18px; }
-.td-card ul { margin-left:22px; }
-.td-card li { font-size:18px; line-height:1.55; color:var(--text2); margin-bottom:4px; }
-.td-card li b { color:var(--text); }
-.td-note { font-family:'DM Mono', ui-monospace, monospace; font-size:14px; color:var(--text3); margin-top:8px; line-height:1.5; }
-.td-pair { font-size:22px; font-weight:600; }
-.td-pair .arrow { color:var(--text3); font-weight:400; margin:0 10px; }
-
-@media (max-width: 1250px) { .td-body { grid-template-columns:250px 1fr; } .td-legend4 { grid-template-columns:repeat(2,1fr); } .td-grid2 { grid-template-columns:1fr; } }
-@media (max-height: 850px) { .td-title { font-size:50px; } .td-prompt { font-size:25px; padding:14px 20px; } .td-hdr { height:62px; } .td-timer { font-size:44px; } }
+@media (max-width: 1250px) { .td-body { grid-template-columns:240px 1fr; } .td-cols { grid-template-columns:1fr; } }
+@media (max-height: 850px) { .td-title { font-size:52px; } .td-prompt { font-size:30px; padding:18px 24px; } .td-hdr { height:62px; } .td-timer { font-size:44px; } }
 
 /* ══════════════════════════════════════════════════════════
    PRINT — light, single column, no chrome
@@ -1026,7 +962,7 @@ canvas { display:block; }
     <div class="db-sec"><h3>Final Outcomes</h3><div class="db-outcomes" id="db-outcomes"></div></div>
     <div class="db-sec"><h3>Class Reflection Questions</h3><div id="db-reflect"></div></div>
     <button class="btn-primary" style="display:block;margin:24px auto 0" onclick="buildScorecard()">CLASS SCORECARD →</button>
-    <button class="td-entry" onclick="openTeamDebrief()" title="Optional facilitated debrief, about 60 minutes. Start it before opening the scorecard.">TEAM DEBRIEF · 60 MIN →</button>
+    <button class="td-entry" onclick="openTeamDebrief()" title="Optional facilitated discussion, about 60 minutes. Start it before opening the scorecard.">TEAM DEBRIEF · 60 MIN →</button>
     <button class="btn-restart" onclick="showScreen('screen-briefing')">CONFIGURE NEW SIMULATION</button>
   </div>
 </div>
@@ -1083,11 +1019,11 @@ canvas { display:block; }
     <div class="td-grp">
       <button class="td-btn" id="td-play" onclick="tdTimerToggle()" title="Start / pause (T)">▶ Start</button>
       <button class="td-btn" onclick="tdTimerAdd(60)" title="Add one minute">+1 min</button>
-      <button class="td-btn" onclick="tdTimerReset()" title="Reset to this station's time">↺</button>
+      <button class="td-btn" onclick="tdTimerReset()" title="Reset to this stage’s time">↺</button>
     </div>
     <div class="td-grp">
-      <button class="td-btn" onclick="tdGo(-1)" title="Previous station (← or Page Up)">←</button>
-      <button class="td-btn" onclick="tdGo(1)" title="Next station (→ or Page Down)">→</button>
+      <button class="td-btn" onclick="tdGo(-1)" title="Previous stage (← or Page Up)">←</button>
+      <button class="td-btn" onclick="tdGo(1)" title="Next stage (→ or Page Down)">→</button>
     </div>
   </div>
   <div class="td-body">
@@ -2651,101 +2587,73 @@ function fallbackCopy(text, done){
 }
 
 // ══ TEAM DEBRIEF (classroom, optional, ~60 min) ════════════
-// One projected screen run by the facilitator. Every team answers the same
-// prompts — nothing here is specific to a lobby's interest. People respond on
-// paper or with a show of hands; the facilitator enters the tallies and
-// reveals the result, so the room argues from its own data.
-const TD_DIMS = { DM:'Decision-making', CO:'Collaboration', TP:'Team performance', NE:'Negotiation', IN:'Influencing' };
-const TD_PROC = [
-  { k:'A', n:'Agreed',    d:'talked it through until everyone could accept it' },
-  { k:'B', n:'Voted',     d:'a majority decided' },
-  { k:'C', n:'Pushed',    d:'the most persistent voice won' },
-  { k:'D', n:'Defaulted', d:'time ran out, or the plan just carried over' },
-];
-const TD_SCOUT = [
-  { k:1, n:'Signature move', d:'What did they do again and again to get their way — inside their team and with other groups?' },
-  { k:2, n:'Where it worked', d:'One moment they clearly shaped what the government did. Name the week.' },
-  { k:3, n:'What it cost',    d:'One moment their approach hurt them, another group or the room.' },
-  { k:4, n:'Our advice',      d:'One change that would make them more effective next time.' },
-];
-const TD_STATIONS = [
-  { id:'ov', title:'The Hour at a Glance', mins:2, cov:{},
-    method:'<b>Facilitator overview.</b> Four stations, each a different lens. Every team answers the same prompts.',
-    prompt:'We are debriefing how we decided, not what the virus did.' },
-  { id:'fc', title:'Sealed Forecast', mins:8, cov:{ DM:'W', TP:'B' },
-    method:'<b>Calibration test.</b> Each team predicts the result before it is revealed. The error shows how well each team read the whole room.',
-    prompt:'What did the government score — and whom did it serve best and worst?',
-    steps:[ '<b>Run this before anyone opens the Class Scorecard.</b>',
-            '30 seconds, no talking: every member writes a private guess of the government score (0–100).',
-            '60 seconds: each team agrees <b>one</b> forecast, plus the group it believes was best served and worst served.',
-            'Enter every team’s forecast, then reveal.' ],
-    qs:[ ['W','Did your team’s forecast move toward its most confident member or toward its best evidence? How do you know?'],
-         ['B','Teams that named themselves best served: what were you seeing that the other groups were not?'],
-         ['B','Which group’s situation did your team understand least during the game, and what would have told you sooner?'] ] },
-  { id:'fp', title:'Decision Fingerprint', mins:12, cov:{ DM:'WB' },
-    method:'<b>Show of hands.</b> For three turning points from your run, everyone says how the room actually made the decision.',
-    prompt:'How did the room actually make this decision?',
-    steps:[ 'Read the week’s summary aloud.',
-            'Read the four options. Everyone raises a hand <b>once</b>, for the option that best describes how the decision was made. Count the hands and enter them.',
-            'Before hands go down: <b>look at your teammates</b>. Did they choose the same as you?',
-            'Repeat for each week, then reveal.' ],
-    qs:[ ['W','Did your teammates raise their hands for the same option as you? If not, what did each of you see differently?'],
-         ['B','Where the room was split, whose experience of the decision was different — and why?'],
-         ['B','Pick one decision you would make differently — not in what was decided, but in how. What would you change?'] ] },
-  { id:'sc', title:'Scouting Report', mins:18, cov:{ IN:'WB', NE:'B', CO:'B', TP:'W' },
-    method:'<b>Peer analysis.</b> Each team studies another team’s conduct and gives it structured feedback. The reviewed team judges how accurate it was.',
-    prompt:'Analyse another team the way a rival coach would — then hand them the report.',
-    phases:[ { n:'Analyse', mins:6, t:'Each team writes a scouting report on its assigned team under the four headings below. Be specific: name a week, a decision or a moment.' },
-             { n:'Deliver', mins:8, t:'90 seconds per team: read the report to the team it describes. The reviewed team listens without replying.' },
-             { n:'Respond', mins:4, t:'60-second huddle inside each reviewed team: is the report fair, and who in our team actually steered us? Then score the report 1–5 for accuracy and name its most useful heading.' } ],
-    qs:[ ['W','Was the report on your team fair? What did the reviewers see that you did not see in yourselves?'],
-         ['W','Inside your team, who actually steered you — and did the reviewers notice?'],
-         ['B','Which report was most accurate, and what did that team pay attention to that others missed?'],
-         ['B','Across all the reports, what pattern do you see in how groups tried to influence and negotiate with one another?'] ] },
-  { id:'ch', title:'Cabinet Charter', mins:20, cov:{ TP:'WB', CO:'WB', DM:'B', NE:'W' },
-    method:'<b>Rule-making under test.</b> Each team turns its biggest lesson into one operating rule. Another team tries to break it, and the room ratifies a charter for the next cabinet.',
-    prompt:'One rule, 15 words or fewer, beginning “Before we…” or “When…”.',
-    phases:[ { n:'Diagnose', mins:4, t:'Each team picks the one moment where the way people worked together — not the policy — cost the most. Use the turning-point weeks from the Decision Fingerprint as prompts.' },
-             { n:'Draft', mins:4, t:'Write one rule that would have prevented it: 15 words or fewer, beginning “Before we…” or “When…”. Tag it to one area: decision-making, collaboration, team performance, negotiation or influencing.' },
-             { n:'Stress-test', mins:5, t:'Each rule goes to the team shown in the “Tested by” column, which has 2 minutes to describe a situation where the rule fails. The authors may amend it once, or let it stand. Record Holds, Amended or Broken.' },
-             { n:'Ratify', mins:4, t:'Each team has two votes and may not vote for its own rule. Broken rules cannot be ratified. The top three rules form the Cabinet Charter.' },
-             { n:'Commit', mins:3, t:'Every person writes one personal rule for the next group decision they are part of outside this simulation, and reads it to someone from another team.' } ],
-    qs:[ ['W','Which charter rule would most have changed your team’s performance, and why did you not follow it already?'],
-         ['B','Which rule only works if other groups cooperate? What would make them agree to it?'],
-         ['B','Which area has no rule in the charter? Is that because it went well, or because nobody noticed?'],
-         ['Y','Read your personal rule aloud: what will you do differently in your next group decision?'] ] },
+// Four open discussion stages. Each has one opening question, optional
+// follow-ups for inside teams and across the room, and — where it helps —
+// evidence from the run to jog memory. Every team gets the same questions.
+const TD_STAGES = [
+  { title:'How Did We Do?', focus:'Team performance', mins:15, ev:'scores',
+    open:'Before we look at the scores: how well did this government do — and who did it serve best?',
+    hint:'Ask each team for a quick guess, then reveal the scores and talk about the gap.',
+    W:[ 'What did your team do well that the scores do not show?',
+        'When was your team at its best? What was different about that moment?',
+        'If you played again, what is the one thing your team would do differently?' ],
+    B:[ 'Were you surprised by the result? What did you think was happening that was not?',
+        'Does another group’s result change how you see the choices you made?',
+        'What does a “good result” mean when the groups wanted different things?' ] },
+  { title:'How Did We Decide?', focus:'Decision-making', mins:15, ev:'weeks',
+    open:'Think of the biggest decision of the game. How was it actually made?',
+    hint:'The weeks below are there to jog memory, not to work through one by one.',
+    W:[ 'How did your team settle on its position each week? Did that change under pressure?',
+        'Whose view carried the most weight in your team, and why?',
+        'Was there a moment your team should have changed its mind but did not?' ],
+    B:[ 'Who really made the final call each week — and would everyone in the room agree?',
+        'Which decisions were made deliberately, and which happened because time ran out?',
+        'What would you change about how the room decided, rather than what it decided?' ] },
+  { title:'How Did We Persuade?', focus:'Negotiation · Influencing', mins:15,
+    open:'Which group was most persuasive in this game — and what did they actually do?',
+    hint:'Invite each team to name one moment when another group changed its mind.',
+    W:[ 'Did your team agree what it was willing to give up before it argued for it?',
+        'Who in your team was most persuasive — and were they the one doing the talking?',
+        'Did you change your own mind during the game? What moved you?' ],
+    B:[ 'Which arguments landed and which fell flat? Was it the evidence, the timing, or who said it?',
+        'Was there a deal or alliance you could have made but did not? What stopped it?',
+        'Did you understand what the other groups really needed? When did you find out?' ] },
+  { title:'How Did We Work Together?', focus:'Collaboration', mins:15,
+    open:'What helped this room work together — and what got in the way?',
+    hint:'Finish with one sentence from each person: what will you take into your next group decision?',
+    W:[ 'Did everyone in your team get heard? Was anything left unsaid?',
+        'How did your team handle disagreement?',
+        'What would you keep about how your team worked, and what would you drop?' ],
+    B:[ 'When did the room work best together? What made that possible?',
+        'Did competing for your own group’s score help or hurt the overall result?',
+        'One thing you will do differently in the next group decision you are part of.' ] },
 ];
 
 let TD = null;
 let TD_TICK = null;
 const escH = s => String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-function tdKey(){ return 'outbreak-td2:' + G.seedStr + ':' + G.startedAt + ':' + SETUP.lobbies; }
-function tdStationTimer(i, ph){ const s = TD_STATIONS[i]; return { left:(s.phases ? s.phases[ph||0].mins : s.mins)*60, end:null }; }
-function tdFresh(){
-  return { st:0, phase:0, revealed:{}, fc:{}, fp:{}, sc:{ shuffle:0, acc:{}, useful:{}, note:{} }, ch:{}, votes:{},
-           timer:tdStationTimer(0) };
-}
+function tdKey(){ return 'outbreak-td3:' + G.seedStr + ':' + G.startedAt + ':' + SETUP.lobbies; }
+function tdStageTimer(i){ return { left:TD_STAGES[i].mins*60, end:null }; }
 function tdSave(){
-  try { const o = Object.assign({}, TD); delete o.timer; delete o.weeks; localStorage.setItem(tdKey(), JSON.stringify(o)); } catch(e){}
+  try { localStorage.setItem(tdKey(), JSON.stringify({ st:TD.st, revealed:TD.revealed, notes:TD.notes })); } catch(e){}
 }
 function openTeamDebrief(){
   if (!G) return;
   if (!TD || TD.key !== tdKey()){
-    TD = tdFresh();
+    TD = { st:0, revealed:false, notes:{}, focus:{} };
     try { const raw = localStorage.getItem(tdKey()); if (raw) Object.assign(TD, JSON.parse(raw)); } catch(e){}
     TD.key = tdKey();
-    TD.timer = tdStationTimer(TD.st, TD.phase);
+    TD.timer = tdStageTimer(TD.st);
   }
   TD.weeks = tdTurningPoints();
   if (!TD_TICK) TD_TICK = setInterval(tdTick, 250);
   showScreen('screen-teamdebrief');
-  tdRender(true);
+  tdRender();
   tdTick();
 }
-function tdTeams(){ return activeLobbies(); }
 
-// ── Turning points: chosen from the run so the room debriefs its own decisions.
+// Memory aids: three turning points picked from the run's own history.
 function tdTurningPoints(){
   const wk = G.history.filter(h=>h.week>0);
   if (!wk.length) return [];
@@ -2762,7 +2670,6 @@ function tdTurningPoints(){
     const v=(p.economy-h.economy)+(p.satisfaction-h.satisfaction); if (v>dropV){ dropV=v; drop=h; } });
   add(drop, 'Steepest fall in economy and satisfaction');
   add(wk.reduce((m,h)=>h.I>m.I?h:m, wk[0]), 'Infection peak');
-  add(wk[0], 'Opening move');
   add(wk[wk.length-1], 'Final week');
   return picks.sort((a,b)=>a.week-b.week);
 }
@@ -2772,30 +2679,29 @@ function tdWeekSummary(week){
   const d = h.dec || {};
   const on = [d.masks&&'masks', d.schools&&'schools shut', d.travel&&'travel limits'].filter(Boolean).join(', ') || 'no mandates';
   const delta = (a,b)=>{ const v=a-b; return (v>0?'+':'')+v; };
-  return `Lockdown ${['none','mild','moderate','strict'][d.lock||0]} · shielding ${['none','voluntary','mandatory'][d.shield||0]} · support ${['none','partial','full'][d.finance||0]} · ${on} · spend ${fmt(d.spend||0)}`
-    + `<br>${h.event?h.event.icon+' '+h.event.title+' · ':''}${fmtN(h.newDeaths)} deaths this week · economy ${h.economy} (${delta(h.economy,p.economy)}) · satisfaction ${h.satisfaction} (${delta(h.satisfaction,p.satisfaction)}) · hospitals ${Math.round(h.hospLoad/(h.hospCap||CAP_BASE)*100)}%`;
+  return `Lockdown ${['none','mild','moderate','strict'][d.lock||0]} · shielding ${['none','voluntary','mandatory'][d.shield||0]} · support ${['none','partial','full'][d.finance||0]} · ${on}`
+    + `<br>${h.event?h.event.icon+' '+h.event.title+' · ':''}${fmtN(h.newDeaths)} deaths · economy ${h.economy} (${delta(h.economy,p.economy)}) · satisfaction ${h.satisfaction} (${delta(h.satisfaction,p.satisfaction)})`;
 }
 
-// ── Navigation, phases, reveal, timer
-function tdGo(dir){ tdGoTo(Math.max(0, Math.min(TD_STATIONS.length-1, TD.st+dir))); }
+// ── Navigation, spotlight, timer
+function tdGo(dir){ tdGoTo(Math.max(0, Math.min(TD_STAGES.length-1, TD.st+dir))); }
 function tdGoTo(i){
   if (i===TD.st) return;
-  TD.st = i; TD.phase = 0; TD.timer = tdStationTimer(i, 0);
+  TD.st = i; TD.timer = tdStageTimer(i);
   tdSave(); tdRender(true); tdTick();
 }
-function tdPhase(i){ TD.phase = i; TD.timer = tdStationTimer(TD.st, i); tdSave(); tdRender(); tdTick(); }
-function tdReveal(){ const id=TD_STATIONS[TD.st].id; TD.revealed[id]=!TD.revealed[id]; tdSave(); tdRender(); }
+// Clicking a follow-up puts it on the big prompt so the whole room can read it.
+function tdSpot(id){ TD.focus[TD.st] = TD.focus[TD.st]===id ? null : id; tdRender(); }
+function tdReveal(){ TD.revealed = true; tdSave(); tdRender(); }
+function tdNote(el){ TD.notes[TD.st] = el.value; tdSave(); }
 function tdLeft(){ return TD.timer.end ? Math.max(0, (TD.timer.end-Date.now())/1000) : TD.timer.left; }
 function tdTimerToggle(){
   if (TD.timer.end){ TD.timer.left = tdLeft(); TD.timer.end = null; }
   else if (tdLeft()>0) TD.timer.end = Date.now() + TD.timer.left*1000;
   tdTick();
 }
-function tdTimerAdd(sec){
-  if (TD.timer.end) TD.timer.end += sec*1000; else TD.timer.left += sec;
-  tdTick();
-}
-function tdTimerReset(){ TD.timer = tdStationTimer(TD.st, TD.phase); tdTick(); }
+function tdTimerAdd(sec){ if (TD.timer.end) TD.timer.end += sec*1000; else TD.timer.left += sec; tdTick(); }
+function tdTimerReset(){ TD.timer = tdStageTimer(TD.st); tdTick(); }
 function tdTick(){
   if (!TD || !document.getElementById('screen-teamdebrief').classList.contains('active')) return;
   const left = tdLeft();
@@ -2809,295 +2715,66 @@ function tdTick(){
   pb.classList.toggle('on', !!TD.timer.end);
 }
 
-// ── Data entry (text and number fields update state without re-rendering, so focus is kept)
-function tdSet(sec, team, field, val){ TD[sec][team] = TD[sec][team] || {}; TD[sec][team][field] = val; tdSave(); }
-function tdPick(sec, team, field, val){
-  TD[sec][team] = TD[sec][team] || {};
-  TD[sec][team][field] = TD[sec][team][field]===val ? null : val;
-  tdSave(); tdRender();
-}
-function tdFpSet(week, k, val){
-  const w = TD.fp[week] = TD.fp[week] || {};
-  w[k] = Math.max(0, parseInt(val,10) || 0);
-  tdSave();
-  const n = document.getElementById('td-fpn-'+week);
-  if (n) n.textContent = TD_PROC.reduce((a,p)=>a+(w[p.k]||0),0);
-}
-function tdScPick(field, adv, v){ TD.sc[field][adv] = TD.sc[field][adv]===v ? null : v; tdSave(); tdRender(); }
-function tdVote(team, dv){ TD.votes[team] = Math.max(0, (TD.votes[team]||0)+dv); tdSave(); tdRender(); }
-function tdShuffle(){ TD.sc.shuffle++; TD.sc.acc = {}; TD.sc.useful = {}; TD.sc.note = {}; tdSave(); tdRender(); }
-function tdRuleInput(team, el){
-  tdSet('ch', team, 'text', el.value);
-  const n = el.value.trim() ? el.value.trim().split(/\s+/).length : 0;
-  const c = document.getElementById('td-wc-'+team);
-  if (c){ c.textContent = n+' words'; c.className = n>15 ? 'td-bad' : ''; }
-}
-
-// Scouting assignments: a derangement, so no team reviews itself.
-function tdPairs(){
-  const t = tdTeams().map(l=>l.key);
-  const rng = makeRng(G.seedStr+'|scout|'+TD.sc.shuffle);
-  let p;
-  do { p = t.slice(); for (let i=p.length-1;i>0;i--){ const j=Math.floor(rng()*(i+1)); [p[i],p[j]]=[p[j],p[i]]; } }
-  while (p.some((x,i)=>x===t[i]));
-  return t.map((a,i)=>({ adv:a, rep:p[i] }));
-}
-// Stress-test: each rule is tested by the next team on the list.
-function tdTester(key){ const t = tdTeams(); const i = t.findIndex(l=>l.key===key); return t[(i+1)%t.length]; }
-function tdCharter(){
-  const t = tdTeams();
-  const rows = t.map(l=>{ const r=TD.ch[l.key]||{}; return { l, txt:(r.text||'').trim(), dim:r.dim||'', test:r.test||'', v:TD.votes[l.key]||0 }; }).filter(r=>r.txt);
-  const eligible = rows.filter(r=>r.test!=='Broken' && r.v>0).sort((a,b)=>b.v-a.v);
-  const cut = eligible.length>=3 ? eligible[2].v : 0;
-  return { rows, adopted: eligible.filter(r=>r.v>=cut) };   // ties at third place are all adopted
-}
-
-// ── Rendering helpers
-const tdL = k => LOBBIES.find(l=>l.key===k);
-const tdTeamCell = l => `<span class="td-team" style="color:${l.c}">${l.ico} ${l.name}</span>`;
-const tdStepper = (val, minus, plus) => `<span class="td-step"><button onclick="${minus}">−</button><span>${val}</span><button onclick="${plus}">+</button></span>`;
-const TD_SCOPE = { W:['Within your team',''], B:['Between groups','b'], Y:['Each person','y'] };
-function tdCovText(cov){
-  return Object.entries(cov).map(([k,v])=>[TD_DIMS[k], v==='WB'?'within + between':v==='W'?'within team':'between groups']);
-}
-function tdQs(st){
-  return `<div class="td-qs"><div class="td-h" style="margin-top:0">Discuss</div>` + st.qs.map(([s,q])=>
-    `<div class="td-q"><div class="td-q-s ${TD_SCOPE[s][1]}">${TD_SCOPE[s][0]}</div><div>${q}</div></div>`).join('') + `</div>`;
-}
-function tdDone(id){
-  const t = tdTeams();
-  switch(id){
-    case 'fc': return t.every(l=>TD.fc[l.key] && TD.fc[l.key].gov!=null && TD.fc[l.key].gov!=='');
-    case 'fp': return TD.weeks.length>0 && TD.weeks.every(w=>TD_PROC.some(p=>(TD.fp[w.week]||{})[p.k]>0));
-    case 'sc': return tdPairs().every(p=>TD.sc.acc[p.adv]);
-    case 'ch': return Object.values(TD.votes).some(Boolean);
+function tdEvidence(kind){
+  if (kind==='scores'){
+    if (!TD.revealed) return `<div class="td-ev"><button class="td-reveal-btn" onclick="tdReveal()">Reveal the scores</button></div>`;
+    const s = computeLobbyScores(), gg = gradeOf(s.gov);
+    return `<div class="td-ev"><div class="td-scores">
+        <div class="td-sc" style="border-top-color:${gg.c}"><div class="td-sc-n">⚖️ Government</div><div class="td-sc-v" style="color:${gg.c}">${s.gov} · ${gg.g}</div></div>
+        ${activeLobbies().map(l=>`<div class="td-sc" style="border-top-color:${l.c}"><div class="td-sc-n">${l.ico} ${l.name}</div><div class="td-sc-v" style="color:${l.c}">${s[l.key]}</div></div>`).join('')}
+      </div><div class="td-find">Best served: <b>${s.strongest}</b> · worst served: <b>${s.weakest}</b>.</div></div>`;
   }
-  return false;
+  if (kind==='weeks' && TD.weeks.length){
+    return `<div class="td-ev"><div class="td-h">From your run</div>${TD.weeks.map(w=>
+      `<div class="td-week"><div class="td-week-h">Week ${w.week} · <span>${w.label}</span></div><div class="td-week-d">${tdWeekSummary(w.week)}</div></div>`).join('')}</div>`;
+  }
+  return '';
 }
 
 function tdRender(resetScroll){
-  const st = TD_STATIONS[TD.st];
-  const total = TD_STATIONS.reduce((s,x)=>s+x.mins,0);
-  document.getElementById('td-where').textContent =
-    TD.st===0 ? `${G.sc.name} · ${G.df.name} · ${tdTeams().length} teams`
-              : `Station ${TD.st} of ${TD_STATIONS.length-1} · ${st.title}${st.phases?' · '+st.phases[TD.phase].n:''}`;
-
-  document.getElementById('td-rail').innerHTML = TD_STATIONS.map((s,i)=>`
+  const st = TD_STAGES[TD.st], f = TD.focus[TD.st];
+  const total = TD_STAGES.reduce((s,x)=>s+x.mins,0);
+  document.getElementById('td-where').textContent = `${G.sc.name} · ${G.df.name} · ${activeLobbies().length} groups`;
+  document.getElementById('td-rail').innerHTML = TD_STAGES.map((s,i)=>`
     <div class="td-ri ${i===TD.st?'on':''}" onclick="tdGoTo(${i})">
-      <div class="td-ri-top"><span class="td-ri-name">${i?i+'. ':''}${s.title}</span><span class="td-ri-min">${s.mins}′${i&&tdDone(s.id)?' <span class="td-ri-done">✓</span>':''}</span></div>
-      ${i?`<div class="td-ri-dims">${Object.keys(s.cov).map(k=>TD_DIMS[k]).join(' · ')}</div>`:''}
+      <div class="td-ri-name">${i+1}. ${s.title}</div>
+      <div class="td-ri-sub">${s.focus} · ${s.mins} min</div>
     </div>`).join('') + `
     <div class="td-rail-ftr">
-      <div class="td-rail-tot">${total} minutes in total</div>
-      <button class="td-btn" id="td-copy" onclick="tdCopy()">Copy debrief summary</button>
-      <button class="td-btn" onclick="tdExport()">Download debrief JSON</button>
-      <button class="td-btn" onclick="if(confirm('Clear every answer entered in this team debrief?')){TD=null;try{localStorage.removeItem(tdKey())}catch(e){};openTeamDebrief();}">Clear answers</button>
+      <div class="td-ri-sub">${total} minutes in total</div>
+      <button class="td-btn" id="td-copy" onclick="tdCopy()">Copy notes</button>
+      <button class="td-btn" onclick="tdExport()">Download notes</button>
       <button class="td-btn" onclick="showScreen('screen-debrief')">← Back to debrief</button>
     </div>`;
 
+  const q = f ? st[f[0]][+f.slice(1)] : st.open;
+  const col = (k, label) => `<div class="td-col ${k==='B'?'b':''}"><div class="td-h">${label}</div>
+    ${st[k].map((x,i)=>`<div class="td-fu ${f===k+i?'on':''}" onclick="tdSpot('${k}${i}')">${x}</div>`).join('')}</div>`;
   const stage = document.getElementById('td-stage');
   const keep = resetScroll ? 0 : stage.scrollTop;
-  let html = `<div class="td-wrap">
-    <div class="td-kicker">${TD.st?`Station ${TD.st} · ${st.mins} min`:`Overview · ${total} min`}${tdCovText(st.cov).map(c=>`<span class="td-chip"><b>${c[0]}</b> · ${c[1]}</span>`).join('')}</div>
+  stage.innerHTML = `<div class="td-wrap">
+    <div class="td-kicker">Stage ${TD.st+1} of ${TD_STAGES.length} · <b>${st.focus}</b></div>
     <div class="td-title">${st.title}</div>
-    <div class="td-method">${st.method}</div>
-    <div class="td-prompt">${st.prompt}</div>`;
-  if (st.phases){
-    html += `<div class="td-phases">${st.phases.map((p,i)=>`<button class="td-ph ${i===TD.phase?'on':''}" onclick="tdPhase(${i})"><span>${i+1} · ${p.n}</span><em>${p.mins}′</em></button>`).join('')}</div>
-      <div class="td-phase-t">${st.phases[TD.phase].t}</div>`;
-  } else if (st.steps){
-    html += `<details class="td-steps" open><summary>How to run it</summary><ol>${st.steps.map(s=>`<li>${s}</li>`).join('')}</ol></details>`;
-  }
-  html += (TD_RENDER[st.id] || (()=>''))();
-  if (st.qs){
-    const rv = !!TD.revealed[st.id];
-    html += `<button class="td-reveal-btn ${rv?'hide':''}" onclick="tdReveal()">${rv?'Hide results':'Reveal results'}</button>`;
-    if (rv) html += `<div class="td-reveal">${(TD_RESULT[st.id]||(()=>''))()}${tdQs(st)}</div>`;
-  }
-  html += `</div>`;
-  stage.innerHTML = html;
+    <div class="td-prompt">${q}${f?`<div><span class="td-back" onclick="tdSpot('${f}')">← back to the opening question</span></div>`:''}</div>
+    <div class="td-hint">${st.hint}</div>
+    ${tdEvidence(st.ev)}
+    <div class="td-cols" style="margin-top:22px">${col('W','In your team')}${col('B','Across the room')}</div>
+    <div class="td-notes"><div class="td-h">Room notes (optional)</div>
+      <textarea placeholder="Points worth keeping from this discussion…" oninput="tdNote(this)">${escH(TD.notes[TD.st]||'')}</textarea></div>
+  </div>`;
   stage.scrollTop = keep;
 }
 
-// ── Station bodies (data entry)
-const TD_RENDER = {
-  ov(){
-    const rows = TD_STATIONS.slice(1).map((s,i)=>`<tr><td>${i+1}. ${s.title}</td><td>${s.mins}′</td>${Object.keys(TD_DIMS).map(k=>
-      `<td class="td-cov">${s.cov[k]==='WB'?'W · B':s.cov[k]||''}</td>`).join('')}</tr>`).join('');
-    return `<div class="td-h">Coverage — W within team · B between groups</div>
-      <table class="td-matrix"><tr><th>Station</th><th>Time</th>${Object.values(TD_DIMS).map(n=>`<th>${n}</th>`).join('')}</tr>${rows}</table>
-      <div class="td-grid2" style="margin-top:22px">
-        <div class="td-card"><div class="td-h" style="margin-top:0">Ground rules</div><ul>
-          <li><b>Decisions, not people.</b> Describe what happened, not who someone is.</li>
-          <li><b>Speak for yourself.</b> “I thought…”, not “we all felt…”.</li>
-          <li><b>Evidence first.</b> Point at the week, the chart or the tally.</li>
-          <li><b>Answers first, discussion second.</b> Forecasts and hands go up before anyone explains.</li>
-        </ul></div>
-        <div class="td-card"><div class="td-h" style="margin-top:0">Materials</div><ul>
-          <li><b>Paper and pens</b> for each team: the forecast, the scouting report and the rule</li>
-          <li>Nothing else. Hands are counted by the facilitator</li>
-        </ul>
-        <div class="td-note">Start this debrief <b>before</b> opening the Class Scorecard: the Sealed Forecast depends on it. Answers are kept in this browser for this run, and can be exported from the left panel.</div></div>
-      </div>`;
-  },
-  fc(){
-    const t = tdTeams();
-    const opts = sel => `<option value="">—</option>` + t.map(l=>`<option value="${l.key}" ${sel===l.key?'selected':''}>${l.name}</option>`).join('');
-    return `<table class="td-tbl"><tr><th>Team</th><th>Government score forecast</th><th>Best served</th><th>Worst served</th></tr>` +
-      t.map(l=>{ const f = TD.fc[l.key]||{};
-        return `<tr><td>${tdTeamCell(l)}</td>
-          <td><input type="number" min="0" max="100" value="${f.gov??''}" oninput="tdSet('fc','${l.key}','gov',this.value)"></td>
-          <td><select onchange="tdSet('fc','${l.key}','best',this.value)">${opts(f.best)}</select></td>
-          <td><select onchange="tdSet('fc','${l.key}','worst',this.value)">${opts(f.worst)}</select></td></tr>`; }).join('') + `</table>`;
-  },
-  fp(){
-    let h = `<div class="td-legend">${TD_PROC.map(p=>`<div class="td-lg"><b>${p.k}</b>${p.n} <span>— ${p.d}</span></div>`).join('')}</div>`;
-    if (!TD.weeks.length) return h + `<div class="td-note">No weeks were played in this run.</div>`;
-    TD.weeks.forEach(w=>{
-      const a = TD.fp[w.week]||{};
-      h += `<div class="td-week"><div class="td-week-h">Week ${w.week} · <span>${w.label}</span></div><div class="td-week-d">${tdWeekSummary(w.week)}</div>
-        <div class="td-fp-row">${TD_PROC.map(p=>`<label class="td-fp-cell"><b>${p.k}</b> ${p.n}
-          <input type="number" min="0" value="${a[p.k]||''}" placeholder="0" oninput="tdFpSet(${w.week},'${p.k}',this.value)"></label>`).join('')}
-          <div class="td-fp-cell td-fp-n">Hands <b id="td-fpn-${w.week}">${TD_PROC.reduce((s,p)=>s+(a[p.k]||0),0)}</b></div></div></div>`;
-    });
-    return h;
-  },
-  sc(){
-    const heads = `<div class="td-legend td-legend4">${TD_SCOUT.map(s=>`<div class="td-lg"><b>${s.k}</b>${s.n}<br><span>${s.d}</span></div>`).join('')}</div>`;
-    return heads + `<table class="td-tbl" style="margin-top:14px"><tr><th>Scouting team</th><th>Reports on</th><th>Accuracy (scored by the reviewed team)</th><th>Most useful heading</th></tr>` +
-      tdPairs().map(p=>{ const a=tdL(p.adv), r=tdL(p.rep), v=TD.sc.acc[p.adv], u=TD.sc.useful[p.adv];
-        return `<tr><td class="td-pair">${tdTeamCell(a)}</td><td class="td-pair"><span class="arrow">→</span>${tdTeamCell(r)}</td>
-          <td><div class="td-pick">${[1,2,3,4,5].map(n=>`<button class="td-pk ${v===n?'on':''}" onclick="tdScPick('acc','${p.adv}',${n})">${n}</button>`).join('')}</div></td>
-          <td><div class="td-pick">${TD_SCOUT.map(s=>`<button class="td-pk ${u===s.k?'on':''}" onclick="tdScPick('useful','${p.adv}',${s.k})" title="${s.n}">${s.k}</button>`).join('')}</div></td></tr>`; }).join('') +
-      `</table><button class="td-btn" style="margin-top:12px" onclick="tdShuffle()">Shuffle assignments</button>
-      <div class="td-note">Accuracy: 1 = did not recognise ourselves · 3 = partly right · 5 = saw us more clearly than we did. Shuffling clears the scores.</div>`;
-  },
-  ch(){
-    const t = tdTeams();
-    const dims = cur => `<option value="">—</option>` + Object.entries(TD_DIMS).map(([k,n])=>`<option value="${k}" ${cur===k?'selected':''}>${n}</option>`).join('');
-    return `<table class="td-tbl td-ch"><tr><th>Team</th><th>Area</th><th>Tested by</th><th>Stress test</th><th class="num">Votes</th></tr>` +
-      t.map(l=>{ const r=TD.ch[l.key]||{}, txt=r.text||''; const n = txt.trim()?txt.trim().split(/\s+/).length:0;
-        const test = ['Holds','Amended','Broken'].map((a,i)=>`<button class="td-pk ${i===1?'mid':i===2?'neg':''} ${r.test===a?'on':''}" onclick="tdPick('ch','${l.key}','test','${a}')">${a}</button>`).join('');
-        return `<tr class="td-ch-top"><td>${tdTeamCell(l)}</td>
-          <td><select onchange="tdSet('ch','${l.key}','dim',this.value)">${dims(r.dim)}</select></td>
-          <td>${tdTeamCell(tdTester(l.key))}</td>
-          <td><div class="td-pick" style="flex-wrap:nowrap">${test}</div></td>
-          <td class="num">${tdStepper(TD.votes[l.key]||0, `tdVote('${l.key}',-1)`, `tdVote('${l.key}',1)`)}</td></tr>
-          <tr><td colspan="5"><div style="display:flex;gap:14px;align-items:center">
-            <input type="text" maxlength="140" value="${escH(txt)}" placeholder="Before we… / When…" oninput="tdRuleInput('${l.key}',this)">
-            <span id="td-wc-${l.key}" class="${n>15?'td-bad':''}" style="white-space:nowrap;font-family:'DM Mono',monospace;font-size:15px">${n} words</span></div></td></tr>`; }).join('') + `</table>
-      <div class="td-note">Edit the rule in place if it is amended. ${t.length} teams × 2 votes = ${t.length*2} votes in total.</div>`;
-  },
-};
-
-// ── Station results (shown on reveal)
-const TD_RESULT = {
-  fc(){
-    const s = computeLobbyScores(), t = tdTeams();
-    const best = t.find(l=>l.name===s.strongest), worst = t.find(l=>l.name===s.weakest);
-    const rows = t.filter(l=>TD.fc[l.key] && TD.fc[l.key].gov!=='' && TD.fc[l.key].gov!=null).map(l=>{
-      const f = TD.fc[l.key], g = Math.round(+f.gov);
-      return { l, g, err:Math.abs(g-s.gov), b:f.best, w:f.worst, self:f.best===l.key };
-    });
-    let h = `<div style="display:flex;gap:40px;align-items:flex-end;margin-bottom:14px">
-      <div><div class="td-h" style="margin-top:0">Actual government score</div><div class="td-big">${s.gov}</div></div>
-      <div class="td-find">Best served: <b>${best.ico} ${best.name}</b> (${s[best.key]})<br>Worst served: <b>${worst.ico} ${worst.name}</b> (${s[worst.key]})</div></div>`;
-    if (!rows.length) return h + `<div class="td-note">No forecasts entered.</div>`;
-    h += `<table class="td-tbl"><tr><th>Team</th><th class="num">Forecast</th><th class="num">Error</th><th>Best served</th><th>Worst served</th></tr>` +
-      rows.map(r=>`<tr><td>${tdTeamCell(r.l)}</td><td class="num">${r.g}</td><td class="num">${r.err}</td>
-        <td>${r.b?`<span class="${r.b===best.key?'td-ok':'td-bad'}">${r.b===best.key?'✓':'✗'} ${tdL(r.b).name}</span>`:'—'}</td>
-        <td>${r.w?`<span class="${r.w===worst.key?'td-ok':'td-bad'}">${r.w===worst.key?'✓':'✗'} ${tdL(r.w).name}</span>`:'—'}</td></tr>`).join('') + `</table>`;
-    const closest = rows.reduce((m,r)=>r.err<m.err?r:m, rows[0]);
-    const meanErr = rows.reduce((a,r)=>a+r.err,0)/rows.length;
-    const selfBest = rows.filter(r=>r.self);
-    const fcMean = rows.reduce((a,r)=>a+r.g,0)/rows.length;
-    h += `<div class="td-find" style="margin-top:14px">Closest forecast: <b>${closest.l.name}</b>, ${closest.err} points out. Mean error across teams: <b>${meanErr.toFixed(1)}</b>.
-      The room ${fcMean>s.gov+3?'<b>over-estimated</b>':fcMean<s.gov-3?'<b>under-estimated</b>':'was <b>broadly accurate</b> about'} the government’s performance.</div>`;
-    if (selfBest.length) h += `<div class="td-find"><b>${selfBest.length}</b> team${selfBest.length>1?'s':''} named ${selfBest.length>1?'themselves':'itself'} best served (${selfBest.map(r=>r.l.name).join(', ')}); ${selfBest.filter(r=>r.l.key===best.key).length?'one was right':'none was right'}.</div>`;
-    return h;
-  },
-  fp(){
-    const res = TD.weeks.map(w=>{ const a=TD.fp[w.week]||{}; const n=TD_PROC.reduce((s,p)=>s+(a[p.k]||0),0);
-      const top = TD_PROC.reduce((m,p)=>(a[p.k]||0)>(a[m.k]||0)?p:m, TD_PROC[0]);
-      return { w, a, n, top, share: n ? (a[top.k]||0)/n : 0 }; }).filter(r=>r.n>0);
-    if (!res.length) return `<div class="td-note">No hands entered.</div>`;
-    let h = `<table class="td-tbl"><tr><th>Week</th>${TD_PROC.map(p=>`<th>${p.k} ${p.n}</th>`).join('')}<th>Room view</th></tr>` +
-      res.map(r=>`<tr><td>Week ${r.w.week} · ${r.w.label}</td>${TD_PROC.map(p=>{ const pc = Math.round((r.a[p.k]||0)/r.n*100);
-          return `<td><div class="td-bar"><i style="width:${pc}%;${p.k===r.top.k?'':'opacity:.5'}"></i></div> ${pc}%</td>`; }).join('')}
-        <td class="${r.share<0.5?'td-bad':''}">${r.share>=0.5?`<b>${r.top.n}</b>`:'Split'}</td></tr>`).join('') + `</table>`;
-    const split = res.filter(r=>r.share<0.5);
-    h += `<div class="td-find" style="margin-top:12px">${split.length
-      ? `In <b>${split.length}</b> of ${res.length} turning points no majority agreed on how the decision was made. People in the same room experienced the same decision differently.`
-      : `In every turning point a majority agreed on how the decision was made.`}</div>`;
-    const tot = res.reduce((s,r)=>s+r.n,0), ug = res.reduce((s,r)=>s+(r.a.C||0)+(r.a.D||0),0);
-    if (tot) h += `<div class="td-find"><b>${Math.round(ug/tot*100)}%</b> of hands said <b>Pushed</b> or <b>Defaulted</b> — decided by persistence or by the clock rather than by agreement or a vote.</div>`;
-    return h;
-  },
-  sc(){
-    const ps = tdPairs().filter(p=>TD.sc.acc[p.adv]);
-    if (!ps.length) return `<div class="td-note">No scores entered.</div>`;
-    const mean = ps.reduce((a,p)=>a+TD.sc.acc[p.adv],0)/ps.length;
-    let h = `<div><div class="td-h" style="margin-top:0">Mean accuracy</div><div class="td-big">${mean.toFixed(1)}<span style="font-size:32px;color:var(--text3)"> / 5</span></div></div>
-      <table class="td-tbl" style="margin-top:12px"><tr><th>Scouting team</th><th>Reported on</th><th>Accuracy</th><th>Most useful</th></tr>` +
-      ps.slice().sort((a,b)=>TD.sc.acc[b.adv]-TD.sc.acc[a.adv]).map(p=>{ const u=TD_SCOUT.find(s=>s.k===TD.sc.useful[p.adv]);
-        return `<tr><td>${tdTeamCell(tdL(p.adv))}</td><td>${tdTeamCell(tdL(p.rep))}</td>
-        <td><div style="display:flex;gap:10px;align-items:center"><div class="td-bar" style="flex:1;max-width:260px"><i style="width:${TD.sc.acc[p.adv]*20}%"></i></div>${TD.sc.acc[p.adv]}</div></td>
-        <td>${u?u.n:'—'}</td></tr>`; }).join('') + `</table>`;
-    const best = ps.reduce((m,p)=>TD.sc.acc[p.adv]>TD.sc.acc[m.adv]?p:m, ps[0]);
-    h += `<div class="td-find" style="margin-top:12px">Most accurate scouts: <b>${tdL(best.adv).name}</b> (${TD.sc.acc[best.adv]}/5 from ${tdL(best.rep).name}).</div>`;
-    const low = ps.filter(p=>TD.sc.acc[p.adv]<=2);
-    if (low.length) h += `<div class="td-find"><b>${low.map(p=>tdL(p.rep).name).join(', ')}</b> did not recognise ${low.length>1?'themselves':'itself'} in the report. Either the scouts were not watching, or that team’s conduct was not visible from outside — ask which.</div>`;
-    const cnt = {}; ps.forEach(p=>{ const u=TD.sc.useful[p.adv]; if (u) cnt[u]=(cnt[u]||0)+1; });
-    const topU = Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];
-    if (topU) h += `<div class="td-find">Most useful heading overall: <b>${TD_SCOUT.find(s=>s.k===+topU[0]).n}</b> (${topU[1]} of ${ps.length} teams).</div>`;
-    return h;
-  },
-  ch(){
-    const { rows, adopted } = tdCharter();
-    if (!rows.length) return `<div class="td-note">No rules entered.</div>`;
-    let h = `<div class="td-h" style="margin-top:0">Cabinet Charter</div>`;
-    h += adopted.length ? adopted.map((r,i)=>`<div class="td-prompt" style="border-left-color:${r.l.c}">${i+1}. “${escH(r.txt)}”
-        <div style="font-size:17px;font-weight:400;color:var(--text3);margin-top:6px">${r.l.name}${r.dim?' · '+TD_DIMS[r.dim]:''} · ${r.v} vote${r.v===1?'':'s'}${r.test==='Amended'?' · amended under test':''}</div></div>`).join('')
-      : `<div class="td-note">No eligible rule has votes yet.</div>`;
-    h += `<table class="td-tbl" style="margin-top:6px"><tr><th>Team</th><th>Rule</th><th>Area</th><th>Stress test</th><th class="num">Votes</th></tr>` +
-      rows.slice().sort((a,b)=>b.v-a.v).map(r=>`<tr><td>${tdTeamCell(r.l)}</td><td>${escH(r.txt)}</td><td>${r.dim?TD_DIMS[r.dim]:'—'}</td>
-        <td class="${r.test==='Broken'?'td-bad':r.test==='Holds'?'td-ok':''}">${r.test||'—'}</td><td class="num">${r.v}</td></tr>`).join('') + `</table>`;
-    const covered = new Set(adopted.map(r=>r.dim).filter(Boolean));
-    const gaps = Object.keys(TD_DIMS).filter(k=>!covered.has(k));
-    const broken = rows.filter(r=>r.test==='Broken').length;
-    h += `<div class="td-find" style="margin-top:12px">${gaps.length ? `The charter has no rule for <b>${gaps.map(k=>TD_DIMS[k]).join(', ')}</b>.` : 'The charter covers all five areas.'}${broken?` ${broken} rule${broken>1?'s were':' was'} broken under stress test.`:''}</div>`;
-    return h;
-  },
-};
-
-// ── Export
-function tdRecord(){
-  const t = tdTeams(), c = tdCharter();
-  return { run: runRecord(), teamDebrief: {
-    teams: t.map(l=>l.name),
-    sealedForecast: t.map(l=>({ team:l.name, governmentForecast:(TD.fc[l.key]||{}).gov??null,
-      bestServed:(TD.fc[l.key]||{}).best?tdL(TD.fc[l.key].best).name:null, worstServed:(TD.fc[l.key]||{}).worst?tdL(TD.fc[l.key].worst).name:null })),
-    decisionFingerprint: TD.weeks.map(w=>({ week:w.week, label:w.label,
-      hands: TD_PROC.reduce((o,p)=>{ o[p.n]=(TD.fp[w.week]||{})[p.k]||0; return o; }, {}) })),
-    scoutingReports: tdPairs().map(p=>({ scout:tdL(p.adv).name, reportedOn:tdL(p.rep).name,
-      accuracy:TD.sc.acc[p.adv]||null, mostUseful:(TD_SCOUT.find(s=>s.k===TD.sc.useful[p.adv])||{}).n||null })),
-    rules: c.rows.map(r=>({ team:r.l.name, rule:r.txt, area:r.dim?TD_DIMS[r.dim]:null, testedBy:tdTester(r.l.key).name, stressTest:r.test||null, votes:r.v })),
-    charter: c.adopted.map(r=>r.txt),
-  }};
+function tdText(){
+  const s = computeLobbyScores();
+  let x = `OUTBREAK — TEAM DEBRIEF NOTES\n${G.sc.name} / ${G.df.name} · government ${s.gov} (${gradeOf(s.gov).g})\n`;
+  TD_STAGES.forEach((st,i)=>{ const n = (TD.notes[i]||'').trim(); x += `\n${i+1}. ${st.title.toUpperCase()}\n${n || '(no notes)'}\n`; });
+  return x;
 }
-function tdExport(){ download(runSlug()+'-team-debrief.json', JSON.stringify(tdRecord(), null, 2), 'application/json'); }
+function tdExport(){ download(runSlug()+'-team-debrief.txt', tdText(), 'text/plain'); }
 function tdCopy(){
-  const r = tdRecord().teamDebrief, s = computeLobbyScores();
-  let x = `OUTBREAK — TEAM DEBRIEF\n${G.sc.name} / ${G.df.name} · government ${s.gov} (${gradeOf(s.gov).g})\n${'-'.repeat(52)}\n`;
-  const fc = r.sealedForecast.filter(f=>f.governmentForecast!=null && f.governmentForecast!=='');
-  if (fc.length) x += `Sealed forecast: ${fc.map(f=>`${f.team} ${f.governmentForecast}`).join(', ')} (actual ${s.gov})\n`;
-  r.decisionFingerprint.forEach(w=>{ const n=Object.values(w.hands).reduce((a,b)=>a+b,0);
-    if (n) x += `Week ${w.week} (${w.label}): ${Object.entries(w.hands).map(([k,v])=>`${k} ${v}`).join(', ')}\n`; });
-  const sc = r.scoutingReports.filter(p=>p.accuracy);
-  if (sc.length) x += `Scouting reports: mean accuracy ${(sc.reduce((a,p)=>a+p.accuracy,0)/sc.length).toFixed(1)}/5\n`;
-  if (r.charter.length) x += `${'-'.repeat(52)}\nCABINET CHARTER\n${r.charter.map((t,i)=>`${i+1}. ${t}`).join('\n')}\n`;
-  const btn = document.getElementById('td-copy');
-  const ok = () => { btn.textContent='Copied ✓'; btn.classList.add('done'); setTimeout(()=>{ btn.textContent='Copy debrief summary'; btn.classList.remove('done'); }, 2000); };
+  const x = tdText(), btn = document.getElementById('td-copy');
+  const ok = () => { btn.textContent='Copied ✓'; btn.classList.add('done'); setTimeout(()=>{ btn.textContent='Copy notes'; btn.classList.remove('done'); }, 2000); };
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(x).then(ok, ()=>fallbackCopy(x,ok));
   else fallbackCopy(x, ok);
 }

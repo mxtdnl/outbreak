@@ -752,11 +752,11 @@ Shows a live **[lobby](#g-lobby) scoreboard** under the ticker: each [lobby](#g-
 | Ctrl+Alt+C / Cmd+Alt+C | Anywhere | Toggle Solo / Classroom mode |
 | D | Command Centre, Classroom mode | Toggle Debate view |
 | S | Command Centre, Classroom mode | Toggle the [lobby](#g-lobby) scoreboard |
-| → / Page Down | Team Debrief | Next station |
-| ← / Page Up | Team Debrief | Previous station |
-| T | Team Debrief | Start or pause the station timer |
+| → / Page Down | Team Debrief | Next stage |
+| ← / Page Up | Team Debrief | Previous stage |
+| T | Team Debrief | Start or pause the stage timer |
 
-D, S and T are ignored while you are typing in a text field. Page Up and Page Down are what most presenter remotes send.
+D, S, T and the arrow keys are ignored while you are typing in a text field. Page Up and Page Down are what most presenter remotes send.
 
 ---
 
@@ -845,25 +845,22 @@ Twelve weeks at five minutes each is about an hour of play, plus the debrief. Fo
 - Ask what the model leaves out: the debrief's fifth reflection question addresses who bears the costs within groups. [§19](#19-model-behaviours-to-pre-empt) gives further examples of simplifications to discuss.
 
 ### Team debrief (optional, 60 minutes)
-The closing discussion above is about the epidemic. The **Team Debrief** is about the people: how the room made decisions, collaborated, performed as teams, negotiated and influenced one another — both **inside each team** and **between groups**. It is available in Classroom mode from the Debrief and Scorecard screens.
+The closing discussion above is about the epidemic. The **Team Debrief** is about the people: how the room made decisions, worked together, performed, negotiated and influenced one another, both **inside each team** and **between groups**. It is available in Classroom mode from the Debrief and Scorecard screens; open it before the scorecard so the first stage can reveal the scores.
 
-Every team answers the **same prompts**; nothing is specific to a [lobby's](#g-lobby) interests. Teams respond on paper or with a show of hands, the facilitator enters the tallies, and **Reveal results** turns them into findings and discussion questions. Answers are kept in the browser for that run and can be copied or downloaded as JSON from the left panel.
+It is a discussion, not an exercise. Each of the four stages puts one opening question on the screen, with a 15-minute timer. Beside it are optional follow-ups in two columns, **In your team** and **Across the room**; click one to put it on the big screen, and click it again to return to the opening question. Every group gets the same questions. A notes box on each stage captures points worth keeping, and **Copy notes** or **Download notes** gives a plain-text record.
 
-**Materials:** paper and pens for each team. Nothing else.
-
-| # | Station | Time | Method | Covers |
+| # | Stage | Focus | Opening question | On screen |
 |---|---|---|---|---|
-| — | The Hour at a Glance | 2′ | Agenda, coverage matrix, ground rules | — |
-| 1 | Sealed Forecast | 8′ | Each team forecasts the government score and the best- and worst-served group before the scorecard is shown. Private guesses first, then one team forecast. The reveal shows each team's error and how many teams named themselves best served | Decision-making (within), team performance (between) |
-| 2 | Decision Fingerprint | 12′ | The game picks three turning-point weeks from the run. For each, everyone raises a hand once for how the room made the decision: **A Agreed · B Voted · C Pushed · D Defaulted**. Before hands go down, people look at their own teammates. The reveal shows where the room was split | Decision-making (within and between) |
-| 3 | Scouting Report | 18′ | Each team is assigned another team (never itself) and writes a report on it under four headings: *Signature move · Where it worked · What it cost · Our advice*. Three timed phases: **Analyse** (6′), **Deliver** (8′, 90 seconds per team), **Respond** (4′: the reviewed team huddles, then scores the report 1–5 for accuracy and names its most useful heading) | Influencing (within and between), negotiation and collaboration (between), team performance (within) |
-| 4 | Cabinet Charter | 20′ | Five timed phases: **Diagnose** (4′: the moment where how people worked together cost most), **Draft** (4′: one rule of 15 words or fewer beginning "Before we…" or "When…", tagged to one of the five areas), **Stress-test** (5′: the next team on the list describes a situation where the rule fails; the authors may amend it once), **Ratify** (4′: two votes per team, not for its own rule; broken rules are ineligible; the top three form the charter), **Commit** (3′: everyone writes a personal rule for their next group decision outside the simulation). The reveal shows the charter and which areas it leaves uncovered | Team performance and collaboration (within and between), decision-making (between), negotiation (within) |
+| 1 | How Did We Do? | Team performance | Before we look at the scores: how well did this government do, and who did it serve best? | A button to reveal the government and group scores once teams have guessed |
+| 2 | How Did We Decide? | Decision-making | Think of the biggest decision of the game. How was it actually made? | Three turning-point weeks from the run, as memory aids |
+| 3 | How Did We Persuade? | Negotiation, influencing | Which group was most persuasive in this game, and what did they actually do? | — |
+| 4 | How Did We Work Together? | Collaboration | What helped this room work together, and what got in the way? | — |
 
 Facilitation notes:
-- **Answers before discussion.** Forecasts and hands go up before anyone explains. The value of each station is the gap between what people say first and what they say after.
-- **Disagreement is data.** In the Decision Fingerprint, a split room means people experienced the same decision differently; ask why rather than settling who is right.
-- **Phases set the timer.** In stations 3 and 4, click a phase to load its time. The timer never advances by itself; press **+1 min** rather than cutting a productive discussion short.
-- For a shorter session, run stations 1, 2 and 4 (about 42 minutes).
+- A useful rhythm for each stage is a few minutes of talk inside teams, then the room. It is a suggestion, not a rule.
+- Use the follow-ups when the discussion stalls; you do not need to cover them all.
+- Close stage 4 with one sentence from each person: what will they take into their next group decision?
+- The timer never advances the stage. Press **+1 min** rather than cutting a good discussion short.
 
 ---
 
