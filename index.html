@@ -37,6 +37,10 @@ body { background:var(--bg); color:var(--text);
        font-size:14px; min-height:100vh; overflow-x:hidden; }
 .screen { display:none; }
 .screen.active { display:flex; }
+.btn-reset { position:fixed; left:10px; bottom:10px; z-index:200; padding:5px 10px; font:600 10px/1 'DM Mono', ui-monospace, monospace;
+  letter-spacing:.08em; color:var(--text3); background:rgba(8,18,28,.85); border:1px solid #2e4d62; border-radius:4px;
+  cursor:pointer; opacity:.55; transition:opacity .15s, color .15s, border-color .15s; }
+.btn-reset:hover, .btn-reset:focus-visible { opacity:1; color:var(--red); border-color:var(--red); }
 
 /* BRIEFING */
 #screen-briefing {
@@ -210,7 +214,7 @@ canvas { display:block; }
 .chart-tip .ct-row b { color:var(--text); }
 
 /* FOOTER */
-.cmd-ftr { background:var(--surf); border-top:1px solid var(--bord); padding:9px 20px; display:flex; align-items:center; justify-content:space-between; flex-shrink:0; }
+.cmd-ftr { background:var(--surf); border-top:1px solid var(--bord); padding:9px 20px 9px 96px; display:flex; align-items:center; justify-content:space-between; flex-shrink:0; }
 .ftr-info { font-family:'DM Mono', ui-monospace, 'SF Mono', Consolas, monospace; font-size:11px; color:var(--text2); }
 .btn-advance { background:var(--amber); color:#000; border:none; font-family:'Bebas Neue', 'Arial Narrow', Impact, sans-serif; font-size:20px; letter-spacing:2px; padding:9px 38px; cursor:pointer; transition:all .15s; }
 .btn-advance:hover { background:#ffc040; }
@@ -569,7 +573,7 @@ canvas { display:block; }
 .td-ri-name { font-size:19px; font-weight:600; }
 .td-ri.on .td-ri-name { color:var(--teal); }
 .td-ri-sub { font-family:'DM Mono', ui-monospace, monospace; font-size:12px; color:var(--text3); margin-top:3px; }
-.td-rail-ftr { margin-top:auto; padding:16px 18px 6px; display:flex; flex-direction:column; gap:8px; border-top:1px solid var(--bord); }
+.td-rail-ftr { margin-top:auto; padding:16px 18px 38px; display:flex; flex-direction:column; gap:8px; border-top:1px solid var(--bord); }
 
 .td-stage { overflow-y:auto; padding:30px 44px 60px; }
 .td-wrap { max-width:1180px; }
@@ -655,7 +659,7 @@ canvas { display:block; }
   @page { margin:14mm; }
   body { background:#fff !important; color:#000 !important; font-size:11pt; }
   #screen-briefing, #screen-command, #screen-event, #screen-report, #screen-debrief, #screen-teamdebrief,
-  .sc-actions, .btn-restart, .btn-exp, .lobby-bar { display:none !important; }
+  .sc-actions, .btn-restart, .btn-exp, .lobby-bar, .btn-reset { display:none !important; }
   #screen-scorecard { display:block !important; background:#fff !important; padding:0; min-height:0; }
   .sc-inner { max-width:100%; }
   .sc-title, .sc-sub, .sc-cal, .sc-lobby, .sc-metric, .sc-raw, .sc-gov-body p, .sc-table td { color:#000 !important; }
@@ -672,6 +676,8 @@ canvas { display:block; }
 <body>
 
 <!-- BRIEFING -->
+<button id="btn-reset" class="btn-reset" onclick="resetAll()" title="Clear all saved data and return to the launch screen">↺ RESET</button>
+
 <div id="screen-briefing" class="screen active">
   <div class="brief-inner">
     <div class="brief-badge">⚠ EMERGENCY ACTIVATION — LEVEL 3</div>
@@ -693,7 +699,7 @@ canvas { display:block; }
         <div class="opt-row" id="difficulty-opts"></div>
         <div class="seed-row">
           <label>Seed</label>
-          <input type="text" id="seed-input" value="meridian" title="Same seed + scenario + difficulty = same events. For fair class comparison.">
+          <input type="text" id="seed-input" value="meridian" oninput="saveState()" title="Same seed + scenario + difficulty = same events. For fair class comparison.">
         </div>
         <div class="mode-row">
           <label>Display</label>
@@ -1814,6 +1820,7 @@ function onSlide(){
   updateStatsPanel();
   updateAdvisors();
   updateProposalBar();
+  saveState();
 }
 
 // Forecasting capability is bought a week in advance: what you see now was paid
@@ -1931,6 +1938,8 @@ function advanceWeek(){
   const { prev, res } = stepGame(d);
   // Permanent capacity is a one-off purchase: the beds stay, the order does not repeat.
   document.getElementById('r-perm').value = 0;
+  // Kept so the report can be rebuilt after a page reload.
+  G.lastReport = { week:G.week, prev, res, d, vaxReleased:G.vaxReleased };
   buildReport(G.week, prev, res, d);
   G.vaxReleased = 0;
   G.week++;
@@ -2003,6 +2012,7 @@ function afterReport(){
 // ══ WEEK ENTRY + EVENTS ════════════════════════════════════
 function enterWeek(){
   const evId = beginWeek();
+  G.eventPanel = null;
   document.getElementById('ev-panel').style.display='none';
   // unlock vaccination
   if (G.week >= G.sc.vaxWeek){
@@ -2043,6 +2053,7 @@ function chooseEventOption(opt){
   document.getElementById('ev-body').innerHTML = `<b>${e.title.replace(/&amp;/g,'&')}</b> — you chose: ${opt.name}. `
     + (G.activeEvent==='variant' ? `The variant's R₀ increase is permanent and builds from this week.` : `Effects apply to this week.`)
     + (opt.unionPenalty ? ` The Trade Unions score loses ${opt.unionPenalty} points for the rest of the game.` : ``);
+  G.eventPanel = document.getElementById('ev-body').innerHTML;
   showCommand();
 }
 
@@ -2853,8 +2864,8 @@ function tdCharter(){
 
 // ── Navigation, spotlight, inputs, timer
 function tdGo(dir){ tdGoTo(Math.max(0, Math.min(TD_STAGES.length-1, TD.st+dir))); }
-function tdGoTo(i){ if (i===TD.st) return; TD.st = i; TD.timer = tdStageTimer(i); tdSave(); tdRender(true); tdTick(); }
-function tdSpot(id){ TD.focus[TD.st] = TD.focus[TD.st]===id ? null : id; tdRender(); }
+function tdGoTo(i){ if (i===TD.st) return; TD.st = i; TD.timer = tdStageTimer(i); tdSave(); tdRender(true); tdTick(); saveState(); }
+function tdSpot(id){ TD.focus[TD.st] = TD.focus[TD.st]===id ? null : id; tdRender(); saveState(); }
 function tdReveal(){ TD.revealed = true; tdSave(); tdRender(); }
 function tdNote(el){ TD.notes[TD.st] = el.value; tdSave(); }
 function tdFc(team, field, val){ TD.fc[team] = TD.fc[team] || {}; TD.fc[team][field] = val; tdSave(); }
@@ -2871,10 +2882,10 @@ function tdLeft(){ return TD.timer.end ? Math.max(0, (TD.timer.end-Date.now())/1
 function tdTimerToggle(){
   if (TD.timer.end){ TD.timer.left = tdLeft(); TD.timer.end = null; }
   else if (tdLeft()>0) TD.timer.end = Date.now() + TD.timer.left*1000;
-  tdTick();
+  tdTick(); saveState();
 }
-function tdTimerAdd(sec){ if (TD.timer.end) TD.timer.end += sec*1000; else TD.timer.left += sec; tdTick(); }
-function tdTimerReset(){ TD.timer = tdStageTimer(TD.st); tdTick(); }
+function tdTimerAdd(sec){ if (TD.timer.end) TD.timer.end += sec*1000; else TD.timer.left += sec; tdTick(); saveState(); }
+function tdTimerReset(){ TD.timer = tdStageTimer(TD.st); tdTick(); saveState(); }
 function tdTick(){
   if (!TD || !document.getElementById('screen-teamdebrief').classList.contains('active')) return;
   const left = tdLeft();
@@ -3037,6 +3048,7 @@ function applyViewState(){
   document.getElementById('proposal-bar').classList.toggle('on', DEBATEVIEW && !!G);
   updateLobbyBar();
   updateProposalBar();
+  saveState();
 }
 
 // Read-only mirror of the current plan, so a room that cannot see the sliders
@@ -3074,6 +3086,7 @@ function setLobbyCount(n){
   SETUP.lobbies = n;
   document.querySelectorAll('.lob-btn').forEach(b=>b.classList.toggle('on', +b.dataset.l===n));
   if (G) updateLobbyBar();
+  saveState();
 }
 // Live scoreboard, shown on request rather than permanently: the underlying
 // metrics are already on screen, so this is for checkpoint moments only.
@@ -3100,13 +3113,13 @@ function updateLobbyBar(){
 }
 
 // ══ SCREEN MANAGEMENT + SETUP ══════════════════════════════
-function showScreen(id){ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active')); document.getElementById(id).classList.add('active'); }
+function showScreen(id){ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active')); document.getElementById(id).classList.add('active'); saveState(); }
 
 function renderSetup(){
   const so=document.getElementById('scenario-opts'); so.innerHTML='';
-  Object.entries(SCENARIOS).forEach(([k,v])=>{ const b=document.createElement('div'); b.className='opt-btn'+(SETUP.scenario===k?' on':''); b.innerHTML=`<div class="ob-name">${v.name}</div><div class="ob-desc">${v.desc}</div>`; b.onclick=()=>{SETUP.scenario=k; renderSetup(); updateBriefStats();}; so.appendChild(b); });
+  Object.entries(SCENARIOS).forEach(([k,v])=>{ const b=document.createElement('div'); b.className='opt-btn'+(SETUP.scenario===k?' on':''); b.innerHTML=`<div class="ob-name">${v.name}</div><div class="ob-desc">${v.desc}</div>`; b.onclick=()=>{SETUP.scenario=k; renderSetup(); updateBriefStats(); saveState();}; so.appendChild(b); });
   const df=document.getElementById('difficulty-opts'); df.innerHTML='';
-  Object.entries(DIFFICULTIES).forEach(([k,v])=>{ const b=document.createElement('div'); b.className='opt-btn'+(SETUP.difficulty===k?' on':''); b.innerHTML=`<div class="ob-name">${v.name}</div><div class="ob-desc">${v.desc}</div>`; b.onclick=()=>{SETUP.difficulty=k; renderSetup(); updateBriefStats();}; df.appendChild(b); });
+  Object.entries(DIFFICULTIES).forEach(([k,v])=>{ const b=document.createElement('div'); b.className='opt-btn'+(SETUP.difficulty===k?' on':''); b.innerHTML=`<div class="ob-name">${v.name}</div><div class="ob-desc">${v.desc}</div>`; b.onclick=()=>{SETUP.difficulty=k; renderSetup(); updateBriefStats(); saveState();}; df.appendChild(b); });
 }
 function updateBriefStats(){
   const sc=SCENARIOS[SETUP.scenario], df=DIFFICULTIES[SETUP.difficulty];
@@ -3157,6 +3170,102 @@ window.addEventListener('keydown', e=>{
   else if (e.key==='s'||e.key==='S'){ e.preventDefault(); toggleScores(); }
 });
 
+// ══ PERSISTENCE + RESET ════════════════════════════════════
+// The whole session (setup, game state, current screen, lever positions, team
+// debrief position and timer) is written to localStorage on every change and
+// restored on load, so a hard refresh resumes exactly where it was.
+const STATE_KEY = 'outbreak-state', STATE_VER = 1;
+let PERSIST_READY = false;   // no writes until the saved state has been restored
+const SLIDERS = ['r-perm','r-surge','r-staff','r-test','r-vax','r-epi','r-poe','r-comms'];
+const TOGGLES = ['p-masks','p-schools','p-travel'];
+function activeScreen(){ const a = document.querySelector('.screen.active'); return a ? a.id : 'screen-briefing'; }
+function saveState(){
+  if (!PERSIST_READY) return;
+  try {
+    const snap = { v:STATE_VER, setup:SETUP, seed:document.getElementById('seed-input').value,
+                   screen:activeScreen(), debate:DEBATEVIEW, scores:SHOWSCORES, G:null };
+    if (G){
+      snap.G = JSON.parse(JSON.stringify(G, (k,v)=> (k==='rng'||k==='forecast') ? undefined : v));
+      snap.sliders = SLIDERS.map(id=>+document.getElementById(id).value);
+      snap.toggles = TOGGLES.map(id=>document.getElementById(id).checked);
+    }
+    if (TD) snap.td = { key:TD.key, timer:TD.timer, focus:TD.focus };
+    localStorage.setItem(STATE_KEY, JSON.stringify(snap));
+  } catch(e){}
+}
+function restoreState(){
+  let snap = null;
+  try { snap = JSON.parse(localStorage.getItem(STATE_KEY)); } catch(e){}
+  if (!snap || snap.v !== STATE_VER) return;
+  try {
+    Object.assign(SETUP, snap.setup||{});
+    if (!SCENARIOS[SETUP.scenario]) SETUP.scenario = 'baseline';
+    if (!DIFFICULTIES[SETUP.difficulty]) SETUP.difficulty = 'standard';
+    if (typeof snap.seed === 'string') document.getElementById('seed-input').value = snap.seed;
+    renderSetup(); updateBriefStats(); setLobbyCount(SETUP.lobbies);
+    if (!snap.G) return;
+    G = snap.G;
+    G.rng = makeRng(G.seedStr); G.forecast = null;
+    // Rebuild the command screen exactly as the controls stood.
+    SLIDERS.forEach((id,i)=>{ document.getElementById(id).value = (snap.sliders||[])[i]||0; });
+    TOGGLES.forEach((id,i)=>{ document.getElementById(id).checked = !!(snap.toggles||[])[i]; });
+    const vaxOpen = G.week >= G.sc.vaxWeek;
+    document.getElementById('r-vax').disabled = !vaxOpen;
+    document.getElementById('ri-vax').classList.toggle('locked', !vaxOpen);
+    document.getElementById('vax-fx').textContent = vaxText(G.sc, !vaxOpen);
+    document.getElementById('hdr-wk').textContent = Math.min(G.week, WEEKS);
+    renderAdvisorShell();
+    setLock(G.lock); setShield(G.shield); setFinance(G.finance); setVaxPriority(G.vaxPriority);
+    const evp = document.getElementById('ev-panel');
+    if (G.eventPanel){ evp.style.display='block'; document.getElementById('ev-body').innerHTML = G.eventPanel; }
+    else evp.style.display='none';
+    SHOWSCORES = !!snap.scores; setDebate(!!snap.debate);
+    switch (snap.screen){
+      case 'screen-command': showCommand(); break;
+      case 'screen-event':
+        if (G.activeEvent && !G.eventChoice) showEventModal(G.activeEvent); else showCommand();
+        break;
+      case 'screen-report': {
+        const r = G.lastReport;
+        if (!r){ showCommand(); break; }
+        const wk = G.week; G.week = r.week; G.vaxReleased = r.vaxReleased||0;
+        buildReport(r.week, r.prev, r.res, r.d);
+        G.week = wk; G.vaxReleased = 0;
+        break;
+      }
+      case 'screen-debrief': buildDebrief(); break;
+      case 'screen-scorecard': buildDebrief(); buildScorecard(); break;
+      case 'screen-teamdebrief':
+        buildDebrief(); openTeamDebrief();
+        if (snap.td && TD && snap.td.key === TD.key){
+          if (snap.td.timer) TD.timer = snap.td.timer;
+          TD.focus = snap.td.focus || {};
+          tdRender(); tdTick();
+        }
+        break;
+      default: showScreen('screen-briefing');
+    }
+  } catch(e){
+    // A snapshot this version cannot rebuild: discard it and start clean.
+    console.warn('Saved state could not be restored', e);
+    try { localStorage.removeItem(STATE_KEY); } catch(_){}
+    G = null; TD = null;
+    showScreen('screen-briefing');
+  }
+}
+function resetAll(){
+  if (!confirm('Reset clears all saved data (the current game, team debrief notes and display settings) and returns to the launch screen. Continue?')) return;
+  PERSIST_READY = false;
+  try {
+    const keys = [];
+    for (let i=0;i<localStorage.length;i++){ const k = localStorage.key(i); if (k && k.indexOf('outbreak')===0) keys.push(k); }
+    keys.forEach(k=>localStorage.removeItem(k));
+  } catch(e){}
+  location.reload();
+}
+window.addEventListener('pagehide', saveState);
+document.addEventListener('visibilitychange', ()=>{ if (document.visibilityState==='hidden') saveState(); });
+
 renderSetup();
 updateBriefStats();
 (function initMode(){
@@ -3167,6 +3276,9 @@ updateBriefStats();
   try { d = localStorage.getItem('outbreak-debrief') || 'detailed'; } catch(e){}
   setDebriefMode(d);
   setLobbyCount(SETUP.lobbies);
+  restoreState();
+  PERSIST_READY = true;
+  saveState();
 })();
 </script>
 </body>

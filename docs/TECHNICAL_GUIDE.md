@@ -33,7 +33,7 @@ This document specifies the simulation engine, every mechanic and constant, the 
 - **Pure core**: `computeStep(comp, econ, sat, week, d, sc, mods)` (line 1552) has no [side effects](#g-side-effect) and does not touch the [DOM](#g-dom). Gameplay (`advanceWeek`), forecasting (`updateForecast`) and the [reference strategies](#g-reference-strategy) (`runStrategy`) all call it, so all three use exactly the same dynamics.
 - **Pure game loop**: `newGame`, `beginWeek`, `pickEvent`, `openEvent`, `applyEventOption`, `decisionCost` and `stepGame` hold every state change of a played week without touching the [DOM](#g-dom). The page's handlers (`init`, `enterWeek`, `showEventModal`, `chooseEventOption`, `advanceWeek`, `getDecisions`) wrap them, and `tools/calibrate.js` calls them directly, so the [calibration](#g-calibration) harness plays exactly the game the page plays.
 - **The [DOM](#g-dom) holds the decision state**: slider and toggle values are read back from the [DOM](#g-dom) by `getDecisions()` every time they are needed. Tiered policies and vaccine priority are kept in `G` (`G.lock`, `G.shield`, `G.finance`, `G.vaxPriority`). Neither is reset between weeks, so the plan persists.
-- **Persistence**: only `localStorage['outbreak-mode']` (`solo` | `class`). Game state is not saved.
+- **Persistence**: `saveState()` writes a snapshot to `localStorage['outbreak-state']` on every screen change, lever change and setup change (and on `pagehide`): `SETUP`, the seed, the active screen, `G` (minus `rng` and `forecast`, which are rebuilt), slider and toggle values, debate/scores view, and the Team Debrief stage timer and focus. `G.lastReport` and `G.eventPanel` let the week report and event panel be rebuilt. `restoreState()` runs once at load, before any write is allowed, and discards a snapshot it cannot rebuild. Display mode (`outbreak-mode`), debrief mode (`outbreak-debrief`) and Team Debrief notes (`outbreak-td4:*`) keep their own keys. `resetAll()` (the ↺ RESET button) removes every `outbreak*` key and reloads.
 
 ### Module map
 
@@ -855,7 +855,7 @@ The terms below appear in this guide or in the code, and are not plain English. 
 | <a id="g-seed"></a>**Seed** | The starting value of a [pseudo-random](#g-pseudo-random) generator. Here, the text typed on the briefing screen combined with the scenario and difficulty. |
 | <a id="g-hash"></a>**Hash** | A function that turns input, such as text, into a fixed-size number. Used to turn the [seed](#g-seed) text into the [RNG](#g-rng)'s starting value. |
 | <a id="g-mulberry32"></a>**mulberry32** | The specific small, fast [pseudo-random](#g-pseudo-random) algorithm used. |
-| <a id="g-localstorage"></a>**localStorage** | Browser storage that persists between visits for one website. Used only to remember the display mode. |
+| <a id="g-localstorage"></a>**localStorage** | Browser storage that persists between visits for one website. Used to save the session so a reload resumes it. |
 | <a id="g-clipboard-api"></a>**Clipboard API / `execCommand`** | Browser features for copying text. `execCommand` is the older fallback. |
 | <a id="g-json"></a>**JSON** | [JavaScript](#g-html) Object Notation: a structured text format for data, readable by most programming languages. |
 | <a id="g-csv"></a>**CSV** | Comma-separated values: a plain-text table format that spreadsheets can open. |

@@ -69,7 +69,7 @@ Decisions **bind**: once a week has run, it cannot be undone. There is no undo o
 
 OUTBREAK is a single file, `index.html`, with no build step and no server. Open it in a current desktop browser (Chrome, Edge, Firefox or Safari). An internet connection is only needed for the Google Fonts; if they are blocked, the interface falls back to system fonts and remains fully usable.
 
-The only thing stored between sessions is your display-mode choice (Solo or Classroom), kept in the browser's local storage. A game in progress is **not** saved; reloading the page loses it.
+The whole session is saved in the browser's local storage as you go: setup choices, the game in progress, the current screen, lever positions, and the Team Debrief stage, notes and timer. Reloading the page (including a hard refresh) resumes exactly where you were. The **↺ RESET** button in the bottom-left corner of every screen clears all of this saved data, after a confirmation, and returns to the launch screen with default settings.
 
 ---
 
