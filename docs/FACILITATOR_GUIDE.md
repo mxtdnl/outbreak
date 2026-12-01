@@ -830,7 +830,7 @@ The simulation is a simplified teaching model. The behaviours below are delibera
 | **Individual** | Solo mode. Useful as homework or preparation; the advisors panel and model notes are visible in Solo mode only |
 
 ### Assigning lobbies
-In 3-lobby mode, use Business, General Public and Vulnerable. In 5-lobby mode, add Healthcare and Treasury. In 7-lobby mode, add Trade Unions and Young People. Give each [lobby](#g-lobby) its [index](#g-index) from the Class Scorecard ([§15](#15-screen-6--class-scorecard)), so that each knows exactly what it is arguing for. Because the government is scored on a [geometric mean](#g-geometric-mean), a group that wins every argument for one [lobby](#g-lobby) will still score badly; this tension is the core of the exercise.
+In 3-lobby mode, use Business, General Public and Vulnerable. In 5-lobby mode, add Healthcare and Treasury. In 7-lobby mode, add Trade Unions and Young People. Give each [lobby](#g-lobby) its [index](#g-index) from the Class Scorecard ([§15](#15-screen-6--class-scorecard)), so that each knows exactly what it is arguing for. Each lobby has a one-page briefing in [`briefings/`](briefings/README.md) covering who it represents, how it is scored and what success looks like; hand these out at the start. Because the government is scored on a [geometric mean](#g-geometric-mean), a group that wins every argument for one [lobby](#g-lobby) will still score badly; this tension is the core of the exercise.
 
 ### Weekly rhythm
 A suggested pattern for each week (adjust the time to your session length):

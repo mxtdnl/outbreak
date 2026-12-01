@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Build Word (.docx) versions of the three guides in docs/ into docs/docx/.
+"""Build Word (.docx) versions of the three guides in docs/ into docs/docx/,
+and of the lobby briefings in docs/briefings/ into docs/docx/briefings/.
 
 Usage:  python3 tools/build_docx.py
 Needs:  pandoc (2.x or 3.x) and Pillow.
@@ -104,6 +105,21 @@ def main():
             n, missing = check_links(out)
             print(f'{g}.docx  internal links: {n}  unresolved: {len(missing)} {missing[:10]}')
             ok &= not missing
+        # Lobby briefings: title from the first heading; .md links become .docx links.
+        bdir, bout = os.path.join(DOCS, 'briefings'), os.path.join(OUT, 'briefings')
+        os.makedirs(bout, exist_ok=True)
+        for name in sorted(f for f in os.listdir(bdir) if f.endswith('.md')):
+            md = open(os.path.join(bdir, name), encoding='utf-8').read()
+            title = re.match(r'# ([^\n]+)', md).group(1)
+            md = re.sub(r'\]\(([^)#]+)\.md', r'](\1.docx', prepare(md))
+            src = os.path.join(tmp, 'briefing-' + name)
+            open(src, 'w', encoding='utf-8').write(md)
+            out = os.path.join(bout, name[:-3] + '.docx')
+            subprocess.check_call(['pandoc', src, '-o', out, '--reference-doc', ref,
+                                   '-f', 'markdown+gfm_auto_identifiers+pipe_tables+raw_html-implicit_figures-tex_math_dollars-subscript-superscript',
+                                   '--metadata', 'title=' + title])
+            finalise(out)
+            print(f'briefings/{name[:-3]}.docx')
     sys.exit(0 if ok else 1)
 
 if __name__ == '__main__':
