@@ -847,27 +847,23 @@ Twelve weeks at five minutes each is about an hour of play, plus the debrief. Fo
 ### Team debrief (optional, 60 minutes)
 The closing discussion above is about the epidemic. The **Team Debrief** is about the people: how the room made decisions, collaborated, performed as teams, negotiated and influenced one another — both **inside each team** and **between groups**. It is available in Classroom mode from the Debrief and Scorecard screens.
 
-Every team answers the **same prompts**; nothing is specific to a [lobby's](#g-lobby) interests. Teams respond with physical media (letter cards, tokens, hands), the facilitator enters the tallies, and **Reveal results** turns them into findings and discussion questions. Answers are kept in the browser for that run and can be copied or downloaded as JSON from the left panel.
+Every team answers the **same prompts**; nothing is specific to a [lobby's](#g-lobby) interests. Teams respond on paper or with a show of hands, the facilitator enters the tallies, and **Reveal results** turns them into findings and discussion questions. Answers are kept in the browser for that run and can be copied or downloaded as JSON from the left panel.
 
-**Materials per team:** six letter cards A–F, ten tokens (coins, sticky dots or tally marks), paper and pen.
+**Materials:** paper and pens for each team. Nothing else.
 
 | # | Station | Time | Method | Covers |
 |---|---|---|---|---|
 | — | The Hour at a Glance | 2′ | Agenda, coverage matrix, ground rules | — |
-| 1 | Sealed Forecast | 7′ | Each team forecasts the government score and the best- and worst-served group before the scorecard is shown. Private guesses first, then one team forecast. The reveal shows each team's error and how many teams named themselves best served | Decision-making (within), team performance (between) |
-| 2 | Decision Fingerprint | 10′ | The game picks up to four turning-point weeks from the run (biggest policy shift, first event, infection peak, steepest fall in economy and satisfaction). For each, every team raises a card A–F twice: how its own team decided, and how the room decided. A Consensus · B Vote · C Voice · D Deal · E Default · F Delegation. The reveal shows where teams disagree about how the room decided | Decision-making (within and between) |
-| 3 | Influence Ledger | 10′ | A pointing round inside each team (who most shaped our position: clear centre or split), then each team spends 10 tokens across all groups, itself included, on who actually moved the government. The reveal compares each group's self-claim with the credit others gave it, and the most-credited group with the best-served group on the scorecard | Influencing (within and between) |
-| 4 | Shadow Treaty | 9′ | Each team writes the deal it should have offered one other group; the recipient answers Accept, Counter or Reject now, and says whether anything similar was offered during the game. The reveal counts **deals left on the table** | Negotiation (within and between) |
-| 5 | Steelman Swap | 9′ | Each team is assigned another group (no team gets itself) and argues that group's strongest case for 45 seconds. The represented group scores the advocate 1–5: would you have hired them as your negotiator? | Collaboration, negotiation (between) |
-| 6 | Hidden Dissent | 6′ | Eyes closed, hands at chest height. Q1: how far did you agree with what your team argued in its hardest-fought week (0–5)? Q2: how many points did you hold back (0–5+)? Counts are anonymous and room-wide | Collaboration, team performance (within) |
-| 7 | Rules for the Next Cabinet | 7′ | Each team writes one rule of 15 words or fewer beginning "Before we…" or "When…". Each team has two votes and cannot vote for its own rule. The reveal shows the adopted rule | Team performance, collaboration (within and between) |
+| 1 | Sealed Forecast | 8′ | Each team forecasts the government score and the best- and worst-served group before the scorecard is shown. Private guesses first, then one team forecast. The reveal shows each team's error and how many teams named themselves best served | Decision-making (within), team performance (between) |
+| 2 | Decision Fingerprint | 12′ | The game picks three turning-point weeks from the run. For each, everyone raises a hand once for how the room made the decision: **A Agreed · B Voted · C Pushed · D Defaulted**. Before hands go down, people look at their own teammates. The reveal shows where the room was split | Decision-making (within and between) |
+| 3 | Scouting Report | 18′ | Each team is assigned another team (never itself) and writes a report on it under four headings: *Signature move · Where it worked · What it cost · Our advice*. Three timed phases: **Analyse** (6′), **Deliver** (8′, 90 seconds per team), **Respond** (4′: the reviewed team huddles, then scores the report 1–5 for accuracy and names its most useful heading) | Influencing (within and between), negotiation and collaboration (between), team performance (within) |
+| 4 | Cabinet Charter | 20′ | Five timed phases: **Diagnose** (4′: the moment where how people worked together cost most), **Draft** (4′: one rule of 15 words or fewer beginning "Before we…" or "When…", tagged to one of the five areas), **Stress-test** (5′: the next team on the list describes a situation where the rule fails; the authors may amend it once), **Ratify** (4′: two votes per team, not for its own rule; broken rules are ineligible; the top three form the charter), **Commit** (3′: everyone writes a personal rule for their next group decision outside the simulation). The reveal shows the charter and which areas it leaves uncovered | Team performance and collaboration (within and between), decision-making (between), negotiation (within) |
 
 Facilitation notes:
-- **Answers before discussion.** Cards, tokens and hands go up together, before anyone explains. The value of every station is the gap between what people say first and what they say after.
-- **Disagreement is data.** In the Decision Fingerprint, if teams give different accounts of how the room decided, that is the finding: the room shared an outcome, not a process.
-- **Keep Hidden Dissent anonymous.** Count hands yourself and do not comment on individuals.
-- The timer does not advance stations by itself. Press **+1 min** rather than cutting a productive discussion short, and take the time back from a later station.
-- For a shorter session, run stations 1, 2, 3 and 7 (about 35 minutes).
+- **Answers before discussion.** Forecasts and hands go up before anyone explains. The value of each station is the gap between what people say first and what they say after.
+- **Disagreement is data.** In the Decision Fingerprint, a split room means people experienced the same decision differently; ask why rather than settling who is right.
+- **Phases set the timer.** In stations 3 and 4, click a phase to load its time. The timer never advances by itself; press **+1 min** rather than cutting a productive discussion short.
+- For a shorter session, run stations 1, 2 and 4 (about 42 minutes).
 
 ---
 

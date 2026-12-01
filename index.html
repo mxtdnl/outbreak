@@ -613,7 +613,7 @@ canvas { display:block; }
 .td-bad { color:var(--red); }
 .td-ok  { color:var(--green); }
 
-.td-legend { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:6px; }
+.td-legend { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin-bottom:6px; }
 .td-lg { background:var(--surf); border:1px solid var(--bord); padding:9px 12px; font-size:17px; }
 .td-lg b { font-family:'Bebas Neue', 'Arial Narrow', Impact, sans-serif; font-size:28px; color:var(--teal); margin-right:8px; vertical-align:middle; }
 .td-lg span { color:var(--text3); font-size:15px; }
@@ -631,16 +631,26 @@ canvas { display:block; }
 .td-big { font-family:'Bebas Neue', 'Arial Narrow', Impact, sans-serif; font-size:64px; line-height:1; color:var(--teal); }
 .td-bar { height:14px; background:var(--bord); min-width:120px; position:relative; }
 .td-bar i { position:absolute; left:0; top:0; bottom:0; background:var(--teal); }
-.td-hist { display:grid; grid-auto-flow:column; grid-auto-columns:1fr; gap:8px; align-items:end; height:170px; margin:10px 0 4px; }
-.td-hcol { display:flex; flex-direction:column; justify-content:flex-end; align-items:center; height:100%; }
-.td-hcol i { display:block; width:100%; background:var(--teal); }
-.td-hcol i.neg { background:var(--red); }
-.td-hcol em { font-style:normal; font-family:'DM Mono', ui-monospace, monospace; font-size:15px; color:var(--text2); margin-bottom:3px; }
-.td-hlbl { display:grid; grid-auto-flow:column; grid-auto-columns:1fr; gap:8px; text-align:center; font-family:'DM Mono', ui-monospace, monospace; font-size:14px; color:var(--text3); }
 .td-qs { margin-top:20px; border-top:1px solid var(--bord); padding-top:14px; }
 .td-q { display:grid; grid-template-columns:130px 1fr; gap:14px; margin-bottom:12px; font-size:21px; line-height:1.45; }
 .td-q-s { font-family:'DM Mono', ui-monospace, monospace; font-size:13px; letter-spacing:1px; text-transform:uppercase; color:var(--amber); padding-top:5px; }
 .td-q-s.b { color:var(--purple); }
+.td-q-s.y { color:var(--teal); }
+.td-legend4 { grid-template-columns:repeat(4,1fr); }
+.td-legend4 .td-lg { line-height:1.4; }
+.td-phases { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px; }
+.td-ph { display:flex; gap:12px; align-items:baseline; background:var(--surf); border:1px solid var(--bord2); color:var(--text2);
+  font-family:'DM Mono', ui-monospace, monospace; font-size:16px; padding:9px 14px; cursor:pointer; }
+.td-ph em { font-style:normal; color:var(--text3); font-size:14px; }
+.td-ph:hover { border-color:var(--teal); color:var(--text); }
+.td-ph.on { background:rgba(26,188,156,.14); border-color:var(--teal); color:var(--teal); }
+.td-phase-t { background:var(--surf); border:1px solid var(--bord); border-left:3px solid var(--amber); padding:14px 20px; font-size:21px; line-height:1.5; margin-bottom:20px; }
+.td-fp-row { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+.td-fp-cell { display:flex; align-items:center; gap:10px; background:var(--surf2); border:1px solid var(--bord2); padding:7px 12px; font-size:18px; }
+.td-fp-cell b { font-family:'Bebas Neue', 'Arial Narrow', Impact, sans-serif; font-size:26px; color:var(--teal); font-weight:400; }
+.td-fp-cell input { background:var(--bg); border:1px solid var(--bord2); color:var(--text); font-family:'DM Mono', ui-monospace, monospace; font-size:20px; width:80px; padding:5px 8px; }
+.td-fp-n { margin-left:auto; color:var(--text3); }
+.td-ch .td-ch-top td { border-bottom:none; padding-bottom:2px; }
 
 .td-matrix { border-collapse:collapse; font-size:17px; }
 .td-matrix th, .td-matrix td { border:1px solid var(--bord); padding:8px 12px; text-align:center; }
@@ -656,7 +666,7 @@ canvas { display:block; }
 .td-pair { font-size:22px; font-weight:600; }
 .td-pair .arrow { color:var(--text3); font-weight:400; margin:0 10px; }
 
-@media (max-width: 1250px) { .td-body { grid-template-columns:250px 1fr; } .td-legend { grid-template-columns:repeat(2,1fr); } .td-grid2 { grid-template-columns:1fr; } }
+@media (max-width: 1250px) { .td-body { grid-template-columns:250px 1fr; } .td-legend4 { grid-template-columns:repeat(2,1fr); } .td-grid2 { grid-template-columns:1fr; } }
 @media (max-height: 850px) { .td-title { font-size:50px; } .td-prompt { font-size:25px; padding:14px 20px; } .td-hdr { height:62px; } .td-timer { font-size:44px; } }
 
 /* ══════════════════════════════════════════════════════════
@@ -2642,23 +2652,27 @@ function fallbackCopy(text, done){
 
 // ══ TEAM DEBRIEF (classroom, optional, ~60 min) ════════════
 // One projected screen run by the facilitator. Every team answers the same
-// prompts — nothing here is specific to a lobby's interest. Teams respond with
-// physical media (letter cards, tokens, hands); the facilitator enters the
-// tallies and reveals the result, so the room argues from its own data.
+// prompts — nothing here is specific to a lobby's interest. People respond on
+// paper or with a show of hands; the facilitator enters the tallies and
+// reveals the result, so the room argues from its own data.
 const TD_DIMS = { DM:'Decision-making', CO:'Collaboration', TP:'Team performance', NE:'Negotiation', IN:'Influencing' };
 const TD_PROC = [
-  { k:'A', n:'Consensus',  d:'everyone could live with it' },
-  { k:'B', n:'Vote',       d:'a majority carried it' },
-  { k:'C', n:'Voice',      d:'the loudest or most persistent case won' },
-  { k:'D', n:'Deal',       d:'a trade between groups' },
-  { k:'E', n:'Default',    d:'time ran out, or last week’s plan stood' },
-  { k:'F', n:'Delegation', d:'the director or one person decided' },
+  { k:'A', n:'Agreed',    d:'talked it through until everyone could accept it' },
+  { k:'B', n:'Voted',     d:'a majority decided' },
+  { k:'C', n:'Pushed',    d:'the most persistent voice won' },
+  { k:'D', n:'Defaulted', d:'time ran out, or the plan just carried over' },
+];
+const TD_SCOUT = [
+  { k:1, n:'Signature move', d:'What did they do again and again to get their way — inside their team and with other groups?' },
+  { k:2, n:'Where it worked', d:'One moment they clearly shaped what the government did. Name the week.' },
+  { k:3, n:'What it cost',    d:'One moment their approach hurt them, another group or the room.' },
+  { k:4, n:'Our advice',      d:'One change that would make them more effective next time.' },
 ];
 const TD_STATIONS = [
-  { id:'ov', title:'The Hour at a Glance', mins:2, cov:{} ,
-    method:'<b>Facilitator overview.</b> Seven stations, each a different lens. Every team answers the same prompts.',
+  { id:'ov', title:'The Hour at a Glance', mins:2, cov:{},
+    method:'<b>Facilitator overview.</b> Four stations, each a different lens. Every team answers the same prompts.',
     prompt:'We are debriefing how we decided, not what the virus did.' },
-  { id:'fc', title:'Sealed Forecast', mins:7, cov:{ DM:'W', TP:'B' },
+  { id:'fc', title:'Sealed Forecast', mins:8, cov:{ DM:'W', TP:'B' },
     method:'<b>Calibration test.</b> Each team predicts the result before it is revealed. The error shows how well each team read the whole room.',
     prompt:'What did the government score — and whom did it serve best and worst?',
     steps:[ '<b>Run this before anyone opens the Class Scorecard.</b>',
@@ -2668,81 +2682,52 @@ const TD_STATIONS = [
     qs:[ ['W','Did your team’s forecast move toward its most confident member or toward its best evidence? How do you know?'],
          ['B','Teams that named themselves best served: what were you seeing that the other groups were not?'],
          ['B','Which group’s situation did your team understand least during the game, and what would have told you sooner?'] ] },
-  { id:'fp', title:'Decision Fingerprint', mins:10, cov:{ DM:'WB' },
-    method:'<b>Process forensics.</b> Reconstruct how the turning-point decisions were actually made — inside each team and across the room.',
-    prompt:'How was this decision really made?',
-    steps:[ 'The screen replays each turning-point week the game identified from your run.',
-            'For each week, every team raises a letter card <b>twice</b>: first for how your team settled its own position, then for how the room reached the government decision.',
-            'Cards go up together, before any discussion. Enter both letters for each team.',
-            'Reveal after the last week. Disagreement between teams is the finding, not an error.' ],
-    qs:[ ['W','Did your team use the same process every week, or did it change under pressure? Which process produced the decisions you are proudest of?'],
-         ['B','Where teams disagree about how the room decided, whose account is right — and what does the disagreement reveal?'],
-         ['B','Which decisions were made by default? What would it have taken to make them deliberately?'] ] },
-  { id:'led', title:'Influence Ledger', mins:10, cov:{ IN:'WB' },
-    method:'<b>Token economy.</b> Each team spends 10 tokens on who actually shaped what the government did. Self-perception is then compared with how others saw you.',
-    prompt:'Spend 10 tokens: who actually moved the government?',
-    steps:[ '<b>Pointing round (30 s).</b> Inside each team, on the count of three, every member points at the teammate who most shaped your team’s position. Record whether the team had a <b>clear centre</b> (a majority pointing at one person) or was <b>split</b>.',
-            'Give each team 10 tokens (coins, sticky dots or tally marks).',
-            'Each team allocates its 10 tokens across <b>all</b> groups, including itself, for influence over what the government actually did — not over who argued loudest.',
-            'Enter every row, check each totals 10, then reveal.' ],
-    qs:[ ['W','In your pointing round, was influence earned by evidence, by persistence, or by role? Would your team choose the same person again?'],
-         ['B','What specifically did the most-credited group do — timing, framing, alliances, data?'],
-         ['B','Where a group claimed more influence than others credited, where did that influence go? Where others credited more than it claimed, why did that group not see its own effect?'],
-         ['B','Did influence convert into outcome? Compare the ledger with the scorecard.'] ] },
-  { id:'tr', title:'Shadow Treaty', mins:9, cov:{ NE:'WB' },
-    method:'<b>Counterfactual negotiation.</b> Draft the deal you should have made. The recipient answers now — revealing value left on the table.',
-    prompt:'Write the deal you never made: “We give ___ · We ask ___ · In week ___.”',
-    steps:[ '3 minutes: each team writes one deal it should have offered one other group during the game — what it would give, what it would ask, and when.',
-            'Each team reads its deal to the recipient. The recipient has 30 seconds to answer <b>Accept</b>, <b>Counter</b> or <b>Reject</b>.',
-            'Record the recipient, the answer, and whether anything like it was actually offered during the game.',
-            'Reveal once every team has answered.' ],
-    qs:[ ['W','Who in your team had the mandate to concede? Was that agreed before you negotiated, or improvised at the table?'],
-         ['B','For deals that would have been accepted: what stopped them being offered — time, trust, or not knowing what the other group needed?'],
-         ['B','Which group’s priorities were cheapest for you to satisfy, and did you know that at the time?'] ] },
-  { id:'sm', title:'Steelman Swap', mins:9, cov:{ CO:'B', NE:'B' },
-    method:'<b>Role reversal.</b> Each team argues another group’s case. The represented group judges whether it was understood.',
-    prompt:'Make the strongest case for someone else’s interests.',
-    steps:[ 'The screen assigns each team another group to represent. Shuffle if the pairing is unworkable.',
-            '2 minutes to prepare; 45 seconds each to argue the represented group’s strongest case on one decision from the game.',
-            'The represented group scores its advocate 1–5: <b>would you have hired them as your negotiator?</b>',
-            'Enter the scores, then reveal.' ],
-    qs:[ ['B','What did the best advocates understand about your interests that you never said out loud during the game?'],
-         ['B','What did advocates get wrong? Was that a failure of their listening or of your communication?'],
-         ['W','Inside your team, who understood the other groups best — and were they the person doing the negotiating?'] ] },
-  { id:'hd', title:'Hidden Dissent', mins:6, cov:{ CO:'W', TP:'W' },
-    method:'<b>Anonymous show of hands.</b> Measures what went unsaid inside teams. Individuals answer; no team is identified.',
-    prompt:'Eyes closed. Hands at chest height. Answer for yourself, not your team.',
-    steps:[ 'Everyone closes their eyes and holds their hand at chest height so only the facilitator can see it.',
-            '<b>Question 1</b>: show 0–5 fingers. Count each level.',
-            '<b>Question 2</b>: show the number of times (a full hand means five or more). Count each level.',
-            'Enter the counts, eyes open, then reveal.' ],
-    qs:[ ['W','What made disagreement costly to voice inside your team — time, status, or the wish to present a united front?'],
-         ['W','What one practice would have surfaced the held-back points without slowing the team down?'],
-         ['B','Did a united front help your team in the room, or did it make your position harder to trade?'] ] },
-  { id:'ru', title:'Rules for the Next Cabinet', mins:7, cov:{ TP:'WB', CO:'WB' },
-    method:'<b>Constraint writing.</b> Compress the lesson into one operating rule another class could follow. The room adopts one.',
+  { id:'fp', title:'Decision Fingerprint', mins:12, cov:{ DM:'WB' },
+    method:'<b>Show of hands.</b> For three turning points from your run, everyone says how the room actually made the decision.',
+    prompt:'How did the room actually make this decision?',
+    steps:[ 'Read the week’s summary aloud.',
+            'Read the four options. Everyone raises a hand <b>once</b>, for the option that best describes how the decision was made. Count the hands and enter them.',
+            'Before hands go down: <b>look at your teammates</b>. Did they choose the same as you?',
+            'Repeat for each week, then reveal.' ],
+    qs:[ ['W','Did your teammates raise their hands for the same option as you? If not, what did each of you see differently?'],
+         ['B','Where the room was split, whose experience of the decision was different — and why?'],
+         ['B','Pick one decision you would make differently — not in what was decided, but in how. What would you change?'] ] },
+  { id:'sc', title:'Scouting Report', mins:18, cov:{ IN:'WB', NE:'B', CO:'B', TP:'W' },
+    method:'<b>Peer analysis.</b> Each team studies another team’s conduct and gives it structured feedback. The reviewed team judges how accurate it was.',
+    prompt:'Analyse another team the way a rival coach would — then hand them the report.',
+    phases:[ { n:'Analyse', mins:6, t:'Each team writes a scouting report on its assigned team under the four headings below. Be specific: name a week, a decision or a moment.' },
+             { n:'Deliver', mins:8, t:'90 seconds per team: read the report to the team it describes. The reviewed team listens without replying.' },
+             { n:'Respond', mins:4, t:'60-second huddle inside each reviewed team: is the report fair, and who in our team actually steered us? Then score the report 1–5 for accuracy and name its most useful heading.' } ],
+    qs:[ ['W','Was the report on your team fair? What did the reviewers see that you did not see in yourselves?'],
+         ['W','Inside your team, who actually steered you — and did the reviewers notice?'],
+         ['B','Which report was most accurate, and what did that team pay attention to that others missed?'],
+         ['B','Across all the reports, what pattern do you see in how groups tried to influence and negotiate with one another?'] ] },
+  { id:'ch', title:'Cabinet Charter', mins:20, cov:{ TP:'WB', CO:'WB', DM:'B', NE:'W' },
+    method:'<b>Rule-making under test.</b> Each team turns its biggest lesson into one operating rule. Another team tries to break it, and the room ratifies a charter for the next cabinet.',
     prompt:'One rule, 15 words or fewer, beginning “Before we…” or “When…”.',
-    steps:[ '3 minutes: each team writes one operating rule for how a team, or the room, should work next time.',
-            'Each team reads its rule aloud. Every team then has <b>two votes</b> and may not vote for its own rule.',
-            'Enter the rules and vote totals, then reveal the adopted rule.',
-            'Close with the final question below: one sentence from each person.' ],
-    qs:[ ['W','Which of these rules would most have changed your team’s performance — and why did you not follow it already?'],
-         ['B','Which rule only works if another group cooperates? What would you offer them to make it work?'],
-         ['B','One sentence each: what will you do differently in the next group decision you are part of, outside this simulation?'] ] },
+    phases:[ { n:'Diagnose', mins:4, t:'Each team picks the one moment where the way people worked together — not the policy — cost the most. Use the turning-point weeks from the Decision Fingerprint as prompts.' },
+             { n:'Draft', mins:4, t:'Write one rule that would have prevented it: 15 words or fewer, beginning “Before we…” or “When…”. Tag it to one area: decision-making, collaboration, team performance, negotiation or influencing.' },
+             { n:'Stress-test', mins:5, t:'Each rule goes to the team shown in the “Tested by” column, which has 2 minutes to describe a situation where the rule fails. The authors may amend it once, or let it stand. Record Holds, Amended or Broken.' },
+             { n:'Ratify', mins:4, t:'Each team has two votes and may not vote for its own rule. Broken rules cannot be ratified. The top three rules form the Cabinet Charter.' },
+             { n:'Commit', mins:3, t:'Every person writes one personal rule for the next group decision they are part of outside this simulation, and reads it to someone from another team.' } ],
+    qs:[ ['W','Which charter rule would most have changed your team’s performance, and why did you not follow it already?'],
+         ['B','Which rule only works if other groups cooperate? What would make them agree to it?'],
+         ['B','Which area has no rule in the charter? Is that because it went well, or because nobody noticed?'],
+         ['Y','Read your personal rule aloud: what will you do differently in your next group decision?'] ] },
 ];
 
 let TD = null;
 let TD_TICK = null;
 const escH = s => String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-function tdKey(){ return 'outbreak-td:' + G.seedStr + ':' + G.startedAt + ':' + SETUP.lobbies; }
+function tdKey(){ return 'outbreak-td2:' + G.seedStr + ':' + G.startedAt + ':' + SETUP.lobbies; }
+function tdStationTimer(i, ph){ const s = TD_STATIONS[i]; return { left:(s.phases ? s.phases[ph||0].mins : s.mins)*60, end:null }; }
 function tdFresh(){
-  return { st:0, revealed:{}, fc:{}, fp:{}, led:{}, centre:{}, tr:{}, sm:{ shuffle:0, scores:{} },
-           hd:{ q1:[0,0,0,0,0,0], q2:[0,0,0,0,0,0] }, ru:{}, votes:{},
-           timer:{ left:TD_STATIONS[0].mins*60, end:null } };
+  return { st:0, phase:0, revealed:{}, fc:{}, fp:{}, sc:{ shuffle:0, acc:{}, useful:{}, note:{} }, ch:{}, votes:{},
+           timer:tdStationTimer(0) };
 }
 function tdSave(){
-  try { const o = Object.assign({}, TD); delete o.timer; localStorage.setItem(tdKey(), JSON.stringify(o)); } catch(e){}
+  try { const o = Object.assign({}, TD); delete o.timer; delete o.weeks; localStorage.setItem(tdKey(), JSON.stringify(o)); } catch(e){}
 }
 function openTeamDebrief(){
   if (!G) return;
@@ -2750,12 +2735,12 @@ function openTeamDebrief(){
     TD = tdFresh();
     try { const raw = localStorage.getItem(tdKey()); if (raw) Object.assign(TD, JSON.parse(raw)); } catch(e){}
     TD.key = tdKey();
-    TD.timer = { left:TD_STATIONS[TD.st].mins*60, end:null };
+    TD.timer = tdStationTimer(TD.st, TD.phase);
   }
   TD.weeks = tdTurningPoints();
   if (!TD_TICK) TD_TICK = setInterval(tdTick, 250);
   showScreen('screen-teamdebrief');
-  tdRender();
+  tdRender(true);
   tdTick();
 }
 function tdTeams(){ return activeLobbies(); }
@@ -2765,18 +2750,18 @@ function tdTurningPoints(){
   const wk = G.history.filter(h=>h.week>0);
   if (!wk.length) return [];
   const picks = [];
-  const add = (h, label)=>{ if (h && picks.length<4 && !picks.some(p=>p.week===h.week)) picks.push({ week:h.week, label }); };
+  const add = (h, label)=>{ if (h && picks.length<3 && !picks.some(p=>p.week===h.week)) picks.push({ week:h.week, label }); };
   const lev = d => d ? [d.lock, d.shield, d.finance, d.masks?1:0, d.schools?1:0, d.travel?1:0] : [0,0,0,0,0,0];
   let shift=null, shiftV=0;
   wk.forEach((h,i)=>{ const a=lev(h.dec), b=lev(i?wk[i-1].dec:null);
     const v=a.reduce((s,x,j)=>s+Math.abs(x-b[j]),0); if (v>shiftV){ shiftV=v; shift=h; } });
   if (shift) add(shift, shift.week===1 ? 'Opening move' : 'Biggest policy shift');
   add(wk.find(h=>h.event), 'First crisis event');
-  add(wk.reduce((m,h)=>h.I>m.I?h:m, wk[0]), 'Infection peak');
   let drop=null, dropV=0;
   wk.forEach(h=>{ const p=G.history[G.history.indexOf(h)-1];
     const v=(p.economy-h.economy)+(p.satisfaction-h.satisfaction); if (v>dropV){ dropV=v; drop=h; } });
   add(drop, 'Steepest fall in economy and satisfaction');
+  add(wk.reduce((m,h)=>h.I>m.I?h:m, wk[0]), 'Infection peak');
   add(wk[0], 'Opening move');
   add(wk[wk.length-1], 'Final week');
   return picks.sort((a,b)=>a.week-b.week);
@@ -2791,13 +2776,14 @@ function tdWeekSummary(week){
     + `<br>${h.event?h.event.icon+' '+h.event.title+' · ':''}${fmtN(h.newDeaths)} deaths this week · economy ${h.economy} (${delta(h.economy,p.economy)}) · satisfaction ${h.satisfaction} (${delta(h.satisfaction,p.satisfaction)}) · hospitals ${Math.round(h.hospLoad/(h.hospCap||CAP_BASE)*100)}%`;
 }
 
-// ── Navigation, reveal, timer
+// ── Navigation, phases, reveal, timer
 function tdGo(dir){ tdGoTo(Math.max(0, Math.min(TD_STATIONS.length-1, TD.st+dir))); }
 function tdGoTo(i){
   if (i===TD.st) return;
-  TD.st = i; TD.timer = { left:TD_STATIONS[i].mins*60, end:null };
+  TD.st = i; TD.phase = 0; TD.timer = tdStationTimer(i, 0);
   tdSave(); tdRender(true); tdTick();
 }
+function tdPhase(i){ TD.phase = i; TD.timer = tdStationTimer(TD.st, i); tdSave(); tdRender(); tdTick(); }
 function tdReveal(){ const id=TD_STATIONS[TD.st].id; TD.revealed[id]=!TD.revealed[id]; tdSave(); tdRender(); }
 function tdLeft(){ return TD.timer.end ? Math.max(0, (TD.timer.end-Date.now())/1000) : TD.timer.left; }
 function tdTimerToggle(){
@@ -2809,7 +2795,7 @@ function tdTimerAdd(sec){
   if (TD.timer.end) TD.timer.end += sec*1000; else TD.timer.left += sec;
   tdTick();
 }
-function tdTimerReset(){ TD.timer = { left:TD_STATIONS[TD.st].mins*60, end:null }; tdTick(); }
+function tdTimerReset(){ TD.timer = tdStationTimer(TD.st, TD.phase); tdTick(); }
 function tdTick(){
   if (!TD || !document.getElementById('screen-teamdebrief').classList.contains('active')) return;
   const left = tdLeft();
@@ -2830,65 +2816,61 @@ function tdPick(sec, team, field, val){
   TD[sec][team][field] = TD[sec][team][field]===val ? null : val;
   tdSave(); tdRender();
 }
-function tdFp(week, team, field, val){
+function tdFpSet(week, k, val){
   const w = TD.fp[week] = TD.fp[week] || {};
-  w[team] = w[team] || {};
-  w[team][field] = w[team][field]===val ? null : val;
-  tdSave(); tdRender();
+  w[k] = Math.max(0, parseInt(val,10) || 0);
+  tdSave();
+  const n = document.getElementById('td-fpn-'+week);
+  if (n) n.textContent = TD_PROC.reduce((a,p)=>a+(w[p.k]||0),0);
 }
-function tdLed(from, to, dv){
-  const r = TD.led[from] = TD.led[from] || {};
-  r[to] = Math.max(0, Math.min(10, (r[to]||0)+dv));
-  tdSave(); tdRender();
-}
-function tdCentre(team, v){ TD.centre[team] = TD.centre[team]===v ? null : v; tdSave(); tdRender(); }
-function tdHd(q, i, dv){ TD.hd[q][i] = Math.max(0, (TD.hd[q][i]||0)+dv); tdSave(); tdRender(); }
+function tdScPick(field, adv, v){ TD.sc[field][adv] = TD.sc[field][adv]===v ? null : v; tdSave(); tdRender(); }
 function tdVote(team, dv){ TD.votes[team] = Math.max(0, (TD.votes[team]||0)+dv); tdSave(); tdRender(); }
-function tdSm(adv, v){ TD.sm.scores[adv] = TD.sm.scores[adv]===v ? null : v; tdSave(); tdRender(); }
-function tdShuffle(){ TD.sm.shuffle++; TD.sm.scores = {}; tdSave(); tdRender(); }
+function tdShuffle(){ TD.sc.shuffle++; TD.sc.acc = {}; TD.sc.useful = {}; TD.sc.note = {}; tdSave(); tdRender(); }
 function tdRuleInput(team, el){
-  tdSet('ru', team, 'text', el.value);
+  tdSet('ch', team, 'text', el.value);
   const n = el.value.trim() ? el.value.trim().split(/\s+/).length : 0;
   const c = document.getElementById('td-wc-'+team);
   if (c){ c.textContent = n+' words'; c.className = n>15 ? 'td-bad' : ''; }
 }
 
-// Pairing for the steelman swap: a derangement, so no team represents itself.
+// Scouting assignments: a derangement, so no team reviews itself.
 function tdPairs(){
   const t = tdTeams().map(l=>l.key);
-  const rng = makeRng(G.seedStr+'|steelman|'+TD.sm.shuffle);
+  const rng = makeRng(G.seedStr+'|scout|'+TD.sc.shuffle);
   let p;
   do { p = t.slice(); for (let i=p.length-1;i>0;i--){ const j=Math.floor(rng()*(i+1)); [p[i],p[j]]=[p[j],p[i]]; } }
   while (p.some((x,i)=>x===t[i]));
   return t.map((a,i)=>({ adv:a, rep:p[i] }));
+}
+// Stress-test: each rule is tested by the next team on the list.
+function tdTester(key){ const t = tdTeams(); const i = t.findIndex(l=>l.key===key); return t[(i+1)%t.length]; }
+function tdCharter(){
+  const t = tdTeams();
+  const rows = t.map(l=>{ const r=TD.ch[l.key]||{}; return { l, txt:(r.text||'').trim(), dim:r.dim||'', test:r.test||'', v:TD.votes[l.key]||0 }; }).filter(r=>r.txt);
+  const eligible = rows.filter(r=>r.test!=='Broken' && r.v>0).sort((a,b)=>b.v-a.v);
+  const cut = eligible.length>=3 ? eligible[2].v : 0;
+  return { rows, adopted: eligible.filter(r=>r.v>=cut) };   // ties at third place are all adopted
 }
 
 // ── Rendering helpers
 const tdL = k => LOBBIES.find(l=>l.key===k);
 const tdTeamCell = l => `<span class="td-team" style="color:${l.c}">${l.ico} ${l.name}</span>`;
 const tdStepper = (val, minus, plus) => `<span class="td-step"><button onclick="${minus}">−</button><span>${val}</span><button onclick="${plus}">+</button></span>`;
+const TD_SCOPE = { W:['Within your team',''], B:['Between groups','b'], Y:['Each person','y'] };
 function tdCovText(cov){
-  return Object.entries(cov).map(([k,v])=>`${TD_DIMS[k]} · ${v==='WB'?'within + between':v==='W'?'within team':'between groups'}`);
+  return Object.entries(cov).map(([k,v])=>[TD_DIMS[k], v==='WB'?'within + between':v==='W'?'within team':'between groups']);
 }
 function tdQs(st){
   return `<div class="td-qs"><div class="td-h" style="margin-top:0">Discuss</div>` + st.qs.map(([s,q])=>
-    `<div class="td-q"><div class="td-q-s ${s==='B'?'b':''}">${s==='W'?'Within your team':'Between groups'}</div><div>${q}</div></div>`).join('') + `</div>`;
-}
-function tdHist(counts, labels, negIdx){
-  const max = Math.max(1, ...counts);
-  return `<div class="td-hist">${counts.map((c,i)=>`<div class="td-hcol"><em>${c}</em><i class="${negIdx&&negIdx(i)?'neg':''}" style="height:${Math.round(c/max*130)}px"></i></div>`).join('')}</div>
-          <div class="td-hlbl">${labels.map(l=>`<span>${l}</span>`).join('')}</div>`;
+    `<div class="td-q"><div class="td-q-s ${TD_SCOPE[s][1]}">${TD_SCOPE[s][0]}</div><div>${q}</div></div>`).join('') + `</div>`;
 }
 function tdDone(id){
   const t = tdTeams();
   switch(id){
-    case 'fc':  return t.every(l=>TD.fc[l.key] && TD.fc[l.key].gov!=null && TD.fc[l.key].gov!=='');
-    case 'fp':  return TD.weeks.length>0 && TD.weeks.every(w=>t.every(l=>TD.fp[w.week]&&TD.fp[w.week][l.key]&&TD.fp[w.week][l.key].room));
-    case 'led': return t.every(l=>t.reduce((s,o)=>s+((TD.led[l.key]||{})[o.key]||0),0)===10);
-    case 'tr':  return t.every(l=>TD.tr[l.key]&&TD.tr[l.key].ans);
-    case 'sm':  return tdPairs().every(p=>TD.sm.scores[p.adv]);
-    case 'hd':  return TD.hd.q1.some(Boolean) && TD.hd.q2.some(Boolean);
-    case 'ru':  return Object.values(TD.votes).some(Boolean);
+    case 'fc': return t.every(l=>TD.fc[l.key] && TD.fc[l.key].gov!=null && TD.fc[l.key].gov!=='');
+    case 'fp': return TD.weeks.length>0 && TD.weeks.every(w=>TD_PROC.some(p=>(TD.fp[w.week]||{})[p.k]>0));
+    case 'sc': return tdPairs().every(p=>TD.sc.acc[p.adv]);
+    case 'ch': return Object.values(TD.votes).some(Boolean);
   }
   return false;
 }
@@ -2897,7 +2879,8 @@ function tdRender(resetScroll){
   const st = TD_STATIONS[TD.st];
   const total = TD_STATIONS.reduce((s,x)=>s+x.mins,0);
   document.getElementById('td-where').textContent =
-    TD.st===0 ? `${G.sc.name} · ${G.df.name} · ${tdTeams().length} teams` : `Station ${TD.st} of ${TD_STATIONS.length-1} · ${st.title}`;
+    TD.st===0 ? `${G.sc.name} · ${G.df.name} · ${tdTeams().length} teams`
+              : `Station ${TD.st} of ${TD_STATIONS.length-1} · ${st.title}${st.phases?' · '+st.phases[TD.phase].n:''}`;
 
   document.getElementById('td-rail').innerHTML = TD_STATIONS.map((s,i)=>`
     <div class="td-ri ${i===TD.st?'on':''}" onclick="tdGoTo(${i})">
@@ -2915,11 +2898,16 @@ function tdRender(resetScroll){
   const stage = document.getElementById('td-stage');
   const keep = resetScroll ? 0 : stage.scrollTop;
   let html = `<div class="td-wrap">
-    <div class="td-kicker">${TD.st?`Station ${TD.st} · ${st.mins} min`:'Overview · 60 min'}${tdCovText(st.cov).map(c=>`<span class="td-chip"><b>${c.split(' · ')[0]}</b> · ${c.split(' · ')[1]}</span>`).join('')}</div>
+    <div class="td-kicker">${TD.st?`Station ${TD.st} · ${st.mins} min`:`Overview · ${total} min`}${tdCovText(st.cov).map(c=>`<span class="td-chip"><b>${c[0]}</b> · ${c[1]}</span>`).join('')}</div>
     <div class="td-title">${st.title}</div>
     <div class="td-method">${st.method}</div>
     <div class="td-prompt">${st.prompt}</div>`;
-  if (st.steps) html += `<details class="td-steps" open><summary>How to run it</summary><ol>${st.steps.map(s=>`<li>${s}</li>`).join('')}</ol></details>`;
+  if (st.phases){
+    html += `<div class="td-phases">${st.phases.map((p,i)=>`<button class="td-ph ${i===TD.phase?'on':''}" onclick="tdPhase(${i})"><span>${i+1} · ${p.n}</span><em>${p.mins}′</em></button>`).join('')}</div>
+      <div class="td-phase-t">${st.phases[TD.phase].t}</div>`;
+  } else if (st.steps){
+    html += `<details class="td-steps" open><summary>How to run it</summary><ol>${st.steps.map(s=>`<li>${s}</li>`).join('')}</ol></details>`;
+  }
   html += (TD_RENDER[st.id] || (()=>''))();
   if (st.qs){
     const rv = !!TD.revealed[st.id];
@@ -2943,12 +2931,11 @@ const TD_RENDER = {
           <li><b>Decisions, not people.</b> Describe what happened, not who someone is.</li>
           <li><b>Speak for yourself.</b> “I thought…”, not “we all felt…”.</li>
           <li><b>Evidence first.</b> Point at the week, the chart or the tally.</li>
-          <li><b>Answers first, discussion second.</b> Cards, tokens and hands go up before anyone explains.</li>
+          <li><b>Answers first, discussion second.</b> Forecasts and hands go up before anyone explains.</li>
         </ul></div>
-        <div class="td-card"><div class="td-h" style="margin-top:0">Materials per team</div><ul>
-          <li>Six letter cards <b>A–F</b> (Decision Fingerprint)</li>
-          <li><b>10 tokens</b>: coins, sticky dots or tally marks (Influence Ledger)</li>
-          <li>Paper and pen for the forecast, the treaty and the rule</li>
+        <div class="td-card"><div class="td-h" style="margin-top:0">Materials</div><ul>
+          <li><b>Paper and pens</b> for each team: the forecast, the scouting report and the rule</li>
+          <li>Nothing else. Hands are counted by the facilitator</li>
         </ul>
         <div class="td-note">Start this debrief <b>before</b> opening the Class Scorecard: the Sealed Forecast depends on it. Answers are kept in this browser for this run, and can be exported from the left panel.</div></div>
       </div>`;
@@ -2964,64 +2951,42 @@ const TD_RENDER = {
           <td><select onchange="tdSet('fc','${l.key}','worst',this.value)">${opts(f.worst)}</select></td></tr>`; }).join('') + `</table>`;
   },
   fp(){
-    const t = tdTeams();
     let h = `<div class="td-legend">${TD_PROC.map(p=>`<div class="td-lg"><b>${p.k}</b>${p.n} <span>— ${p.d}</span></div>`).join('')}</div>`;
     if (!TD.weeks.length) return h + `<div class="td-note">No weeks were played in this run.</div>`;
     TD.weeks.forEach(w=>{
-      h += `<div class="td-week"><div class="td-week-h">Week ${w.week} · <span>${w.label}</span></div><div class="td-week-d">${tdWeekSummary(w.week)}</div></div>
-        <table class="td-tbl"><tr><th>Team</th><th>Inside your team</th><th>In the room</th></tr>` +
-        t.map(l=>{ const a=(TD.fp[w.week]||{})[l.key]||{};
-          const row = f => `<div class="td-pick">${TD_PROC.map(p=>`<button class="td-pk ${a[f]===p.k?'on':''}" onclick="tdFp(${w.week},'${l.key}','${f}','${p.k}')">${p.k}</button>`).join('')}</div>`;
-          return `<tr><td>${tdTeamCell(l)}</td><td>${row('in')}</td><td>${row('room')}</td></tr>`; }).join('') + `</table>`;
+      const a = TD.fp[w.week]||{};
+      h += `<div class="td-week"><div class="td-week-h">Week ${w.week} · <span>${w.label}</span></div><div class="td-week-d">${tdWeekSummary(w.week)}</div>
+        <div class="td-fp-row">${TD_PROC.map(p=>`<label class="td-fp-cell"><b>${p.k}</b> ${p.n}
+          <input type="number" min="0" value="${a[p.k]||''}" placeholder="0" oninput="tdFpSet(${w.week},'${p.k}',this.value)"></label>`).join('')}
+          <div class="td-fp-cell td-fp-n">Hands <b id="td-fpn-${w.week}">${TD_PROC.reduce((s,p)=>s+(a[p.k]||0),0)}</b></div></div></div>`;
     });
     return h;
   },
-  led(){
+  sc(){
+    const heads = `<div class="td-legend td-legend4">${TD_SCOUT.map(s=>`<div class="td-lg"><b>${s.k}</b>${s.n}<br><span>${s.d}</span></div>`).join('')}</div>`;
+    return heads + `<table class="td-tbl" style="margin-top:14px"><tr><th>Scouting team</th><th>Reports on</th><th>Accuracy (scored by the reviewed team)</th><th>Most useful heading</th></tr>` +
+      tdPairs().map(p=>{ const a=tdL(p.adv), r=tdL(p.rep), v=TD.sc.acc[p.adv], u=TD.sc.useful[p.adv];
+        return `<tr><td class="td-pair">${tdTeamCell(a)}</td><td class="td-pair"><span class="arrow">→</span>${tdTeamCell(r)}</td>
+          <td><div class="td-pick">${[1,2,3,4,5].map(n=>`<button class="td-pk ${v===n?'on':''}" onclick="tdScPick('acc','${p.adv}',${n})">${n}</button>`).join('')}</div></td>
+          <td><div class="td-pick">${TD_SCOUT.map(s=>`<button class="td-pk ${u===s.k?'on':''}" onclick="tdScPick('useful','${p.adv}',${s.k})" title="${s.n}">${s.k}</button>`).join('')}</div></td></tr>`; }).join('') +
+      `</table><button class="td-btn" style="margin-top:12px" onclick="tdShuffle()">Shuffle assignments</button>
+      <div class="td-note">Accuracy: 1 = did not recognise ourselves · 3 = partly right · 5 = saw us more clearly than we did. Shuffling clears the scores.</div>`;
+  },
+  ch(){
     const t = tdTeams();
-    return `<table class="td-tbl"><tr><th>Tokens from ↓ &nbsp; to →</th>${t.map(l=>`<th class="num" style="color:${l.c}">${l.ico} ${l.name}</th>`).join('')}<th class="num">Total</th><th>Pointing round</th></tr>` +
-      t.map(f=>{ const r = TD.led[f.key]||{}; const tot = t.reduce((s,o)=>s+(r[o.key]||0),0);
-        return `<tr><td>${tdTeamCell(f)}</td>${t.map(o=>`<td class="num">${tdStepper(r[o.key]||0, `tdLed('${f.key}','${o.key}',-1)`, `tdLed('${f.key}','${o.key}',1)`)}</td>`).join('')}
-          <td class="num"><b class="${tot===10?'td-ok':'td-bad'}">${tot}/10</b></td>
-          <td><div class="td-pick"><button class="td-pk ${TD.centre[f.key]==='clear'?'on':''}" onclick="tdCentre('${f.key}','clear')">Clear centre</button><button class="td-pk mid ${TD.centre[f.key]==='split'?'on':''}" onclick="tdCentre('${f.key}','split')">Split</button></div></td></tr>`; }).join('') + `</table>
-      <div class="td-note">Self-allocation is allowed and expected. A team that gives itself nothing is making a claim too.</div>`;
-  },
-  tr(){
-    const t = tdTeams();
-    return `<table class="td-tbl"><tr><th>Proposing team</th><th>Recipient</th><th>We give</th><th>We ask</th><th>Recipient answers</th><th>Offered in the game?</th></tr>` +
-      t.map(l=>{ const r = TD.tr[l.key]||{};
-        const to = `<select onchange="tdSet('tr','${l.key}','to',this.value)"><option value="">—</option>${t.filter(o=>o.key!==l.key).map(o=>`<option value="${o.key}" ${r.to===o.key?'selected':''}>${o.name}</option>`).join('')}</select>`;
-        const ans = ['Accept','Counter','Reject'].map((a,i)=>`<button class="td-pk ${i===1?'mid':i===2?'neg':''} ${r.ans===a?'on':''}" onclick="tdPick('tr','${l.key}','ans','${a}')">${a}</button>`).join('');
-        const off = ['Yes','No'].map(a=>`<button class="td-pk ${r.off===a?'on':''}" onclick="tdPick('tr','${l.key}','off','${a}')">${a}</button>`).join('');
-        return `<tr><td>${tdTeamCell(l)}</td><td>${to}</td>
-          <td><input type="text" maxlength="80" value="${escH(r.give||'')}" placeholder="optional" oninput="tdSet('tr','${l.key}','give',this.value)"></td>
-          <td><input type="text" maxlength="80" value="${escH(r.ask||'')}" placeholder="optional" oninput="tdSet('tr','${l.key}','ask',this.value)"></td>
-          <td><div class="td-pick">${ans}</div></td><td><div class="td-pick">${off}</div></td></tr>`; }).join('') + `</table>`;
-  },
-  sm(){
-    return `<table class="td-tbl"><tr><th>Advocate</th><th>Represents</th><th>Score from the represented group</th></tr>` +
-      tdPairs().map(p=>{ const a=tdL(p.adv), r=tdL(p.rep), v=TD.sm.scores[p.adv];
-        return `<tr><td class="td-pair">${tdTeamCell(a)}</td><td class="td-pair"><span class="arrow">argues for</span>${tdTeamCell(r)}</td>
-          <td><div class="td-pick">${[1,2,3,4,5].map(n=>`<button class="td-pk ${v===n?'on':''}" onclick="tdSm('${p.adv}',${n})">${n}</button>`).join('')}</div></td></tr>`; }).join('') +
-      `</table><button class="td-btn" style="margin-top:12px" onclick="tdShuffle()">Shuffle pairings</button>
-      <div class="td-note">1 = would not hire · 3 = adequate · 5 = argued our case better than we did. Shuffling clears the scores.</div>`;
-  },
-  hd(){
-    const row = (q, labels) => `<table class="td-tbl"><tr>${labels.map(l=>`<th class="num">${l}</th>`).join('')}<th class="num">People</th></tr>
-      <tr>${labels.map((_,i)=>`<td class="num">${tdStepper(TD.hd[q][i]||0, `tdHd('${q}',${i},-1)`, `tdHd('${q}',${i},1)`)}</td>`).join('')}<td class="num"><b>${TD.hd[q].reduce((a,b)=>a+b,0)}</b></td></tr></table>`;
-    return `<div class="td-h">Question 1 — How far did you personally agree with what your team argued in its hardest-fought week? (0 = not at all · 5 = completely)</div>
-      ${row('q1',['0','1','2','3','4','5'])}
-      <div class="td-h">Question 2 — How many times did you hold back a point you believed mattered?</div>
-      ${row('q2',['0','1','2','3','4','5+'])}`;
-  },
-  ru(){
-    const t = tdTeams();
-    return `<table class="td-tbl"><tr><th>Team</th><th>Rule</th><th class="num">Words</th><th class="num">Votes</th></tr>` +
-      t.map(l=>{ const txt=(TD.ru[l.key]||{}).text||''; const n = txt.trim()?txt.trim().split(/\s+/).length:0;
-        return `<tr><td>${tdTeamCell(l)}</td>
-          <td><input type="text" maxlength="140" value="${escH(txt)}" placeholder="Before we… / When…" oninput="tdRuleInput('${l.key}',this)"></td>
-          <td class="num"><span id="td-wc-${l.key}" class="${n>15?'td-bad':''}">${n} words</span></td>
-          <td class="num">${tdStepper(TD.votes[l.key]||0, `tdVote('${l.key}',-1)`, `tdVote('${l.key}',1)`)}</td></tr>`; }).join('') + `</table>
-      <div class="td-note">${t.length} teams × 2 votes = ${t.length*2} votes in total.</div>`;
+    const dims = cur => `<option value="">—</option>` + Object.entries(TD_DIMS).map(([k,n])=>`<option value="${k}" ${cur===k?'selected':''}>${n}</option>`).join('');
+    return `<table class="td-tbl td-ch"><tr><th>Team</th><th>Area</th><th>Tested by</th><th>Stress test</th><th class="num">Votes</th></tr>` +
+      t.map(l=>{ const r=TD.ch[l.key]||{}, txt=r.text||''; const n = txt.trim()?txt.trim().split(/\s+/).length:0;
+        const test = ['Holds','Amended','Broken'].map((a,i)=>`<button class="td-pk ${i===1?'mid':i===2?'neg':''} ${r.test===a?'on':''}" onclick="tdPick('ch','${l.key}','test','${a}')">${a}</button>`).join('');
+        return `<tr class="td-ch-top"><td>${tdTeamCell(l)}</td>
+          <td><select onchange="tdSet('ch','${l.key}','dim',this.value)">${dims(r.dim)}</select></td>
+          <td>${tdTeamCell(tdTester(l.key))}</td>
+          <td><div class="td-pick" style="flex-wrap:nowrap">${test}</div></td>
+          <td class="num">${tdStepper(TD.votes[l.key]||0, `tdVote('${l.key}',-1)`, `tdVote('${l.key}',1)`)}</td></tr>
+          <tr><td colspan="5"><div style="display:flex;gap:14px;align-items:center">
+            <input type="text" maxlength="140" value="${escH(txt)}" placeholder="Before we… / When…" oninput="tdRuleInput('${l.key}',this)">
+            <span id="td-wc-${l.key}" class="${n>15?'td-bad':''}" style="white-space:nowrap;font-family:'DM Mono',monospace;font-size:15px">${n} words</span></div></td></tr>`; }).join('') + `</table>
+      <div class="td-note">Edit the rule in place if it is amended. ${t.length} teams × 2 votes = ${t.length*2} votes in total.</div>`;
   },
 };
 
@@ -3052,147 +3017,85 @@ const TD_RESULT = {
     return h;
   },
   fp(){
-    const t = tdTeams();
-    let h = '', agreeAll = [], inAll = {}, roomAll = {};
-    TD.weeks.forEach(w=>{
-      const a = TD.fp[w.week]||{};
-      const room = t.map(l=>(a[l.key]||{}).room).filter(Boolean);
-      const ins  = t.map(l=>(a[l.key]||{}).in).filter(Boolean);
-      room.forEach(k=>roomAll[k]=(roomAll[k]||0)+1); ins.forEach(k=>inAll[k]=(inAll[k]||0)+1);
-      const cnt = {}; room.forEach(k=>cnt[k]=(cnt[k]||0)+1);
-      const top = Object.entries(cnt).sort((x,y)=>y[1]-x[1])[0];
-      if (top) agreeAll.push({ w, top, n:room.length, distinct:Object.keys(cnt).length });
-    });
-    if (!agreeAll.length) return `<div class="td-note">No cards entered.</div>`;
-    h += `<table class="td-tbl"><tr><th>Week</th><th>Most common account of the room’s decision</th><th class="num">Teams agreeing</th><th class="num">Different accounts</th></tr>` +
-      agreeAll.map(x=>{ const p = TD_PROC.find(q=>q.k===x.top[0]);
-        return `<tr><td>Week ${x.w.week} · ${x.w.label}</td><td><b>${p.k}</b> ${p.n}</td><td class="num">${x.top[1]} of ${x.n}</td><td class="num ${x.distinct>=3?'td-bad':''}">${x.distinct}</td></tr>`; }).join('') + `</table>`;
-    const pct = (o,k)=>{ const n=Object.values(o).reduce((a,b)=>a+b,0); return n?Math.round((o[k]||0)/n*100):0; };
-    h += `<div class="td-h">Process mix across all turning points</div><table class="td-tbl"><tr><th>Process</th><th>Inside teams</th><th>In the room</th></tr>` +
-      TD_PROC.map(p=>`<tr><td><b>${p.k}</b> ${p.n}</td>
-        <td><div class="td-bar"><i style="width:${pct(inAll,p.k)}%"></i></div> ${pct(inAll,p.k)}%</td>
-        <td><div class="td-bar"><i style="width:${pct(roomAll,p.k)}%;background:var(--purple)"></i></div> ${pct(roomAll,p.k)}%</td></tr>`).join('') + `</table>`;
-    const split = agreeAll.filter(x=>x.top[1] < x.n/2 + 0.01 && x.n>1);
-    if (split.length) h += `<div class="td-find" style="margin-top:12px">In <b>${split.length}</b> of ${agreeAll.length} turning points no majority of teams agreed on how the room decided. A room that cannot agree how it decided did not share a decision process; it shared an outcome.</div>`;
-    const def = pct(roomAll,'E')+pct(roomAll,'C');
-    if (def>=40) h += `<div class="td-find"><b>${def}%</b> of accounts describe the room’s decisions as <b>Default</b> or <b>Voice</b> — decided by the clock or by persistence rather than by an agreed method.</div>`;
+    const res = TD.weeks.map(w=>{ const a=TD.fp[w.week]||{}; const n=TD_PROC.reduce((s,p)=>s+(a[p.k]||0),0);
+      const top = TD_PROC.reduce((m,p)=>(a[p.k]||0)>(a[m.k]||0)?p:m, TD_PROC[0]);
+      return { w, a, n, top, share: n ? (a[top.k]||0)/n : 0 }; }).filter(r=>r.n>0);
+    if (!res.length) return `<div class="td-note">No hands entered.</div>`;
+    let h = `<table class="td-tbl"><tr><th>Week</th>${TD_PROC.map(p=>`<th>${p.k} ${p.n}</th>`).join('')}<th>Room view</th></tr>` +
+      res.map(r=>`<tr><td>Week ${r.w.week} · ${r.w.label}</td>${TD_PROC.map(p=>{ const pc = Math.round((r.a[p.k]||0)/r.n*100);
+          return `<td><div class="td-bar"><i style="width:${pc}%;${p.k===r.top.k?'':'opacity:.5'}"></i></div> ${pc}%</td>`; }).join('')}
+        <td class="${r.share<0.5?'td-bad':''}">${r.share>=0.5?`<b>${r.top.n}</b>`:'Split'}</td></tr>`).join('') + `</table>`;
+    const split = res.filter(r=>r.share<0.5);
+    h += `<div class="td-find" style="margin-top:12px">${split.length
+      ? `In <b>${split.length}</b> of ${res.length} turning points no majority agreed on how the decision was made. People in the same room experienced the same decision differently.`
+      : `In every turning point a majority agreed on how the decision was made.`}</div>`;
+    const tot = res.reduce((s,r)=>s+r.n,0), ug = res.reduce((s,r)=>s+(r.a.C||0)+(r.a.D||0),0);
+    if (tot) h += `<div class="td-find"><b>${Math.round(ug/tot*100)}%</b> of hands said <b>Pushed</b> or <b>Defaulted</b> — decided by persistence or by the clock rather than by agreement or a vote.</div>`;
     return h;
   },
-  led(){
-    const t = tdTeams(), s = computeLobbyScores();
-    const rowOk = f => t.reduce((a,o)=>a+((TD.led[f.key]||{})[o.key]||0),0)===10;
-    const valid = t.filter(rowOk);
-    if (valid.length<2) return `<div class="td-note">At least two complete rows of 10 tokens are needed.</div>`;
-    const res = t.map(l=>{
-      const self = rowOk(l) ? ((TD.led[l.key]||{})[l.key]||0) : null;
-      const others = valid.filter(o=>o.key!==l.key).map(o=>(TD.led[o.key]||{})[l.key]||0);
-      const cred = others.length ? others.reduce((a,b)=>a+b,0)/others.length : null;
-      return { l, self, cred, gap: self!=null&&cred!=null ? self-cred : null, idx:s[l.key] };
-    });
-    const maxC = Math.max(1, ...res.map(r=>r.cred||0));
-    let h = `<table class="td-tbl"><tr><th>Team</th><th class="num">Claimed for itself</th><th>Credited by others (mean)</th><th class="num">Gap</th><th class="num">Scorecard index</th></tr>` +
-      res.map(r=>`<tr><td>${tdTeamCell(r.l)}</td><td class="num">${r.self??'—'}</td>
-        <td>${r.cred!=null?`<div style="display:flex;gap:10px;align-items:center"><div class="td-bar" style="flex:1"><i style="width:${r.cred/maxC*100}%;background:${r.l.c}"></i></div>${r.cred.toFixed(1)}</div>`:'—'}</td>
-        <td class="num ${r.gap>=2?'td-bad':r.gap<=-2?'td-ok':''}">${r.gap!=null?(r.gap>0?'+':'')+r.gap.toFixed(1):'—'}</td>
-        <td class="num" style="color:${r.l.c}">${r.idx}</td></tr>`).join('') + `</table>`;
-    const withC = res.filter(r=>r.cred!=null);
-    const top = withC.reduce((m,r)=>r.cred>m.cred?r:m, withC[0]);
-    h += `<div class="td-find" style="margin-top:14px">Most credited by other groups: <b>${top.l.name}</b> (${top.cred.toFixed(1)} tokens on average).</div>`;
-    const over = res.filter(r=>r.gap!=null && r.gap>=2).sort((a,b)=>b.gap-a.gap)[0];
-    const under = res.filter(r=>r.gap!=null && r.gap<=-2).sort((a,b)=>a.gap-b.gap)[0];
-    if (over) h += `<div class="td-find">Largest blind spot: <b>${over.l.name}</b> claimed ${over.self} tokens for itself; other groups gave it ${over.cred.toFixed(1)}.</div>`;
-    if (under) h += `<div class="td-find">Most under-recognised: <b>${under.l.name}</b> claimed ${under.self}; other groups credited ${under.cred.toFixed(1)}.</div>`;
-    const bestIdx = res.reduce((m,r)=>r.idx>m.idx?r:m, res[0]);
-    h += `<div class="td-find">Influence ${bestIdx.l.key===top.l.key?'<b>did</b>':'<b>did not</b>'} convert into outcome: the best-served group on the scorecard was <b>${bestIdx.l.name}</b>${bestIdx.l.key===top.l.key?', the same group the room credited most':''}.</div>`;
-    const cl = t.filter(l=>TD.centre[l.key]==='clear').length, sp = t.filter(l=>TD.centre[l.key]==='split').length;
-    if (cl+sp) h += `<div class="td-find">Pointing round: <b>${cl}</b> team${cl===1?'':'s'} had a clear centre of gravity, <b>${sp}</b> ${sp===1?'was':'were'} split.</div>`;
-    return h;
-  },
-  tr(){
-    const t = tdTeams();
-    const rows = t.filter(l=>TD.tr[l.key] && TD.tr[l.key].ans);
-    if (!rows.length) return `<div class="td-note">No answers entered.</div>`;
-    const lost = rows.filter(l=>TD.tr[l.key].ans!=='Reject' && TD.tr[l.key].off==='No');
-    const acc = rows.filter(l=>TD.tr[l.key].ans==='Accept').length;
-    let h = `<div style="display:flex;gap:40px;margin-bottom:12px">
-      <div><div class="td-h" style="margin-top:0">Deals left on the table</div><div class="td-big">${lost.length}</div></div>
-      <div><div class="td-h" style="margin-top:0">Accepted outright</div><div class="td-big">${acc}<span style="font-size:32px;color:var(--text3)"> / ${rows.length}</span></div></div></div>`;
-    h += `<table class="td-tbl"><tr><th>Deal</th><th>Terms</th><th>Answer</th><th>Offered in the game</th></tr>` +
-      rows.map(l=>{ const r=TD.tr[l.key], to=r.to?tdL(r.to):null;
-        return `<tr><td>${tdTeamCell(l)} → ${to?tdTeamCell(to):'—'}</td><td>${r.give||r.ask?`Give ${escH(r.give||'—')} · Ask ${escH(r.ask||'—')}`:'<span style="color:var(--text3)">read aloud</span>'}</td>
-          <td class="${r.ans==='Accept'?'td-ok':r.ans==='Reject'?'td-bad':''}">${r.ans}</td><td>${r.off||'—'}</td></tr>`; }).join('') + `</table>`;
-    h += `<div class="td-find" style="margin-top:12px">${lost.length
-      ? `<b>${lost.length}</b> deal${lost.length>1?'s':''} would have been accepted or countered today but ${lost.length>1?'were':'was'} never offered during the game. That is value the room had and did not use.`
-      : 'No acceptable deal went unoffered: the room either made its deals or correctly judged that they would fail.'}</div>`;
-    return h;
-  },
-  sm(){
-    const ps = tdPairs().filter(p=>TD.sm.scores[p.adv]);
+  sc(){
+    const ps = tdPairs().filter(p=>TD.sc.acc[p.adv]);
     if (!ps.length) return `<div class="td-note">No scores entered.</div>`;
-    const mean = ps.reduce((a,p)=>a+TD.sm.scores[p.adv],0)/ps.length;
-    const hi = Math.max(...ps.map(p=>TD.sm.scores[p.adv])), lo = Math.min(...ps.map(p=>TD.sm.scores[p.adv]));
-    let h = `<div><div class="td-h" style="margin-top:0">Mean advocacy score</div><div class="td-big">${mean.toFixed(1)}<span style="font-size:32px;color:var(--text3)"> / 5</span></div></div>
-      <table class="td-tbl" style="margin-top:12px"><tr><th>Advocate</th><th>Represented</th><th>Score</th></tr>` +
-      ps.sort((a,b)=>TD.sm.scores[b.adv]-TD.sm.scores[a.adv]).map(p=>`<tr><td>${tdTeamCell(tdL(p.adv))}</td><td>${tdTeamCell(tdL(p.rep))}</td>
-        <td><div style="display:flex;gap:10px;align-items:center"><div class="td-bar" style="flex:1;max-width:300px"><i style="width:${TD.sm.scores[p.adv]*20}%"></i></div>${TD.sm.scores[p.adv]}</div></td></tr>`).join('') + `</table>`;
-    h += `<div class="td-find" style="margin-top:12px">${mean>=4 ? 'Groups understood one another’s interests well. The question is why that understanding did not produce more deals.'
-      : mean<=2.5 ? 'Most groups did not recognise their own case when another group made it. The room was arguing past itself.'
-      : 'Understanding was partial: groups knew each other’s headline aims but not what each would trade.'}${hi-lo>=3?' The spread between the best and worst advocate is wide; ask the best what they listened for.':''}</div>`;
+    const mean = ps.reduce((a,p)=>a+TD.sc.acc[p.adv],0)/ps.length;
+    let h = `<div><div class="td-h" style="margin-top:0">Mean accuracy</div><div class="td-big">${mean.toFixed(1)}<span style="font-size:32px;color:var(--text3)"> / 5</span></div></div>
+      <table class="td-tbl" style="margin-top:12px"><tr><th>Scouting team</th><th>Reported on</th><th>Accuracy</th><th>Most useful</th></tr>` +
+      ps.slice().sort((a,b)=>TD.sc.acc[b.adv]-TD.sc.acc[a.adv]).map(p=>{ const u=TD_SCOUT.find(s=>s.k===TD.sc.useful[p.adv]);
+        return `<tr><td>${tdTeamCell(tdL(p.adv))}</td><td>${tdTeamCell(tdL(p.rep))}</td>
+        <td><div style="display:flex;gap:10px;align-items:center"><div class="td-bar" style="flex:1;max-width:260px"><i style="width:${TD.sc.acc[p.adv]*20}%"></i></div>${TD.sc.acc[p.adv]}</div></td>
+        <td>${u?u.n:'—'}</td></tr>`; }).join('') + `</table>`;
+    const best = ps.reduce((m,p)=>TD.sc.acc[p.adv]>TD.sc.acc[m.adv]?p:m, ps[0]);
+    h += `<div class="td-find" style="margin-top:12px">Most accurate scouts: <b>${tdL(best.adv).name}</b> (${TD.sc.acc[best.adv]}/5 from ${tdL(best.rep).name}).</div>`;
+    const low = ps.filter(p=>TD.sc.acc[p.adv]<=2);
+    if (low.length) h += `<div class="td-find"><b>${low.map(p=>tdL(p.rep).name).join(', ')}</b> did not recognise ${low.length>1?'themselves':'itself'} in the report. Either the scouts were not watching, or that team’s conduct was not visible from outside — ask which.</div>`;
+    const cnt = {}; ps.forEach(p=>{ const u=TD.sc.useful[p.adv]; if (u) cnt[u]=(cnt[u]||0)+1; });
+    const topU = Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];
+    if (topU) h += `<div class="td-find">Most useful heading overall: <b>${TD_SCOUT.find(s=>s.k===+topU[0]).n}</b> (${topU[1]} of ${ps.length} teams).</div>`;
     return h;
   },
-  hd(){
-    const q1 = TD.hd.q1, q2 = TD.hd.q2;
-    const n1 = q1.reduce((a,b)=>a+b,0), n2 = q2.reduce((a,b)=>a+b,0);
-    if (!n1 && !n2) return `<div class="td-note">No counts entered.</div>`;
-    const median = c => { const n=c.reduce((a,b)=>a+b,0); let k=0; for(let i=0;i<c.length;i++){ k+=c[i]; if(k>=n/2) return i; } return 0; };
-    const low = q1[0]+q1[1]+q1[2], held = n2-q2[0], held3 = q2[3]+q2[4]+q2[5];
-    return `<div class="td-grid2">
-      <div><div class="td-h" style="margin-top:0">Agreement with own team’s position (n = ${n1})</div>${tdHist(q1,['0','1','2','3','4','5'], i=>i<=2)}</div>
-      <div><div class="td-h" style="margin-top:0">Points held back (n = ${n2})</div>${tdHist(q2,['0','1','2','3','4','5+'], i=>i>=3)}</div></div>
-      <div class="td-find" style="margin-top:16px">${n1?`Median agreement <b>${median(q1)}/5</b>. <b>${Math.round(low/n1*100)}%</b> of people (${low} of ${n1}) agreed 2/5 or less with the position their team argued.`:''}</div>
-      <div class="td-find">${n2?`<b>${Math.round(held/n2*100)}%</b> held back at least one point they believed mattered; <b>${held3}</b> held back three or more.`:''}</div>
-      ${n1&&low/n1>=0.3?`<div class="td-find">With 30% or more at 2/5 or below, the teams’ public positions were less solid than they looked from outside — an opening other groups could have used.</div>`:''}`;
-  },
-  ru(){
-    const t = tdTeams();
-    const rows = t.map(l=>({ l, txt:((TD.ru[l.key]||{}).text||'').trim(), v:TD.votes[l.key]||0 })).filter(r=>r.txt).sort((a,b)=>b.v-a.v);
+  ch(){
+    const { rows, adopted } = tdCharter();
     if (!rows.length) return `<div class="td-note">No rules entered.</div>`;
-    const top = rows[0], tie = rows.filter(r=>r.v===top.v).length>1;
-    return `<div class="td-h" style="margin-top:0">${tie?'Tied — the room decides between these':'Adopted rule'}</div>
-      ${rows.filter(r=>r.v===top.v).map(r=>`<div class="td-prompt" style="border-left-color:${r.l.c}">“${escH(r.txt)}”<div style="font-size:17px;font-weight:400;color:var(--text3);margin-top:6px">${r.l.name} · ${r.v} vote${r.v===1?'':'s'}</div></div>`).join('')}
-      <table class="td-tbl"><tr><th>Team</th><th>Rule</th><th class="num">Votes</th></tr>${rows.map(r=>`<tr><td>${tdTeamCell(r.l)}</td><td>${escH(r.txt)}</td><td class="num">${r.v}</td></tr>`).join('')}</table>`;
+    let h = `<div class="td-h" style="margin-top:0">Cabinet Charter</div>`;
+    h += adopted.length ? adopted.map((r,i)=>`<div class="td-prompt" style="border-left-color:${r.l.c}">${i+1}. “${escH(r.txt)}”
+        <div style="font-size:17px;font-weight:400;color:var(--text3);margin-top:6px">${r.l.name}${r.dim?' · '+TD_DIMS[r.dim]:''} · ${r.v} vote${r.v===1?'':'s'}${r.test==='Amended'?' · amended under test':''}</div></div>`).join('')
+      : `<div class="td-note">No eligible rule has votes yet.</div>`;
+    h += `<table class="td-tbl" style="margin-top:6px"><tr><th>Team</th><th>Rule</th><th>Area</th><th>Stress test</th><th class="num">Votes</th></tr>` +
+      rows.slice().sort((a,b)=>b.v-a.v).map(r=>`<tr><td>${tdTeamCell(r.l)}</td><td>${escH(r.txt)}</td><td>${r.dim?TD_DIMS[r.dim]:'—'}</td>
+        <td class="${r.test==='Broken'?'td-bad':r.test==='Holds'?'td-ok':''}">${r.test||'—'}</td><td class="num">${r.v}</td></tr>`).join('') + `</table>`;
+    const covered = new Set(adopted.map(r=>r.dim).filter(Boolean));
+    const gaps = Object.keys(TD_DIMS).filter(k=>!covered.has(k));
+    const broken = rows.filter(r=>r.test==='Broken').length;
+    h += `<div class="td-find" style="margin-top:12px">${gaps.length ? `The charter has no rule for <b>${gaps.map(k=>TD_DIMS[k]).join(', ')}</b>.` : 'The charter covers all five areas.'}${broken?` ${broken} rule${broken>1?'s were':' was'} broken under stress test.`:''}</div>`;
+    return h;
   },
 };
 
 // ── Export
 function tdRecord(){
-  const t = tdTeams();
+  const t = tdTeams(), c = tdCharter();
   return { run: runRecord(), teamDebrief: {
     teams: t.map(l=>l.name),
-    turningPoints: TD.weeks,
-    sealedForecast: TD.fc, decisionFingerprint: TD.fp, processKey: TD_PROC.map(p=>p.k+' '+p.n),
-    influenceLedger: TD.led, pointingRound: TD.centre,
-    shadowTreaty: TD.tr, steelman: tdPairs().map(p=>({ advocate:tdL(p.adv).name, represents:tdL(p.rep).name, score:TD.sm.scores[p.adv]||null })),
-    hiddenDissent: { agreement0to5:TD.hd.q1, heldBack0to5plus:TD.hd.q2 },
-    rules: t.map(l=>({ team:l.name, rule:(TD.ru[l.key]||{}).text||'', votes:TD.votes[l.key]||0 })),
+    sealedForecast: t.map(l=>({ team:l.name, governmentForecast:(TD.fc[l.key]||{}).gov??null,
+      bestServed:(TD.fc[l.key]||{}).best?tdL(TD.fc[l.key].best).name:null, worstServed:(TD.fc[l.key]||{}).worst?tdL(TD.fc[l.key].worst).name:null })),
+    decisionFingerprint: TD.weeks.map(w=>({ week:w.week, label:w.label,
+      hands: TD_PROC.reduce((o,p)=>{ o[p.n]=(TD.fp[w.week]||{})[p.k]||0; return o; }, {}) })),
+    scoutingReports: tdPairs().map(p=>({ scout:tdL(p.adv).name, reportedOn:tdL(p.rep).name,
+      accuracy:TD.sc.acc[p.adv]||null, mostUseful:(TD_SCOUT.find(s=>s.k===TD.sc.useful[p.adv])||{}).n||null })),
+    rules: c.rows.map(r=>({ team:r.l.name, rule:r.txt, area:r.dim?TD_DIMS[r.dim]:null, testedBy:tdTester(r.l.key).name, stressTest:r.test||null, votes:r.v })),
+    charter: c.adopted.map(r=>r.txt),
   }};
 }
 function tdExport(){ download(runSlug()+'-team-debrief.json', JSON.stringify(tdRecord(), null, 2), 'application/json'); }
 function tdCopy(){
-  const r = tdRecord().teamDebrief, s = computeLobbyScores(), t = tdTeams();
+  const r = tdRecord().teamDebrief, s = computeLobbyScores();
   let x = `OUTBREAK — TEAM DEBRIEF\n${G.sc.name} / ${G.df.name} · government ${s.gov} (${gradeOf(s.gov).g})\n${'-'.repeat(52)}\n`;
-  const fc = t.filter(l=>TD.fc[l.key]&&TD.fc[l.key].gov);
-  if (fc.length) x += `Sealed forecast: ${fc.map(l=>`${l.name} ${TD.fc[l.key].gov}`).join(', ')} (actual ${s.gov})\n`;
-  const ledOk = t.filter(f=>t.reduce((a,o)=>a+((TD.led[f.key]||{})[o.key]||0),0)===10);
-  if (ledOk.length) x += `Influence ledger (tokens received): ${t.map(l=>`${l.name} ${ledOk.reduce((a,f)=>a+((TD.led[f.key]||{})[l.key]||0),0)}`).join(', ')}\n`;
-  const tr = t.filter(l=>TD.tr[l.key]&&TD.tr[l.key].ans);
-  if (tr.length) x += `Shadow treaty: ${tr.filter(l=>TD.tr[l.key].ans!=='Reject'&&TD.tr[l.key].off==='No').length} deals left on the table of ${tr.length}\n`;
-  const sm = r.steelman.filter(p=>p.score);
-  if (sm.length) x += `Steelman: mean ${(sm.reduce((a,p)=>a+p.score,0)/sm.length).toFixed(1)}/5\n`;
-  const n1 = TD.hd.q1.reduce((a,b)=>a+b,0);
-  if (n1) x += `Hidden dissent: ${TD.hd.q1[0]+TD.hd.q1[1]+TD.hd.q1[2]} of ${n1} at 0–2 agreement\n`;
-  const ru = r.rules.filter(q=>q.rule).sort((a,b)=>b.votes-a.votes);
-  if (ru.length) x += `Adopted rule: "${ru[0].rule}" (${ru[0].team}, ${ru[0].votes} votes)\n`;
+  const fc = r.sealedForecast.filter(f=>f.governmentForecast!=null && f.governmentForecast!=='');
+  if (fc.length) x += `Sealed forecast: ${fc.map(f=>`${f.team} ${f.governmentForecast}`).join(', ')} (actual ${s.gov})\n`;
+  r.decisionFingerprint.forEach(w=>{ const n=Object.values(w.hands).reduce((a,b)=>a+b,0);
+    if (n) x += `Week ${w.week} (${w.label}): ${Object.entries(w.hands).map(([k,v])=>`${k} ${v}`).join(', ')}\n`; });
+  const sc = r.scoutingReports.filter(p=>p.accuracy);
+  if (sc.length) x += `Scouting reports: mean accuracy ${(sc.reduce((a,p)=>a+p.accuracy,0)/sc.length).toFixed(1)}/5\n`;
+  if (r.charter.length) x += `${'-'.repeat(52)}\nCABINET CHARTER\n${r.charter.map((t,i)=>`${i+1}. ${t}`).join('\n')}\n`;
   const btn = document.getElementById('td-copy');
   const ok = () => { btn.textContent='Copied ✓'; btn.classList.add('done'); setTimeout(()=>{ btn.textContent='Copy debrief summary'; btn.classList.remove('done'); }, 2000); };
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(x).then(ok, ()=>fallbackCopy(x,ok));
