@@ -644,6 +644,7 @@ Five discussion questions on how the score is weighted, [shielding](#g-shielding
 
 ### Buttons
 - **CLASS SCORECARD →** opens the [lobby](#g-lobby) scorecard.
+- **TEAM DEBRIEF · 60 MIN →** (Classroom mode only) opens the optional facilitated debrief ([§20](#team-debrief-optional-60-minutes)). Open it **before** the scorecard.
 - **CONFIGURE NEW SIMULATION** returns to the briefing.
 
 ---
@@ -707,6 +708,7 @@ A table with one row per week: [lockdown](#g-lockdown), [shielding](#g-shielding
 | Download [JSON](#g-json) | The full record of the run, for collating a class's results: `outbreak-<scenario>-<difficulty>-<seed>.json` |
 | Print / PDF | Prints the scorecard only, on a light background, ready to save as PDF |
 | ← Back to debrief | Returns to the debrief |
+| Team debrief · 60 min → | Classroom mode only: opens the optional Team Debrief ([§20](#team-debrief-optional-60-minutes)) |
 
 ---
 
@@ -750,8 +752,11 @@ Shows a live **[lobby](#g-lobby) scoreboard** under the ticker: each [lobby](#g-
 | Ctrl+Alt+C / Cmd+Alt+C | Anywhere | Toggle Solo / Classroom mode |
 | D | Command Centre, Classroom mode | Toggle Debate view |
 | S | Command Centre, Classroom mode | Toggle the [lobby](#g-lobby) scoreboard |
+| → / Page Down | Team Debrief | Next station |
+| ← / Page Up | Team Debrief | Previous station |
+| T | Team Debrief | Start or pause the station timer |
 
-D and S are ignored while you are typing in a text field.
+D, S and T are ignored while you are typing in a text field. Page Up and Page Down are what most presenter remotes send.
 
 ---
 
@@ -838,6 +843,31 @@ Twelve weeks at five minutes each is about an hour of play, plus the debrief. Fo
 - Use the **Class Reflection Questions**, which are designed for group discussion.
 - Move to the **Class Scorecard**. Ask: which [lobby](#g-lobby) was best served, which worst, and was the government "[captured](#g-capture)"? Which week in the decision log decided the outcome?
 - Ask what the model leaves out: the debrief's fifth reflection question addresses who bears the costs within groups. [§19](#19-model-behaviours-to-pre-empt) gives further examples of simplifications to discuss.
+
+### Team debrief (optional, 60 minutes)
+The closing discussion above is about the epidemic. The **Team Debrief** is about the people: how the room made decisions, collaborated, performed as teams, negotiated and influenced one another — both **inside each team** and **between groups**. It is available in Classroom mode from the Debrief and Scorecard screens.
+
+Every team answers the **same prompts**; nothing is specific to a [lobby's](#g-lobby) interests. Teams respond with physical media (letter cards, tokens, hands), the facilitator enters the tallies, and **Reveal results** turns them into findings and discussion questions. Answers are kept in the browser for that run and can be copied or downloaded as JSON from the left panel.
+
+**Materials per team:** six letter cards A–F, ten tokens (coins, sticky dots or tally marks), paper and pen.
+
+| # | Station | Time | Method | Covers |
+|---|---|---|---|---|
+| — | The Hour at a Glance | 2′ | Agenda, coverage matrix, ground rules | — |
+| 1 | Sealed Forecast | 7′ | Each team forecasts the government score and the best- and worst-served group before the scorecard is shown. Private guesses first, then one team forecast. The reveal shows each team's error and how many teams named themselves best served | Decision-making (within), team performance (between) |
+| 2 | Decision Fingerprint | 10′ | The game picks up to four turning-point weeks from the run (biggest policy shift, first event, infection peak, steepest fall in economy and satisfaction). For each, every team raises a card A–F twice: how its own team decided, and how the room decided. A Consensus · B Vote · C Voice · D Deal · E Default · F Delegation. The reveal shows where teams disagree about how the room decided | Decision-making (within and between) |
+| 3 | Influence Ledger | 10′ | A pointing round inside each team (who most shaped our position: clear centre or split), then each team spends 10 tokens across all groups, itself included, on who actually moved the government. The reveal compares each group's self-claim with the credit others gave it, and the most-credited group with the best-served group on the scorecard | Influencing (within and between) |
+| 4 | Shadow Treaty | 9′ | Each team writes the deal it should have offered one other group; the recipient answers Accept, Counter or Reject now, and says whether anything similar was offered during the game. The reveal counts **deals left on the table** | Negotiation (within and between) |
+| 5 | Steelman Swap | 9′ | Each team is assigned another group (no team gets itself) and argues that group's strongest case for 45 seconds. The represented group scores the advocate 1–5: would you have hired them as your negotiator? | Collaboration, negotiation (between) |
+| 6 | Hidden Dissent | 6′ | Eyes closed, hands at chest height. Q1: how far did you agree with what your team argued in its hardest-fought week (0–5)? Q2: how many points did you hold back (0–5+)? Counts are anonymous and room-wide | Collaboration, team performance (within) |
+| 7 | Rules for the Next Cabinet | 7′ | Each team writes one rule of 15 words or fewer beginning "Before we…" or "When…". Each team has two votes and cannot vote for its own rule. The reveal shows the adopted rule | Team performance, collaboration (within and between) |
+
+Facilitation notes:
+- **Answers before discussion.** Cards, tokens and hands go up together, before anyone explains. The value of every station is the gap between what people say first and what they say after.
+- **Disagreement is data.** In the Decision Fingerprint, if teams give different accounts of how the room decided, that is the finding: the room shared an outcome, not a process.
+- **Keep Hidden Dissent anonymous.** Count hands yourself and do not comment on individuals.
+- The timer does not advance stations by itself. Press **+1 min** rather than cutting a productive discussion short, and take the time back from a later station.
+- For a shorter session, run stations 1, 2, 3 and 7 (about 35 minutes).
 
 ---
 
