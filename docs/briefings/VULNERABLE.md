@@ -4,7 +4,7 @@
 
 ## Who you represent
 
-The 90,000 clinically vulnerable residents of Meridian City, 18% of the population: the elderly, people with serious long-term conditions, the immunocompromised, and their carers and families.
+The 90,000 clinically vulnerable residents of Virulanium, 18% of the population: the elderly, people with serious long-term conditions, the immunocompromised, and their carers and families.
 
 ## Background
 

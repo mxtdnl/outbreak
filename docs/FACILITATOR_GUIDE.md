@@ -50,7 +50,7 @@ Before the session, read [§19](#19-model-behaviours-to-pre-empt). It lists the 
 
 ## 1. What the simulation is
 
-A novel [pathogen](#g-pathogen) has reached **Meridian City (population 500,000)**. You are the Emergency Public Health Director. For **12 simulated weeks** you set resources and policies within a fixed weekly [budget](#g-budget), then run the week and see the consequences.
+A novel [pathogen](#g-pathogen) has reached **Virulanium (population 500,000)**. You are the Emergency Public Health Director. For **12 simulated weeks** you set resources and policies within a fixed weekly [budget](#g-budget), then run the week and see the consequences.
 
 The population has two groups:
 
@@ -161,7 +161,7 @@ It has six areas:
 | Area | Position | Contents |
 |---|---|---|
 | Header | Top | [Scenario](#g-scenario) and difficulty, current week (of 12), **[Budget](#g-budget) Remaining** |
-| News ticker | Below header | "MERIDIAN WIRE" headlines reflecting the current state |
+| News ticker | Below header | "VIRULANIUM WIRE" headlines reflecting the current state |
 | Left panel | Left | **Resource Allocation** sliders and the **Weekly [Budget](#g-budget)** breakdown |
 | Centre panel | Middle | Population counts, hospital bar, economy and [satisfaction](#g-satisfaction) bars, [forecast](#g-forecast) strip, four charts |
 | Right panel | Right | **Policy Levers**, Advisors, Active Situation, Model Notes |
