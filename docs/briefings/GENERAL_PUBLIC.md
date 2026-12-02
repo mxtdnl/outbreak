@@ -4,11 +4,11 @@
 
 ## Who you represent
 
-The ordinary residents of Meridian City: households, commuters, parents, neighbours. You speak for public consent, without which no government rule works for long.
+The ordinary residents of Virulamium: households, commuters, parents, neighbours. You speak for public consent, without which no government rule works for long.
 
 ## Background
 
-The people of Meridian City want to be safe, but they also want to live their lives. They will accept hardship they understand and believe is fair; they will resent rules that seem pointless, unexplained or unsupported. They notice when hospitals are struggling, when the death toll rises, and when they are left to cope on their own. A government that loses the public's trust finds that its rules are followed less and less.
+The people of Virulamium want to be safe, but they also want to live their lives. They will accept hardship they understand and believe is fair; they will resent rules that seem pointless, unexplained or unsupported. They notice when hospitals are struggling, when the death toll rises, and when they are left to cope on their own. A government that loses the public's trust finds that its rules are followed less and less.
 
 ## How you are assessed
 

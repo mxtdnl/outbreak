@@ -4,7 +4,7 @@
 
 ## Who you represent
 
-Meridian City's hospitals and the people who work in them: doctors, nurses, porters, managers, and every patient who needs a bed, whether for the outbreak or for anything else.
+Virulamium's hospitals and the people who work in them: doctors, nurses, porters, managers, and every patient who needs a bed, whether for the outbreak or for anything else.
 
 ## Background
 

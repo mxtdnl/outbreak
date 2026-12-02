@@ -4,11 +4,11 @@
 
 ## Who you represent
 
-All of Meridian City. Your team holds the office of Emergency Public Health Director. Each week you hear from the city's interest groups, weigh what they tell you, and decide the city's response. You are the only team that enters decisions; every other team can only try to persuade you.
+All of Virulamium. Your team holds the office of Emergency Public Health Director. Each week you hear from the city's interest groups, weigh what they tell you, and decide the city's response. You are the only team that enters decisions; every other team can only try to persuade you.
 
 ## Background
 
-A new disease has broken out in Meridian City, home to 500,000 people. Nobody yet knows how the outbreak will unfold. You have twelve weeks, a fixed weekly budget, hospitals of limited size, and a population whose patience is not unlimited. Every group in the city has a stake in what you decide, and they will not all want the same thing.
+A new disease has broken out in Virulamium, home to 500,000 people. Nobody yet knows how the outbreak will unfold. You have twelve weeks, a fixed weekly budget, hospitals of limited size, and a population whose patience is not unlimited. Every group in the city has a stake in what you decide, and they will not all want the same thing.
 
 Your decisions are final. Once a week has passed, it cannot be undone, and the city lives with what you chose.
 

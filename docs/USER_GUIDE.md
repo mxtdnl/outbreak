@@ -27,7 +27,7 @@ If you are running a session for others, see the [Facilitator Guide](FACILITATOR
 
 ## 1. What you are doing
 
-A new disease has broken out in Meridian City, a city of 500,000 people. You are the Emergency Public Health Director, the official in charge of the city's response.
+A new disease has broken out in Virulamium, a city of 500,000 people. You are the Emergency Public Health Director, the official in charge of the city's response.
 
 The game lasts **12 weeks**. Each week you decide:
 - how to spend a fixed amount of money on **resources**, such as hospital beds, staff, testing and vaccines;
