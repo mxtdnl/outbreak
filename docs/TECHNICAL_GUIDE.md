@@ -81,6 +81,7 @@ This document specifies the simulation engine, every mechanic and constant, the 
 | `FC_ENSEMBLE` | 9 | Projections whose range forms the forecast band (§6) |
 | `BASE_BUDGET` | $10M | Weekly budget before the difficulty [multiplier](#g-multiplier) |
 | `BORROW_LEVELS` | 0, $1M, $2M, $3M | Emergency borrowing tiers (§5.1) |
+| `INTEREST_PENALTY` | perMillion 10, cap 20 | Treasury points deducted per $1M of [interest](#g-interest) paid (1 per $100K), up to the cap (§10) |
 | `BORROW_RATE` | 1.2 | [Repayment](#g-repayment) per dollar borrowed, taken from the next week's budget: 20% [interest](#g-interest) (§5.1) |
 
 ### Resource unit costs (`RES_COST`, per level per week)
@@ -398,7 +399,7 @@ week w+1 (beginWeek): totalSpent += loanInterest(G.debtDue);  interestPaid += th
 - **Rolling debt** is allowed: a government can borrow again in the week it repays, paying 20% [interest](#g-interest) each time. Borrowing $3M every week from 1 to 11 costs $6.6M in [interest](#g-interest) and leaves week 12 with $3.6M less to spend. This debt spiral is the point of the mechanic and is not blocked.
 - **Week 12** offers no borrowing, because there is no week 13 to repay it from. `borrowThisWeek()` returns 0, and `renderBorrow` shows the control disabled with a note saying why.
 - **The choice resets** to None after each week (`stepGame` sets `G.borrow ← 0`), so a loan is never repeated by accident. The [repayment](#g-repayment) due is shown from the start of the next week.
-- **Accounting.** The principal is counted once, when it is spent, through `d.total`; repaying it only reduces what can be spent the next week. The [interest](#g-interest) is new spending: `beginWeek` adds it to `G.totalSpent`, so it lowers Treasury's Value for Money exactly as wasted spending would. Borrowing has no economy or satisfaction effect.
+- **Accounting.** The principal is counted once, when it is spent, through `d.total`; repaying it only reduces what can be spent the next week. The [interest](#g-interest) is new spending: `beginWeek` adds it to `G.totalSpent`, so it lowers Treasury's Value for Money exactly as wasted spending would. Treasury also loses 1 point per $100K of [interest](#g-interest), up to 20 (`INTEREST_PENALTY`, §10). Borrowing has no economy or satisfaction effect.
 - **Where it shows.** The budget box adds **Borrowed** (+) and **[Repayment](#g-repayment)** (−) rows, each only when non-zero. The weekly report adds a line when money was borrowed and when a [repayment](#g-repayment) was made (noting when the debt was rolled forward). The Current Proposal bar (Debate view) shows the loan and any [repayment](#g-repayment) due. The debrief's Final Outcomes paragraph gives the total borrowed and the [interest](#g-interest) paid, if any money was borrowed.
 - **State.** `G.borrow` and `G.debtDue` are set only by the pure game loop, so `tools/calibrate.js` plays the same rules. The harness never borrows, so its output is unchanged (checked byte for byte at `--n 4000 --seeds 8`, as is `tools/consult_check.js`). `restoreState` defaults `borrow`, `debtDue` and `interestPaid` to 0 for snapshots saved before this change.
 - **The weekly report's spending note.** An earlier version of the report noted when less than half of `G.budget` was spent. It was removed before this change (commit a8fdd70), so there is no such comparison to update.
@@ -666,7 +667,8 @@ H = logIndex(max over wk of hospLoad/hospCap · 100, util.best, util.worst)
 core = cbrt(E · S · P)
 frac = clamp(totalSpent / (BASE_BUDGET · budgetMult · 12), 0, 1)
 wrong = number of checked consultant reports that were wrong (§6)
-T = max(0, clamp(round(core · (2 − frac) · effK), 0, 100) − min(20, 2·wrong))
+debt  = min(20, round(10 · interestPaid / $1M))     # interest on emergency borrowing (§5.1)
+T = max(0, clamp(round(core · (2 − frac) · effK), 0, 100) − min(20, 2·wrong) − debt)
 
 # Trade Unions (7-group mode)
 W     = logIndex(max(1, Dg), gd.best, gd.worst)                 # working-age deaths
@@ -690,7 +692,12 @@ Before week 1, the means fall back to the current values, and [peak](#g-peak) ut
 
 `T` always uses the three core [lobbies](#g-lobby), even in 5- and 7-lobby mode. A zero in any active [index](#g-index) makes `gov` 0.
 
-`totalSpent` includes the [interest](#g-interest) on emergency loans (§5.1), so borrowing lowers `T` through `frac` and through nothing else; no other [index](#g-index) changes for the same plan, which was checked in the [headless](#g-headless) browser. The effect is small. Before rounding and the advice penalty, `T` falls by `core · effK · interest / (BASE_BUDGET · budgetMult · 12)` while `frac` < 1: $1M of [interest](#g-interest) costs about 0.2 points when `core` is 30 and 0.5 when it is 70 (Standard). The most a game can pay, $6.6M from borrowing $3M in every week from 1 to 11, costs up to about 4 points (Hard, `core` 70). In a scripted Standard game (`core` ≈ 30), $0.6M of [interest](#g-interest) left `T` unchanged after rounding. When [interest](#g-interest) has been paid, the Treasury metric text adds `· $X interest`.
+Borrowing lowers `T` in two ways, and no other [index](#g-index) changes for the same plan (checked in the [headless](#g-headless) browser):
+
+- **Spending.** `totalSpent` includes the [interest](#g-interest) (§5.1), which raises `frac`. This effect is small: before rounding, `T` falls by `core · effK · interest / (BASE_BUDGET · budgetMult · 12)` while `frac` < 1, about 0.2 points per $1M of [interest](#g-interest) when `core` is 30 and 0.5 when it is 70 (Standard).
+- **Penalty.** `debt = min(INTEREST_PENALTY.cap, round(INTEREST_PENALTY.perMillion · interestPaid / $1M))`, with `perMillion` = 10 and `cap` = 20: 1 point per $100K of [interest](#g-interest), so 2 points for each $1M borrowed and repaid. It is separate from the advice penalty and has its own cap. It counts from the week the loan is repaid, when the [interest](#g-interest) is charged. Without it, the spending effect alone left `T` unchanged after rounding for $0.6M of [interest](#g-interest) in a scripted Standard game, so borrowing was close to free for Treasury.
+
+In a scripted Standard game (lockdown 1, [shielding](#g-shielding) 1, masks, comms 3, testing 2, staff 1), one $3M loan costs Treasury 6 points, and borrowing $3M in every week from 1 to 11 ($6.6M of [interest](#g-interest)) hits the cap: `T` fell from 32 to 11. The Treasury metric text adds `· $X interest (−N)`. The weekly report states the points a loan will cost and a [repayment](#g-repayment) did cost (only the points not already absorbed by the cap), as do the Current Proposal bar and the borrowing buttons' [tooltips](#g-tooltip), when Treasury is an active [lobby](#g-lobby). The harness never borrows, so [calibration](#g-calibration) output is unchanged.
 
 Each entry in [`LOBBIES`](#g-lobby) has a `tier` (3, 5 or 7): the smallest setup [lobby](#g-lobby) count that includes it. `activeLobbies()` returns the entries with `tier ≤ SETUP.lobbies`.
 
@@ -767,7 +774,7 @@ if finance > 0: served += '+Public'
          totalDeaths, totalVaccinated, vaccineProtectedFinal, variantR0Final,
          vulnerableDeaths, generalDeaths, payCoveredPct, strikePenalty, youthBurden,
          schoolClosedWeeks, peakHospitalUtilPct, totalSpent, budgetAvailable, consultancyFees,
-         wrongAdvice, treasuryAdvicePenalty, totalBorrowed, totalInterest },
+         wrongAdvice, treasuryAdvicePenalty, treasuryInterestPenalty, totalBorrowed, totalInterest },
   consultancy: [ { week, firm, question, fee, verdict, statedConfidence, estimate, truth,
                    checkedWeek, correct, planChangedAfterReview } ],
   weeks_detail: [ { week, event, eventChoice, decisions, economy, satisfaction, newCases,
