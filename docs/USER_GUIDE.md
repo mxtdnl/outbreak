@@ -371,12 +371,12 @@ Each **[lobby](#g-lobby)**, an interest group that pushes the government to serv
 | Vulnerable | How few vulnerable people died |
 | Healthcare | How full the hospitals got at their worst |
 | Treasury | Good results for the money spent. Spending little and achieving nothing scores 0 |
-| Trade Unions | How few working-age people died, how much of the pay that workers lost to restrictions you replaced with financial support, and how you treated striking hospital staff |
-| Young People | How lightly restrictions fell on young people. Closing schools costs most, then [lockdowns](#g-lockdown), travel restrictions and masks |
+| Trade Unions | How few working-age people died, how much of the pay that workers lost to restrictions you replaced with financial support, and how you treated striking hospital staff. Replacing pay counts for little if many workers died |
+| Young People | Mostly how lightly restrictions fell on young people (closing schools costs most, then [lockdowns](#g-lockdown), travel restrictions and masks), and partly how few people died overall |
 
 Your facilitator chooses whether 3, 5 or 7 groups score you. With 3, only Business, General Public and Vulnerable take part. With 5, Healthcare and Treasury join. With 7, Trade Unions and Young People join as well.
 
-The Vulnerable and Healthcare scores, and the deaths part of the Trade Unions score, use a **[log scale](#g-log-scale)**, a scale where each step means "ten times more" rather than "ten more". Cutting deaths from 1,000 to 100 improves the score as much as cutting them from 10,000 to 1,000.
+The Vulnerable and Healthcare scores, and the deaths parts of the Trade Unions and Young People scores, use a **[log scale](#g-log-scale)**, a scale where each step means "ten times more" rather than "ten more". Cutting deaths from 1,000 to 100 improves the score as much as cutting them from 10,000 to 1,000.
 
 **The government score** combines all the [lobby](#g-lobby) scores using a **[geometric mean](#g-geometric-mean)**, a kind of average in which one very low score drags the whole result down, and a zero makes it zero. **You cannot do well by pleasing one group and abandoning another.**
 

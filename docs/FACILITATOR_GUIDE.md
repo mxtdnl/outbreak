@@ -670,8 +670,8 @@ The scorecard scores the same run from the point of view of each interest group,
 | **Vulnerable** | Protection [Index](#g-index) | Vulnerable-group deaths, on a [log scale](#g-log-scale) (fewer is better) |
 | **Healthcare** (5-group mode) | Capacity [Index](#g-index) | [Peak](#g-peak) [hospital load](#g-hospital-load) as a percentage of capacity, on a [log scale](#g-log-scale) |
 | **Treasury** (5-group mode) | Value for Money | How well Business, Public and Vulnerable did, with a bonus for spending less of the total [budget](#g-budget). Spending nothing and achieving nothing scores 0 |
-| **Trade Unions** (7-group mode) | Worker Protection | 60% working-age (general-group) deaths, on a [log scale](#g-log-scale) (fewer is better), plus 40% the share of pay lost to restrictions that financial support replaced. With no restrictions, no pay is lost and that part scores full marks. Points are then deducted for breaking or refusing a hospital staff walkout (−4 or −8 each time) |
-| **Young People** (7-group mode) | Education & Freedom | How lightly restrictions fell on the young over the 12 weeks: school closures count most, then [lockdown](#g-lockdown) level, travel restrictions and masks. It depends only on decisions, not on outcomes |
+| **Trade Unions** (7-group mode) | Worker Protection | 60% working-age (general-group) deaths, on a [log scale](#g-log-scale) (fewer is better), plus 40% the share of pay lost to restrictions that financial support replaced. The whole score is then scaled by the deaths part, so replacing pay earns little if many workers died, and doing nothing scores close to 0. Points are then deducted for breaking or refusing a hospital staff walkout (−4 or −8 each time) |
+| **Young People** (7-group mode) | Education & Freedom | 70% how lightly restrictions fell on the young over the 12 weeks (school closures count most, then [lockdown](#g-lockdown) level, travel restrictions and masks), plus 30% total deaths on a [log scale](#g-log-scale). Doing nothing scores about 70, not 100 |
 
 Each card shows the [index](#g-index), its grade and the raw figure behind it.
 

@@ -17,6 +17,8 @@ Your score is **Worker Protection**, which combines three things:
 - how much of the pay that workers lost to restrictions the government replaced with financial support;
 - how the government treated its own workforce in any dispute.
 
+Deaths count most. Replacing lost pay earns little credit if many working people died.
+
 ## What success looks like
 
 Working people who came through the outbreak alive, were not left to bear the cost of restrictions alone, and were treated with respect by their employer, the city.
