@@ -1,4 +1,4 @@
-# 🎓 Young People — Briefing
+# Young People — Briefing
 
 **Judged on: Education & Freedom · Takes part with 7 groups**
 
@@ -12,7 +12,7 @@ Young people are the least likely to become seriously ill from this disease, but
 
 ## How you are assessed
 
-Your score is **Education & Freedom**: how lightly the government's restrictions fell on young people over the twelve weeks. School closures weigh most heavily, followed by lockdowns, travel restrictions and mask rules. The score depends only on what the government decides, not on how the outbreak turns out.
+Your score is **Education & Freedom**: how lightly the government's restrictions fell on young people over the twelve weeks. School closures weigh most heavily, followed by lockdowns, travel restrictions and mask rules. That makes up most of the score; the rest depends on how many people in the city died, because an outbreak left to run unchecked harms young people's families and futures too.
 
 ## What success looks like
 

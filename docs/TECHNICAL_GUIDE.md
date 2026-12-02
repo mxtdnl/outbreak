@@ -552,7 +552,7 @@ afterReport()                                   (CONTINUE)
   week > 12 ? buildDebrief() : enterWeek()
 ```
 
-`buildReport` compares against the previous history record. The "under-spent" note compares `d.total` with `0.5 × G.budget`, the base budget excluding any bonus.
+`buildReport` compares against the previous history record.
 
 ---
 
@@ -607,13 +607,13 @@ In a "do nothing" run the economy reaches 0 because of deaths (−newDeaths/90),
 
 ### Calibration table
 
-| Difficulty | `vd` (vulnerable deaths best/worst) | `util` ([peak](#g-peak) % best/worst) | `effK` | `bands` (A+, A, B, C, D) | `gd` (working-age deaths best/worst) | `yb` (youth burden scoring 0) |
-|---|---|---|---|---|---|---|
-| standard | 30 / 12,000 | 25 / 800 | 0.85 | 90, 78, 62, 46, 30 | 23 / 5,600 | 0.55 |
-| hard | 40 / 20,000 | 60 / 1,000 | 0.90 | 82, 70, 55, 40, 25 | 36 / 11,000 | 0.55 |
+| Difficulty | `vd` (vulnerable deaths best/worst) | `util` ([peak](#g-peak) % best/worst) | `effK` | `bands` (A+, A, B, C, D) | `gd` (working-age deaths best/worst) | `td` (total deaths best/worst) | `yb` (youth burden scoring 0) |
+|---|---|---|---|---|---|---|---|
+| standard | 30 / 12,000 | 25 / 800 | 0.85 | 90, 78, 62, 46, 30 | 23 / 5,600 | 65 / 18,000 | 0.55 |
+| hard | 40 / 20,000 | 60 / 1,000 | 0.90 | 82, 70, 55, 40, 25 | 36 / 11,000 | 100 / 30,000 | 0.55 |
 | nightmare | — (uses hard; `calIsExact()` = false) | | | | | |
 
-According to the code comment, the `vd`, `util`, `effK` and `bands` values were [calibrated](#g-calibration) empirically against about 60,000 simulated policies and named [reference strategies](#g-reference-strategy) over 8 [seeds](#g-seed). The harness that produced them is not part of the repository. The `gd` and `yb` values were produced by `tools/calibrate.js` (see *[Calibration](#g-calibration) of the 7-group [lobbies](#g-lobby)* below). `yb` is the constant `YOUTH_YB`, shared by every difficulty.
+According to the code comment, the `vd`, `util`, `effK` and `bands` values were [calibrated](#g-calibration) empirically against about 60,000 simulated policies and named [reference strategies](#g-reference-strategy) over 8 [seeds](#g-seed). The harness that produced them is not part of the repository. The `gd`, `td` and `yb` values were produced by `tools/calibrate.js` (see *[Calibration](#g-calibration) of the 7-group [lobbies](#g-lobby)* below). `yb` is the constant `YOUTH_YB`, shared by every difficulty.
 
 ### Indices
 
@@ -635,12 +635,14 @@ W     = logIndex(max(1, Dg), gd.best, gd.worst)                 # working-age de
 dmg_w = LOCK_ECON[lock] + 2·schools + 1.5·travel + SHIELD_ECON[shield]   # per week
 cover = 100 · Σ dmg_w · FIN_RELIEF[finance_w] / FIN_RELIEF[2]  ÷  Σ dmg_w   (100 if Σ dmg_w = 0)
 strike = Σ over wk of event.unionPenalty                        # STRIKE_PENALTY per walkout response
-U     = max(0, round(0.6·W + 0.4·cover) − strike)               # UNION_W
+U     = max(0, round(W · (0.6 + 0.4·cover/100)) − strike)       # UNION_W
 
 # Young People (7-group mode)
 b_w    = 0.45·schools + 0.35·lock/3 + 0.10·travel + 0.10·masks  # YOUTH_W, per week, 0..1
 burden = mean over wk of b_w
-Y      = clamp(round(100 · (1 − burden / yb)), 0, 100)
+freedom = clamp(100 · (1 − burden / yb), 0, 100)
+healthY = logIndex(max(1, Dg + Dv), td.best, td.worst)         # total deaths
+Y      = round(0.7·freedom + 0.3·healthY)                      # YOUTH_MIX
 
 gov = round((Π active indices)^(1/n)),   n = 3 (E, S, P), 5 (+ H, T) or 7 (+ U, Y)
 spread = max − min of the active indices; "captured" if spread ≥ 45
@@ -652,13 +654,13 @@ Before week 1, the means fall back to the current values, and [peak](#g-peak) ut
 
 Each entry in [`LOBBIES`](#g-lobby) has a `tier` (3, 5 or 7): the smallest setup [lobby](#g-lobby) count that includes it. `activeLobbies()` returns the entries with `tier ≤ SETUP.lobbies`.
 
-`cover` weights each week by the economic damage its restrictions do, which is the quantity financial support relieves in `computeStep`. It measures how much of the pay lost to restrictions was replaced: full support in every restricted week gives 100, none gives 0. With no restrictions at all, nothing is lost and `cover` is 100, so the union [index](#g-index) then rests on deaths alone.
+`cover` weights each week by the economic damage its restrictions do, which is the quantity financial support relieves in `computeStep`. It measures how much of the pay lost to restrictions was replaced: full support in every restricted week gives 100, none gives 0. With no restrictions at all, nothing is lost and `cover` is 100. The whole union [index](#g-index) is scaled by `W`, so pay cover earns credit only in proportion to how many workers survived. Before this change (2026-12-02) the [index](#g-index) was `0.6·W + 0.4·cover`, which gave doing nothing a free 40 points from the vacuous `cover` of 100 (median U 36–44 on Standard, more than the balanced strategy). It now scores 0–6.
 
 `strike` is the Hospital Staff Walkout deduction. Each walkout response carries a `unionPenalty` (agency and military reserves 4, refusing to negotiate 8, meeting demands 0, from `STRIKE_PENALTY`), set only when Trade Unions is an active [lobby](#g-lobby). `applyEventOption` stores the choice in `G.eventChoice`, and `stepGame` copies its name and penalty into the week's `history[].event`. The event card states the penalties in 7-group mode only.
 
 The walkout penalty is the main reason Trade Unions scores 0 more often than before (Standard 6.0% → 11.1%, Hard 6.9% → 16.2% of sampled runs; with the earlier trial values of 8 and 15 it was 14.4% and 23.0%, so the penalties were halved). Walkouts trigger when hospitals are over 80% full, so they come in games where working-age deaths are already high, and the harness's "cheapest response" mode refuses every walkout. Real players see the penalty on the card, so the sampled share is probably an upper bound; this is an inference, not a measured result.
 
-The Young People burden counts school closures most heavily because the young carry almost none of the mortality risk but all of the lost schooling. [Shielding](#g-shielding) is excluded: it restricts the vulnerable group, not the young. The [index](#g-index) depends only on decisions, so a class can see in advance what each plan will cost this [lobby](#g-lobby).
+The Young People burden counts school closures most heavily because the young carry almost none of the mortality risk but all of the lost schooling. [Shielding](#g-shielding) is excluded: it restricts the vulnerable group, not the young. The freedom part depends only on decisions, so a class can see in advance what each plan will cost this [lobby](#g-lobby). The 30% total-deaths part (`YOUTH_MIX`, added 2026-12-02) stops the [index](#g-index) scoring 100 for a policy that lets the epidemic run: doing nothing now scores about 70 (freedom 100, deaths 0) rather than 100. The weight is deliberately small, so Young People remain the [lobby](#g-lobby) most tolerant of doing nothing; raising it would make the [index](#g-index) a second Vulnerable [lobby](#g-lobby).
 
 ### Calibration of the 7-group lobbies (`tools/calibrate.js`)
 
@@ -675,22 +677,23 @@ On top of these, eight named strategies run on every scenario × [seed](#g-seed)
 
 **[Anchor](#g-anchor) rules.**
 - `gd`: the percentiles of sampled working-age deaths that match the percentiles the existing `vd` [anchors](#g-anchor) occupy in sampled vulnerable deaths (Standard: p0.8 and p76.7). The union death component is then exactly as demanding, relative to play, as the Vulnerable [lobby](#g-lobby). Rounded to two significant figures.
+- `td`: the same rule as `gd`, applied to total (working-age + vulnerable) deaths. Rounded to two significant figures.
 - `yb`: the 95th percentile of mean youth burden in Standard sampled play (0.55), used for every difficulty. The burden is a policy quantity: difficulty changes what restrictions achieve, not what they impose on the young. The 99th percentile (0.80) was tried first and left the [index](#g-index) bunched near the top (median 80), so this [lobby](#g-lobby) was almost never the weakest. The per-difficulty 95th percentiles (Hard 0.44, Nightmare 0.35) are lower only because tighter budgets make sampled plans less restrictive.
 - `UNION_W` was set to 0.6 / 0.4 after comparing 0.7 / 0.3, 0.6 / 0.4 and 0.5 / 0.5 on Standard. Raising the pay-coverage weight lowers the union [index](#g-index)'s correlation with the Vulnerable [index](#g-index) (0.83, 0.73, 0.58), but raises what "do nothing" scores (30, 40, 50), because a run with no restrictions has full pay coverage. 0.6 / 0.4 keeps "do nothing" at a D on Standard.
 
-**Results (`--n 20000`, 2026-12-01, including the walkout penalty).**
+**Results (`--n 20000`, 2026-12-02, with the death-scaled union [index](#g-index) and the Young People deaths term).**
 
 | | Standard | Hard |
 |---|---|---|
-| U median (p10–p90) | 22 (0–49) | 14 (0–36) |
-| Y median (p10–p90) | 63 (21–89) | 73 (37–93) |
-| U pinned at 0 / 100 | 11.1% / 0.0% | 16.2% / 0.0% |
-| Y pinned at 0 / 100 | 5.2% / 3.0% | 2.3% / 3.8% |
-| Correlation of U with P / E | 0.79 / 0.46 | 0.70 / 0.53 |
-| Correlation of Y with P / S | −0.20 / 0.34 | −0.13 / 0.28 |
-| Government median, 5 / 7 groups | 30 / 30 | 23 / 24 |
+| U median (p10–p90) | 16 (0–45) | 10 (0–32) |
+| Y median (p10–p90) | 52 (25–71) | 56 (32–72) |
+| U pinned at 0 / 100 | 25.9% / 0.0% | 27.5% / 0.0% |
+| Y pinned at 0 / 100 | 0.8% / 0.0% | 0.5% / 0.0% |
+| Correlation of U with P / E | 0.91 / 0.46 | 0.86 / 0.58 |
+| Correlation of Y with P / S | 0.24 / 0.58 | 0.23 / 0.52 |
+| Government median, 5 / 7 groups | 30 / 29 | 23 / 22 |
 
-The Young People [index](#g-index) is the only one that runs against the health [lobbies](#g-lobby) (negative correlation with Vulnerable and Healthcare). The government score has a similar distribution with 5 and 7 groups, so the existing [grade bands](#g-grade-band) are kept for 7-group mode.
+With the deaths term, Young People no longer runs against the health [lobbies](#g-lobby) (correlation with Vulnerable was −0.20 on Standard, now 0.24), but it remains the [index](#g-index) least correlated with them. Trade Unions now tracks Vulnerable more closely (0.79 → 0.91 on Standard) and is pinned at 0 in about a quarter of sampled runs, because any run with working-age deaths past `gd.worst` now scores 0 whatever its pay cover. The government score has a similar distribution with 5 and 7 groups, so the existing [grade bands](#g-grade-band) are kept for 7-group mode.
 
 **Acceptance checks.** Every sampled run that maxes one [lobby](#g-lobby) (≥ 90) and zeroes another grades F. Do-nothing grades F in every scenario and mode. Strict-only grades F except on Slow Burn, where it reaches D in some modes. The check on the balanced strategy fails: trimmed to the budget, its median government grade is B or C on Novel Respiratory, Slow Burn and [Variant](#g-variant) Storm (A on Hard / Slow Burn with 3 or 5 groups) and F on Fast & Deadly, **with 3 and 5 groups as well as 7**. It does not reach the A that the [calibration](#g-calibration) brief (`docs/prompts/mechanics-and-calibration.md`) asks for. That points to the original `vd`/`util`/`effK`/`bands` values, which predate the mechanics changes to [variants](#g-variant), vaccination and events; it is not caused by the new [lobbies](#g-lobby). Re-deriving those values would change grades in 3- and 5-group mode, so it has been left for a separate change.
 

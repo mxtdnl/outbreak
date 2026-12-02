@@ -352,7 +352,7 @@ Seven figures across the top:
 *The hospital bar (with next week's projected load), the Economy and [Satisfaction](#g-satisfaction) bars, and the [forecast](#g-forecast) strip.*
 
 ### Hospital Capacity Usage bar
-Shows the beds in use out of the beds available (for example `812 / 1,250 beds`). When a [forecast](#g-forecast) is active, the projected load for next week is shown alongside it, with **⚠ [OVERFLOW](#g-overflow)** if it would reach 100%.
+Shows the beds in use out of the beds available (for example `812 / 1,250 beds`). When a [forecast](#g-forecast) is active, the projected load for next week is shown alongside it, with **[OVERFLOW](#g-overflow)** if it would reach 100%.
 
 Bed demand comes from the number of people who are [infectious](#g-infectious) at the same time: about 5% of [infectious](#g-infectious) general-group people and 22% of [infectious](#g-infectious) vulnerable people need a bed. When demand exceeds capacity, **fatality rises steeply**. At double capacity, fatality is three times higher; the [multiplier](#g-multiplier) approaches five times as overload becomes extreme, with a ceiling of 10% (general) and 30% (vulnerable) fatality. Any [overflow](#g-overflow) during the week also costs 4 [satisfaction](#g-satisfaction) points.
 
@@ -447,7 +447,7 @@ The shaded band is the range of nine projections made with different errors of t
 Even with an unchanged plan, the next-week projection is an **estimate**: at level 1 it can be noticeably off, at level 5 it is close. Further ahead, later events and your own later changes add to the difference. Higher modelling buys a longer view, a narrower band and a more accurate central line. See the Technical Guide, §6.
 
 Warnings in the strip:
-- **"⚠ modelling unfunded this week — [forecast](#g-forecast) stops next week"** when the slider is at 0.
+- **"modelling unfunded this week — [forecast](#g-forecast) stops next week"** when the slider is at 0.
 - **"· L*n* funded, effective next week"** when this week's level differs from last week's.
 
 ---
@@ -459,9 +459,9 @@ Click an advisor to open or close their advice. Advice updates as you change you
 
 | Advisor | Role | Advises on |
 |---|---|---|
-| 🩺 Dr. Adeyemi | Chief [Epidemiologist](#g-epidemiologist) | Last week's [Rₑ](#g-re) (above 1.5, above 1, or below 1) and whether infection is concentrated in the vulnerable group |
-| 💼 Okonkwo | City Treasurer | Economy below 40, the cost of strict [lockdown](#g-lockdown), the value of permanent capacity |
-| 🎙️ Vance | Communications Chief | [Satisfaction](#g-satisfaction) below 40, restrictions with communications below level 2 |
+| Dr. Adeyemi | Chief [Epidemiologist](#g-epidemiologist) | Last week's [Rₑ](#g-re) (above 1.5, above 1, or below 1) and whether infection is concentrated in the vulnerable group |
+| Okonkwo | City Treasurer | Economy below 40, the cost of strict [lockdown](#g-lockdown), the value of permanent capacity |
+| Vance | Communications Chief | [Satisfaction](#g-satisfaction) below 40, restrictions with communications below level 2 |
 
 Advisors each see one side of the problem and can contradict each other. They are free and are never checked against what happens.
 
@@ -484,9 +484,9 @@ The three-week window never runs past week 12, so in week 11 it covers week 12 o
 
 | Firm | Fee | Right on event questions (claims) | Right on plan questions (claims) | Plan questions near the threshold |
 |---|---|---|---|---|
-| 🎓 Varrow & Teal | $0.8M | about 77% (73–81%, honest) | about 78% (77%) | about 61% |
-| 📊 Kestrand Analytics | $0.4M | about 64% (58–70%, honest) | about 68% (66%) | about 48% |
-| ⚡ Quickline Strategy | $0.15M | about 44% (88–96%, **overconfident**) | about 57% (96%) | about 39% |
+| Varrow & Teal | $0.8M | about 77% (73–81%, honest) | about 78% (77%) | about 61% |
+| Kestrand Analytics | $0.4M | about 64% (58–70%, honest) | about 68% (66%) | about 48% |
+| Quickline Strategy | $0.15M | about 44% (88–96%, **overconfident**) | about 57% (96%) | about 39% |
 
 **Participants are not shown this table.** They see only the fee, a one-line description and each firm's record, which builds up as calls are checked: in the weekly report ("CONSULTANCY CHECK"), in the panel, and in the dialog. No firm is right more than about 80% of the time. On plan questions each firm has a blunder rate (20%, 28% and 35%) in which it misreads the situation and gives a plausible estimate on the wrong side of 1, and its ordinary estimates are less reliable still when the true value is close to 1 ("near the threshold": within 25% of it). The figures come from 1,500 simulated games with random plans (`node tools/consult_check.js`).
 
@@ -530,7 +530,7 @@ The card has a red top edge for a crisis and a green one for good news. Text in 
 
 "[Severity](#g-severity)" below is the difficulty's event [severity](#g-severity) (×1.0, ×1.25 or ×1.5).
 
-### 🧬 More Transmissible Variant (scheduled)
+### More Transmissible Variant (scheduled)
 A **lasting** rise in [R₀](#g-r0) of up to **0.7 × [severity](#g-severity)**, or **0.55 × [severity](#g-severity)** if you funded modelling at level 3+ last week. Accumulated [port-of-entry](#g-port-of-entry) screening then cuts this by 6% per level-week (maximum 75%). The rise stays for the rest of the game. A second [variant](#g-variant) (likely in [Variant](#g-variant) Storm) stacks on the first, but total [R₀](#g-r0) cannot exceed 1.45 × the starting [R₀](#g-r0). The response decides how quickly the [variant](#g-variant) becomes established and how much of the rise it keeps.
 
 | Response | Cost | Effect |
@@ -539,7 +539,7 @@ A **lasting** rise in [R₀](#g-r0) of up to **0.7 × [severity](#g-severity)**,
 | Targeted containment of clusters | $0.7M | Builds up over 3 weeks to the full rise |
 | Monitor only | Free | The full rise from this week |
 
-### 🏥 Healthcare Worker Burnout (scheduled)
+### Healthcare Worker Burnout (scheduled)
 Raises fatality this week by up to 25% × [severity](#g-severity). **Last week's** Medical Staff level absorbs 12% of the spike per level (up to 60% at level 5) before you choose; the response then decides how much of what remains applies.
 
 | Response | Cost | Effect |
@@ -548,7 +548,7 @@ Raises fatality this week by up to 25% × [severity](#g-severity). **Last week's
 | Redeploy trained reserves | $0.5M | Half the remaining increase |
 | Ask staff to push through | Free | The full remaining increase; −3 [satisfaction](#g-satisfaction) |
 
-### 📱 Misinformation Surge (scheduled)
+### Misinformation Surge (scheduled)
 Cuts [compliance](#g-compliance) this week by up to 28% × [severity](#g-severity). **Last week's** Public Communications level absorbs 12% of the loss per level (up to 60%) before you choose; the response then decides how much of what remains applies.
 
 | Response | Cost | Effect |
@@ -557,7 +557,7 @@ Cuts [compliance](#g-compliance) this week by up to 28% × [severity](#g-severit
 | Partner with trusted local voices | $0.4M | Half the remaining loss; −2 [satisfaction](#g-satisfaction) |
 | Ignore it | Free | The full remaining loss; −6 [satisfaction](#g-satisfaction) |
 
-### 😮‍💨 Lockdown Fatigue (scheduled)
+### Lockdown Fatigue (scheduled)
 Cuts [lockdown](#g-lockdown) effectiveness by 26% × [severity](#g-severity).
 
 | Response | Cost | Effect |
@@ -566,14 +566,14 @@ Cuts [lockdown](#g-lockdown) effectiveness by 26% × [severity](#g-severity).
 | Renewed public messaging | $0.5M | Half the loss |
 | Do nothing | Free | The full loss; −4 [satisfaction](#g-satisfaction) |
 
-### 🤝 International Aid Grant (scheduled, good news)
+### International Aid Grant (scheduled, good news)
 
 | Response | Cost | Effect |
 |---|---|---|
 | Accept — general relief fund | Free | +$4M [budget](#g-budget) this week |
 | Accept — earmarked, plus matched vaccines | Free | +$3M [budget](#g-budget) and 8,000 doses (held until vaccination opens, if it has not yet) |
 
-### 💉 Vaccine Supply Windfall (scheduled, good news)
+### Vaccine Supply Windfall (scheduled, good news)
 
 | Response | Cost | Effect |
 |---|---|---|
@@ -582,7 +582,7 @@ Cuts [lockdown](#g-lockdown) effectiveness by 26% × [severity](#g-severity).
 
 If the windfall arrives before vaccination opens, the doses are held and administered in the first vaccine week.
 
-### 📢 Anti-Restriction Protests (triggered)
+### Anti-Restriction Protests (triggered)
 Every effect below is multiplied by [severity](#g-severity), so protests are worse on Hard and Nightmare. The figures are for Standard.
 
 | Response | Cost | Effect (Standard) |
@@ -591,7 +591,7 @@ Every effect below is multiplied by [severity](#g-severity), so protests are wor
 | Hold firm | Free | −8 [satisfaction](#g-satisfaction); [compliance](#g-compliance) −25% this week |
 | Open dialogue + financial support | $1.0M | −2 [satisfaction](#g-satisfaction) |
 
-### 🦠 Super-Spreader Cluster (triggered)
+### Super-Spreader Cluster (triggered)
 About 9,000 × [severity](#g-severity) extra people are infected at once at the start of the week. [Shielding](#g-shielding) protects some of the vulnerable people among them.
 
 | Response | Cost | Effect |
@@ -600,7 +600,7 @@ About 9,000 × [severity](#g-severity) extra people are infected at once at the 
 | Localised [lockdown](#g-lockdown) of the area | $0.5M | 50% gets through; −2 [satisfaction](#g-satisfaction) |
 | Manual [contact tracing](#g-contact-tracing) only | Free | The full cluster |
 
-### ⛑️ Hospital Staff Walkout (triggered)
+### Hospital Staff Walkout (triggered)
 The capacity cuts are multiplied by [severity](#g-severity). The figures are for Standard.
 
 | Response | Cost | Effect (Standard) |
@@ -628,7 +628,7 @@ After each week, a report summarises it.
 | New Cases | Change from last week: red if up, green if down |
 | Deaths This Wk | [Cumulative](#g-cumulative) deaths |
 | [Hosp. Load](#g-hospital-load) | [Peak](#g-peak) beds in use / beds available |
-| [Effective R](#g-re) | "✓ Below [epidemic threshold](#g-epidemic-threshold)" or "⚠ Above 1.0 — growing" (see [Rₑ](#g-re) in [§9](#9-reading-the-centre-panel)) |
+| [Effective R](#g-re) | "✓ Below [epidemic threshold](#g-epidemic-threshold)" or "Above 1.0 — growing" (see [Rₑ](#g-re) in [§9](#9-reading-the-centre-panel)) |
 | Economy | Change in points |
 | [Satisfaction](#g-satisfaction) | Change in points |
 
@@ -712,13 +712,13 @@ The scorecard scores the same run from the point of view of each interest group,
 
 | [Lobby](#g-lobby) | [Index](#g-index) | What it measures |
 |---|---|---|
-| 💼 **Business** | [Economy Index](#g-economy-index) | Half the final economy plus half the average economy over the 12 weeks |
-| 🏘️ **General Public** | [Satisfaction](#g-satisfaction) [Index](#g-index) | Half the final [satisfaction](#g-satisfaction) plus half the 12-week average |
-| 🛡️ **Vulnerable** | Protection [Index](#g-index) | Vulnerable-group deaths, on a [log scale](#g-log-scale) (fewer is better) |
-| 🏥 **Healthcare** (5-group mode) | Capacity [Index](#g-index) | [Peak](#g-peak) [hospital load](#g-hospital-load) as a percentage of capacity, on a [log scale](#g-log-scale) |
-| 🏛️ **Treasury** (5-group mode) | Value for Money | How well Business, Public and Vulnerable did, with a bonus for spending less of the total [budget](#g-budget), minus 2 points for each [consultant](#g-consultant)'s call that proved wrong (up to 20). Spending nothing and achieving nothing scores 0 |
-| 👷 **Trade Unions** (7-group mode) | Worker Protection | 60% working-age (general-group) deaths, on a [log scale](#g-log-scale) (fewer is better), plus 40% the share of pay lost to restrictions that financial support replaced. With no restrictions, no pay is lost and that part scores full marks. Points are then deducted for breaking or refusing a hospital staff walkout (−4 or −8 each time) |
-| 🎓 **Young People** (7-group mode) | Education & Freedom | How lightly restrictions fell on the young over the 12 weeks: school closures count most, then [lockdown](#g-lockdown) level, travel restrictions and masks. It depends only on decisions, not on outcomes |
+| **Business** | [Economy Index](#g-economy-index) | Half the final economy plus half the average economy over the 12 weeks |
+| **General Public** | [Satisfaction](#g-satisfaction) [Index](#g-index) | Half the final [satisfaction](#g-satisfaction) plus half the 12-week average |
+| **Vulnerable** | Protection [Index](#g-index) | Vulnerable-group deaths, on a [log scale](#g-log-scale) (fewer is better) |
+| **Healthcare** (5-group mode) | Capacity [Index](#g-index) | [Peak](#g-peak) [hospital load](#g-hospital-load) as a percentage of capacity, on a [log scale](#g-log-scale) |
+| **Treasury** (5-group mode) | Value for Money | How well Business, Public and Vulnerable did, with a bonus for spending less of the total [budget](#g-budget), minus 2 points for each [consultant](#g-consultant)'s call that proved wrong (up to 20). Spending nothing and achieving nothing scores 0 |
+| **Trade Unions** (7-group mode) | Worker Protection | 60% working-age (general-group) deaths, on a [log scale](#g-log-scale) (fewer is better), plus 40% the share of pay lost to restrictions that financial support replaced. The whole score is then scaled by the deaths part, so replacing pay earns little if many workers died, and doing nothing scores close to 0. Points are then deducted for breaking or refusing a hospital staff walkout (−4 or −8 each time) |
+| **Young People** (7-group mode) | Education & Freedom | 70% how lightly restrictions fell on the young over the 12 weeks (school closures count most, then [lockdown](#g-lockdown) level, travel restrictions and masks), plus 30% total deaths on a [log scale](#g-log-scale). Doing nothing scores about 70, not 100 |
 
 Each card shows the [index](#g-index), its grade and the raw figure behind it.
 

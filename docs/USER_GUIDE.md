@@ -298,16 +298,16 @@ Under the policies, **Commission a report…** opens a table of five questions a
 
 | Firm | Fee per report | Description |
 |---|---|---|
-| 🎓 Varrow & Teal | $0.8M | Senior [epidemiologists](#g-epidemiologist). Slow, careful, expensive |
-| 📊 Kestrand Analytics | $0.4M | Data-science boutique. Good models, thin field knowledge |
-| ⚡ Quickline Strategy | $0.15M | Generalist management [consultants](#g-consultant). Fast, confident answers |
+| Varrow & Teal | $0.8M | Senior [epidemiologists](#g-epidemiologist). Slow, careful, expensive |
+| Kestrand Analytics | $0.4M | Data-science boutique. Good models, thin field knowledge |
+| Quickline Strategy | $0.15M | Generalist management [consultants](#g-consultant). Fast, confident answers |
 
 Each report gives a **YES or NO** and how confident the firm says it is. The two questions about your plan also give the firm's estimate, for example "[Rₑ](#g-re) 0.94".
 
 - **Advice can be wrong.** The firms differ in how often they are right, and a firm's confidence is its own claim: a firm can sound very sure and still be wrong often. The game does not tell you which firm is best. You find out from their **record**, which builds up as their calls are checked.
 - The plan questions are answered for **the plan as it stands when you buy the report**, so set your levers first. If you change the plan afterwards, the panel says "plan changed since review", and the check is made against the plan the firm reviewed.
 - You can buy each firm's answer to each question once per week. Asking two or three firms the same question is allowed, and is one way to judge an answer.
-- The panel under **Commission a report…** lists this week's answers, earlier answers still waiting to be checked, and each firm's record (for example "🎓 2/3": two of three calls right). In Classroom mode it shows the number of reports and the record only; the answers are in the dialog and, in Debate view, in the Current Proposal bar.
+- The panel under **Commission a report…** lists this week's answers, earlier answers still waiting to be checked, and each firm's record (for example "2/3": two of three calls right). In Classroom mode it shows the number of reports and the record only; the answers are in the dialog and, in Debate view, in the Current Proposal bar.
 - The [consultants](#g-consultant) change nothing in the [epidemic](#g-epidemic) itself. They cost money, and they can change what you decide.
 - **Wrong advice costs the Treasury.** If the Treasury is one of the [lobbies](#g-lobby) scoring you, every call that turns out wrong takes 2 points off its score (up to 20). The dialog reminds you, and the weekly report says when it happens.
 
@@ -355,15 +355,15 @@ These only happen in weeks without a planned event, and never two weeks running.
 
 | Event | What it does | Options (cheapest last) |
 |---|---|---|
-| 🧬 **More Transmissible [Variant](#g-variant)** | The disease spreads more easily **for the rest of the game**. Earlier border screening, and modelling at level 3+, make the rise smaller. Your response decides how quickly it takes hold. A second [variant](#g-variant) adds to the first, up to a limit | Close borders ($1.5M) · targeted containment ($0.7M) · monitor only (free) |
-| 🏥 **Healthcare Worker Burnout** | Exhausted staff mean more deaths this week. Medical Staff funded **last week** softens it before you choose | Retention bonuses ($1.2M) · redeploy reserves ($0.5M) · push through (free, and [satisfaction](#g-satisfaction) falls) |
-| 📱 **Misinformation Surge** | False information spreads, so fewer people follow the rules this week. Public Communications funded **last week** softens it before you choose | Counter-messaging ($1.0M) · trusted local voices ($0.4M) · ignore it (free, and [satisfaction](#g-satisfaction) falls) |
-| 😮‍💨 **[Lockdown](#g-lockdown) Fatigue** | People are tired of restrictions, so [lockdown](#g-lockdown) works less well | Support package ($1.0M) · renewed messaging ($0.5M) · do nothing (free, and [satisfaction](#g-satisfaction) falls) |
-| 🤝 **International Aid Grant** (good news) | Extra money this week | $4M extra · or $3M extra plus 8,000 vaccine doses |
-| 💉 **Vaccine Supply Windfall** (good news) | Extra vaccine doses this week | Fast-track ($0.4M, 22,000 doses) · standard (free, 13,000 doses) |
-| 📢 **Anti-Restriction Protests** | [Satisfaction](#g-satisfaction) and [compliance](#g-compliance) hit, harder on higher difficulties | Ease restrictions (free, [lockdown](#g-lockdown) weaker) · hold firm (free, big [satisfaction](#g-satisfaction) loss) · dialogue and support ($1.0M) |
-| 🦠 **[Super-Spreader](#g-super-spreader) Cluster** | A sudden jump of about 9,000 or more infections | Mass testing ($1.2M) · local [lockdown](#g-lockdown) ($0.5M) · [contact tracing](#g-contact-tracing) only (free) |
-| ⛑️ **Hospital Staff Walkout** | Fewer working hospital beds this week, more on higher difficulties | Meet demands ($1.2M) · agency and military staff ($0.5M) · refuse (free, big capacity loss). When Trade Unions score you, agency staff costs 4 of their points and refusing costs 8 |
+| **More Transmissible [Variant](#g-variant)** | The disease spreads more easily **for the rest of the game**. Earlier border screening, and modelling at level 3+, make the rise smaller. Your response decides how quickly it takes hold. A second [variant](#g-variant) adds to the first, up to a limit | Close borders ($1.5M) · targeted containment ($0.7M) · monitor only (free) |
+| **Healthcare Worker Burnout** | Exhausted staff mean more deaths this week. Medical Staff funded **last week** softens it before you choose | Retention bonuses ($1.2M) · redeploy reserves ($0.5M) · push through (free, and [satisfaction](#g-satisfaction) falls) |
+| **Misinformation Surge** | False information spreads, so fewer people follow the rules this week. Public Communications funded **last week** softens it before you choose | Counter-messaging ($1.0M) · trusted local voices ($0.4M) · ignore it (free, and [satisfaction](#g-satisfaction) falls) |
+| **[Lockdown](#g-lockdown) Fatigue** | People are tired of restrictions, so [lockdown](#g-lockdown) works less well | Support package ($1.0M) · renewed messaging ($0.5M) · do nothing (free, and [satisfaction](#g-satisfaction) falls) |
+| **International Aid Grant** (good news) | Extra money this week | $4M extra · or $3M extra plus 8,000 vaccine doses |
+| **Vaccine Supply Windfall** (good news) | Extra vaccine doses this week | Fast-track ($0.4M, 22,000 doses) · standard (free, 13,000 doses) |
+| **Anti-Restriction Protests** | [Satisfaction](#g-satisfaction) and [compliance](#g-compliance) hit, harder on higher difficulties | Ease restrictions (free, [lockdown](#g-lockdown) weaker) · hold firm (free, big [satisfaction](#g-satisfaction) loss) · dialogue and support ($1.0M) |
+| **[Super-Spreader](#g-super-spreader) Cluster** | A sudden jump of about 9,000 or more infections | Mass testing ($1.2M) · local [lockdown](#g-lockdown) ($0.5M) · [contact tracing](#g-contact-tracing) only (free) |
+| **Hospital Staff Walkout** | Fewer working hospital beds this week, more on higher difficulties | Meet demands ($1.2M) · agency and military staff ($0.5M) · refuse (free, big capacity loss). When Trade Unions score you, agency staff costs 4 of their points and refusing costs 8 |
 
 The card tells you, in teal text, when an earlier investment has softened the blow.
 
@@ -401,17 +401,17 @@ Each **[lobby](#g-lobby)**, an interest group that pushes the government to serv
 
 | [Lobby](#g-lobby) | Cares about |
 |---|---|
-| 💼 Business | The economy, both at the end and on average over the 12 weeks |
-| 🏘️ General Public | [Satisfaction](#g-satisfaction), both at the end and on average |
-| 🛡️ Vulnerable | How few vulnerable people died |
-| 🏥 Healthcare | How full the hospitals got at their worst |
-| 🏛️ Treasury | Good results for the money spent. Spending little and achieving nothing scores 0 |
-| 👷 Trade Unions | How few working-age people died, how much of the pay that workers lost to restrictions you replaced with financial support, and how you treated striking hospital staff |
-| 🎓 Young People | How lightly restrictions fell on young people. Closing schools costs most, then [lockdowns](#g-lockdown), travel restrictions and masks |
+| Business | The economy, both at the end and on average over the 12 weeks |
+| General Public | [Satisfaction](#g-satisfaction), both at the end and on average |
+| Vulnerable | How few vulnerable people died |
+| Healthcare | How full the hospitals got at their worst |
+| Treasury | Good results for the money spent. Spending little and achieving nothing scores 0 |
+| Trade Unions | How few working-age people died, how much of the pay that workers lost to restrictions you replaced with financial support, and how you treated striking hospital staff. Replacing pay counts for little if many workers died |
+| Young People | Mostly how lightly restrictions fell on young people (closing schools costs most, then [lockdowns](#g-lockdown), travel restrictions and masks), and partly how few people died overall |
 
 Your facilitator chooses whether 3, 5 or 7 groups score you. With 3, only Business, General Public and Vulnerable take part. With 5, Healthcare and Treasury join. With 7, Trade Unions and Young People join as well.
 
-The Vulnerable and Healthcare scores, and the deaths part of the Trade Unions score, use a **[log scale](#g-log-scale)**, a scale where each step means "ten times more" rather than "ten more". Cutting deaths from 1,000 to 100 improves the score as much as cutting them from 10,000 to 1,000.
+The Vulnerable and Healthcare scores, and the deaths parts of the Trade Unions and Young People scores, use a **[log scale](#g-log-scale)**, a scale where each step means "ten times more" rather than "ten more". Cutting deaths from 1,000 to 100 improves the score as much as cutting them from 10,000 to 1,000.
 
 **The government score** combines all the [lobby](#g-lobby) scores using a **[geometric mean](#g-geometric-mean)**, a kind of average in which one very low score drags the whole result down, and a zero makes it zero. **You cannot do well by pleasing one group and abandoning another.**
 

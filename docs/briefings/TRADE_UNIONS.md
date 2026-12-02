@@ -1,4 +1,4 @@
-# 👷 Trade Unions — Briefing
+# Trade Unions — Briefing
 
 **Judged on: Worker Protection · Takes part with 7 groups**
 
@@ -16,6 +16,8 @@ Your score is **Worker Protection**, which combines three things:
 - how many working-age people died over the twelve weeks (fewer is better);
 - how much of the pay that workers lost to restrictions the government replaced with financial support;
 - how the government treated its own workforce in any dispute.
+
+Deaths count most. Replacing lost pay earns little credit if many working people died.
 
 ## What success looks like
 
