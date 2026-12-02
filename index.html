@@ -2099,7 +2099,6 @@ function buildReport(week, prev, res, d){
   if (G.vaxReleased>0) items.push({ico:'💉', txt:`${fmtN(G.vaxReleased)} donated doses held before vaccination opened were administered this week.`});
   if (G.week < G.sc.vaxWeek && G.vaxBank>0) items.push({ico:'📦', txt:`${fmtN(G.vaxBank)} donated doses are in storage and will be administered when vaccination opens in week ${G.sc.vaxWeek}.`});
   if (d.perm>0) items.push({ico:'🏗️', txt:`${fmtN(d.perm*250)} permanent beds commissioned (total permanent capacity ${fmtN(CAP_BASE+G.comp.permBeds)} beds). The Permanent Capacity order has been reset to 0.`});
-  if (d.total<0.5*G.budget) items.push({ico:'💰', txt:`Only ${fmt(d.total)} of ${fmt(G.budget)} deployed.`});
   if (res.economy<40) items.push({ico:'📉', txt:`Economy index critical at ${res.economy}/100. ${d.finance>0?'Financial support is cushioning the blow.':'Consider financial support to cushion restrictions.'}`});
   if (res.satisfaction<35) items.push({ico:'😤', txt:`Public satisfaction critically low at ${res.satisfaction}/100 — risk of non-compliance and unrest.`});
   items.forEach(it=>{ const div=document.createElement('div'); div.className='ev'; div.innerHTML=`<span>${it.ico}</span><span>${it.txt}</span>`; evBox.appendChild(div); });
