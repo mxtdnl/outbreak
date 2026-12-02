@@ -777,7 +777,7 @@ canvas { display:block; }
     <div class="brief-sub">Public Health Crisis Simulation · Decision Exercise</div>
     <div class="brief-body">
       <h3>Situation Briefing</h3>
-      <p>A novel pathogen has been confirmed in Meridian City (population 500,000). You are the Emergency Public Health Director. Over <strong>12 simulated weeks</strong> you will make weekly resource and policy decisions within a hard weekly budget. All decisions bind.</p>
+      <p>A novel pathogen has been confirmed in Virulamium (population 500,000). You are the Emergency Public Health Director. Over <strong>12 simulated weeks</strong> you will make weekly resource and policy decisions within a hard weekly budget. All decisions bind.</p>
       <p>The population is split into a <strong>general</strong> group and a smaller <strong>clinically vulnerable</strong> group with far higher fatality risk — how you protect each shapes both deaths and public life. Events will interrupt you; some can be blunted by <em>early</em> investment. Choose your scenario and difficulty below.</p>
     </div>
 
@@ -835,7 +835,7 @@ canvas { display:block; }
 
   <!-- News ticker -->
   <div class="ticker">
-    <div class="ticker-badge">MERIDIAN WIRE</div>
+    <div class="ticker-badge">VIRULAMIUM WIRE</div>
     <div class="ticker-mask"><div class="ticker-text" id="ticker-text"></div></div>
   </div>
 
@@ -1101,7 +1101,7 @@ canvas { display:block; }
     <div class="db-head">
       <div class="db-titles">
         <div class="db-title">SIMULATION COMPLETE</div>
-        <div class="db-sub" id="db-sub">12-Week Response Summary — Meridian City, Pop. 500,000</div>
+        <div class="db-sub" id="db-sub">12-Week Response Summary — Virulamium, Pop. 500,000</div>
       </div>
       <div class="db-grade"><div class="grade-badge" id="db-badge">A</div><div class="grade-lbl" id="db-badge-lbl">EXCELLENT</div></div>
       <div class="db-stats" id="db-stats"></div>
@@ -1579,7 +1579,7 @@ const EVENTS = {
   },
   aid: {
     icon:'🤝', kicker:'GOOD NEWS', title:'International Aid Grant', positive:true,
-    build(G, sev){ return { body:`A coalition of donors has offered emergency funding for Meridian City's response this week.`, }; },
+    build(G, sev){ return { body:`A coalition of donors has offered emergency funding for Virulamium's response this week.`, }; },
     opts(){ return [
       { name:'Accept — general relief fund', cost:0, note:'+$4M budget this week',
         apply(m){ m.bonusBudget += 4e6; } },
@@ -1589,7 +1589,7 @@ const EVENTS = {
   },
   vaxboost: {
     icon:'💉', kicker:'GOOD NEWS', title:'Vaccine Supply Windfall', positive:true,
-    build(G, sev){ return { body:`A manufacturer has released additional doses to Meridian City ahead of schedule.`, }; },
+    build(G, sev){ return { body:`A manufacturer has released additional doses to Virulamium ahead of schedule.`, }; },
     opts(){ return [
       { name:'Fast-track distribution', cost:0.4e6, note:'+22,000 doses (uses your priority setting)',
         apply(m){ m.bonusVax += 22000; } },
@@ -2110,7 +2110,6 @@ function buildReport(week, prev, res, d){
   if (G.vaxReleased>0) items.push({ico:'💉', txt:`${fmtN(G.vaxReleased)} donated doses held before vaccination opened were administered this week.`});
   if (G.week < G.sc.vaxWeek && G.vaxBank>0) items.push({ico:'📦', txt:`${fmtN(G.vaxBank)} donated doses are in storage and will be administered when vaccination opens in week ${G.sc.vaxWeek}.`});
   if (d.perm>0) items.push({ico:'🏗️', txt:`${fmtN(d.perm*250)} permanent beds commissioned (total permanent capacity ${fmtN(CAP_BASE+G.comp.permBeds)} beds). The Permanent Capacity order has been reset to 0.`});
-  if (d.total<0.5*G.budget) items.push({ico:'💰', txt:`Only ${fmt(d.total)} of ${fmt(G.budget)} deployed. Unspent funds do not carry forward.`});
   if (res.economy<40) items.push({ico:'📉', txt:`Economy index critical at ${res.economy}/100. ${d.finance>0?'Financial support is cushioning the blow.':'Consider financial support to cushion restrictions.'}`});
   if (res.satisfaction<35) items.push({ico:'😤', txt:`Public satisfaction critically low at ${res.satisfaction}/100 — risk of non-compliance and unrest.`});
   items.forEach(it=>{ const div=document.createElement('div'); div.className='ev'; div.innerHTML=`<span>${it.ico}</span><span>${it.txt}</span>`; evBox.appendChild(div); });
@@ -2215,7 +2214,7 @@ function updateStatsPanel(){
 function updateTicker(){
   const t=totals(G.comp), last=G.history[G.history.length-1];
   const heads=[];
-  heads.push(`WEEK ${G.week} of ${WEEKS} — Meridian City response continues`);
+  heads.push(`WEEK ${G.week} of ${WEEKS} — Virulamium response continues`);
   if (G.activeEvent){ const e=EVENTS[G.activeEvent]; heads.push(`BREAKING: ${e.title.replace(/&amp;/g,'&')}`); }
   if (last.Reff>1.4) heads.push(`Cases climbing fast — Rₑ at <b>${last.Reff.toFixed(2)}</b>`);
   else if (last.Reff<=1) heads.push(`Officials cautiously optimistic as Rₑ falls to <b>${last.Reff.toFixed(2)}</b>`);
@@ -2600,7 +2599,7 @@ function buildDebrief(){
 
   const badge=document.getElementById('db-badge'); badge.textContent=tier.g; badge.style.color=badge.style.borderColor=tier.c;
   document.getElementById('db-badge-lbl').textContent=tier.lbl+' RESPONSE';
-  document.getElementById('db-sub').innerHTML=`${G.sc.name} · ${G.df.name} · 12-Week Summary — Meridian City, Pop. 500,000`;
+  document.getElementById('db-sub').innerHTML=`${G.sc.name} · ${G.df.name} · 12-Week Summary — Virulamium, Pop. 500,000`;
 
   document.getElementById('db-stats').innerHTML=[
     {v:fmtN(t.D),l:'Total Deaths',c:'var(--text)'},
@@ -2688,7 +2687,7 @@ function buildScorecard(){
   const gg  = gradeOf(s.gov);
 
   document.getElementById('sc-sub').innerHTML =
-    `${G.sc.name} · ${G.df.name} · seed &ldquo;${(document.getElementById('seed-input').value||'meridian')}&rdquo; · 12 weeks · Meridian City`;
+    `${G.sc.name} · ${G.df.name} · seed &ldquo;${(document.getElementById('seed-input').value||'meridian')}&rdquo; · 12 weeks · Virulamium`;
   document.getElementById('sc-cal').innerHTML = calIsExact()
     ? `Thresholds calibrated for <b>${G.sc.name} / ${G.df.name}</b>.`
     : `<span class="warn">⚠ ${G.df.name} is not separately calibrated — ${LOBBY_CAL[CAL_FALLBACK]?'Hard':''} bands applied. Treat these grades as indicative.</span>`;

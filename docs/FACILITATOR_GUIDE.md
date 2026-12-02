@@ -50,7 +50,7 @@ Before the session, read [§19](#19-model-behaviours-to-pre-empt). It lists the 
 
 ## 1. What the simulation is
 
-A novel [pathogen](#g-pathogen) has reached **Meridian City (population 500,000)**. You are the Emergency Public Health Director. For **12 simulated weeks** you set resources and policies within a fixed weekly [budget](#g-budget), then run the week and see the consequences.
+A novel [pathogen](#g-pathogen) has reached **Virulamium (population 500,000)**. You are the Emergency Public Health Director. For **12 simulated weeks** you set resources and policies within a fixed weekly [budget](#g-budget), then run the week and see the consequences.
 
 The population has two groups:
 
@@ -161,7 +161,7 @@ It has six areas:
 | Area | Position | Contents |
 |---|---|---|
 | Header | Top | [Scenario](#g-scenario) and difficulty, current week (of 12), **[Budget](#g-budget) Remaining** |
-| News ticker | Below header | "MERIDIAN WIRE" headlines reflecting the current state |
+| News ticker | Below header | "VIRULAMIUM WIRE" headlines reflecting the current state |
 | Left panel | Left | **Resource Allocation** sliders and the **Weekly [Budget](#g-budget)** breakdown |
 | Centre panel | Middle | Population counts, hospital bar, economy and [satisfaction](#g-satisfaction) bars, [forecast](#g-forecast) strip, four charts |
 | Right panel | Right | **Policy Levers**, Advisors, Active Situation, Model Notes |
@@ -214,7 +214,7 @@ Resources are charged **every week they are set above zero**. The exception is P
 ### Vaccination — $1.0M per level per week
 - **Locked** (greyed out) until the [scenario](#g-scenario)'s vaccine week (week 4, or week 5 for Fast & Deadly).
 - Each level immunises about **10,000 [susceptible](#g-susceptible) people per week**, so 50,000 per week at level 5.
-- Vaccinated people become [immune](#g-immune), but that [immunity](#g-immune) **wears off at the same rate as natural [immunity](#g-immune)** for the [scenario](#g-scenario). The lever's description says so. In Slow Burn (9% per week), vaccination needs to be sustained.
+- Vaccinated people become [immune](#g-immune), but that [immunity](#g-immune) **wears off more slowly than natural [immunity](#g-immune)** (about half the rate: for example 1% per week against 2% in Novel Respiratory). The lever's description states both figures for the [scenario](#g-scenario). In Slow Burn, vaccine protection still fades at 4% per week (natural 9%), so vaccination needs to be sustained.
 - **Prioritisation** (three buttons below the slider) decides who gets doses first:
 
 | Option | Who is vaccinated first | Effect |
@@ -251,7 +251,7 @@ Tiered policies are a row of buttons; click one to select it. Toggles are on/off
 
 ![The policy levers and advisors](images/panel-policies.png)
 
-*The policy panel: tiered levers, toggles, and the advisors (Solo mode only).*
+*The policy panel: tiered levers, toggles, and the first two advisors open (Solo mode only). The third advisor, the Communications Chief, is further down the panel.*
 
 The "[R₀](#g-r0) ×" figures shown in the panel are what each policy achieves at **100% [compliance](#g-compliance)**. At lower [compliance](#g-compliance) they achieve proportionally less. With no communications and no financial support, [compliance](#g-compliance) is 55%, so a "×0.40" strict [lockdown](#g-lockdown) actually gives about ×0.67.
 
@@ -330,7 +330,7 @@ Rules:
 ## 9. Reading the centre panel
 
 ### Population counters
-Six figures across the top:
+Seven figures across the top:
 
 ![The population counters](images/stats-row.png)
 
@@ -341,7 +341,8 @@ Six figures across the top:
 | **[Susceptible](#g-susceptible)** | Can catch the disease, including people whose [immunity](#g-immune) has worn off |
 | **[Exposed](#g-exposed)** | Infected but not yet [infectious](#g-infectious) (incubating; about 6 days on average) |
 | **[Infectious](#g-infectious)** | Currently able to spread it (about 8 days on average) |
-| **[Recovered](#g-recovered)** | Currently [immune](#g-immune), through recovery or vaccination |
+| **[Recovered](#g-recovered)** | Currently [immune](#g-immune) through having had the disease |
+| **[Vaccinated](#g-vaccinated)** | Currently protected by a vaccine. Tracked separately from [recovered](#g-recovered) because vaccine protection wears off more slowly |
 | **Deaths ([cum.](#g-cumulative))** | Total deaths so far |
 | **[Hosp. Load](#g-hospital-load)** | Last week's [peak](#g-peak) bed demand as a percentage of capacity. Green below 75%, amber 75–99%, red at 100% or above |
 
@@ -350,7 +351,7 @@ Six figures across the top:
 *The hospital bar (with next week's projected load), the Economy and [Satisfaction](#g-satisfaction) bars, and the [forecast](#g-forecast) strip.*
 
 ### Hospital Capacity Usage bar
-Shows the beds in use out of the beds available (for example `812 / 1,250 beds`). When a [forecast](#g-forecast) is active, the projected load for next week is shown alongside it, with **⚠ [OVERFLOW](#g-overflow)** if it would reach 100%.
+Shows the beds in use out of the beds available (for example `812 / 1,250 beds`). When a [forecast](#g-forecast) is active, the projected load for next week is shown alongside it, with **[OVERFLOW](#g-overflow)** if it would reach 100%.
 
 Bed demand comes from the number of people who are [infectious](#g-infectious) at the same time: about 5% of [infectious](#g-infectious) general-group people and 22% of [infectious](#g-infectious) vulnerable people need a bed. When demand exceeds capacity, **fatality rises steeply**. At double capacity, fatality is three times higher; the [multiplier](#g-multiplier) approaches five times as overload becomes extreme, with a ceiling of 10% (general) and 30% (vulnerable) fatality. Any [overflow](#g-overflow) during the week also costs 4 [satisfaction](#g-satisfaction) points.
 
@@ -400,7 +401,7 @@ The average number of new infections each case caused that week. It combines the
 Both indices over time. Dotted guide lines mark 70 ("good") and 40 ("weak"), and the shaded red zone below 30 is the danger area. [Forecast](#g-forecast) lines and bands appear when modelling is active.
 
 ### Population Compartments chart
-A stacked area chart of the whole population as percentages: [Susceptible](#g-susceptible) (blue), [Recovered](#g-recovered) (green), [Exposed](#g-exposed) (amber), [Infectious](#g-infectious) (red), Deaths (grey). [Cumulative](#g-cumulative) deaths are labelled at the top left.
+A stacked area chart of the whole population as percentages: [Susceptible](#g-susceptible) (blue), [Vaccinated](#g-vaccinated) (teal), [Recovered](#g-recovered) (green), [Exposed](#g-exposed) (amber), [Infectious](#g-infectious) (red), Deaths (grey). [Cumulative](#g-cumulative) deaths are labelled at the top left.
 
 ---
 
@@ -443,7 +444,7 @@ The range widens with each week further ahead. Below level 3, the strip adds "ra
 If your plan does not change, the next-week projection matches what actually happens, including in event weeks, and the strip says so. Differences further ahead come from later events and from your own later changes. Higher modelling buys a longer view and a narrower range, not a more accurate next week. See the Technical Guide, §6.
 
 Warnings in the strip:
-- **"⚠ modelling unfunded this week — [forecast](#g-forecast) stops next week"** when the slider is at 0.
+- **"modelling unfunded this week — [forecast](#g-forecast) stops next week"** when the slider is at 0.
 - **"· L*n* funded, effective next week"** when this week's level differs from last week's.
 
 ---
@@ -455,9 +456,9 @@ Click an advisor to open or close their advice. Advice updates as you change you
 
 | Advisor | Role | Advises on |
 |---|---|---|
-| 🩺 Dr. Adeyemi | Chief [Epidemiologist](#g-epidemiologist) | Last week's [Rₑ](#g-re) (above 1.5, above 1, or below 1) and whether infection is concentrated in the vulnerable group |
-| 💼 Okonkwo | City Treasurer | Economy below 40, the cost of strict [lockdown](#g-lockdown), the value of permanent capacity |
-| 🎙️ Vance | Communications Chief | [Satisfaction](#g-satisfaction) below 40, restrictions with communications below level 2 |
+| Dr. Adeyemi | Chief [Epidemiologist](#g-epidemiologist) | Last week's [Rₑ](#g-re) (above 1.5, above 1, or below 1) and whether infection is concentrated in the vulnerable group |
+| Okonkwo | City Treasurer | Economy below 40, the cost of strict [lockdown](#g-lockdown), the value of permanent capacity |
+| Vance | Communications Chief | [Satisfaction](#g-satisfaction) below 40, restrictions with communications below level 2 |
 
 Advisors each see one side of the problem and can contradict each other.
 
@@ -488,7 +489,7 @@ The card has a red top edge for a crisis and a green one for good news. Text in 
 
 "[Severity](#g-severity)" below is the difficulty's event [severity](#g-severity) (×1.0, ×1.25 or ×1.5).
 
-### 🧬 More Transmissible Variant (scheduled)
+### More Transmissible Variant (scheduled)
 A **one-week surge** in [R₀](#g-r0) of **1.4 × [severity](#g-severity)**, or **1.1 × [severity](#g-severity)** if you funded modelling at level 3+ last week. Accumulated [port-of-entry](#g-port-of-entry) screening then cuts this by 6% per level-week (maximum 75%). The card states that the surge lasts one week.
 
 | Response | Cost | Effect |
@@ -497,7 +498,7 @@ A **one-week surge** in [R₀](#g-r0) of **1.4 × [severity](#g-severity)**, or 
 | Targeted containment of clusters | $0.7M | 70% of the surge applies |
 | Monitor only | Free | The full surge applies |
 
-### 🏥 Healthcare Worker Burnout (scheduled)
+### Healthcare Worker Burnout (scheduled)
 Raises fatality this week by 25% × [severity](#g-severity). The Medical Staff level does not change this event; only the response does.
 
 | Response | Cost | Effect |
@@ -506,7 +507,7 @@ Raises fatality this week by 25% × [severity](#g-severity). The Medical Staff l
 | Redeploy trained reserves | $0.5M | Half the increase |
 | Ask staff to push through | Free | The full increase; −3 [satisfaction](#g-satisfaction) |
 
-### 📱 Misinformation Surge (scheduled)
+### Misinformation Surge (scheduled)
 Cuts [compliance](#g-compliance) this week by 28% × [severity](#g-severity). The Communications level does not change this event; only the response does.
 
 | Response | Cost | Effect |
@@ -515,7 +516,7 @@ Cuts [compliance](#g-compliance) this week by 28% × [severity](#g-severity). Th
 | Partner with trusted local voices | $0.4M | Half the loss; −2 [satisfaction](#g-satisfaction) |
 | Ignore it | Free | The full loss; −6 [satisfaction](#g-satisfaction) |
 
-### 😮‍💨 Lockdown Fatigue (scheduled)
+### Lockdown Fatigue (scheduled)
 Cuts [lockdown](#g-lockdown) effectiveness by 26% × [severity](#g-severity).
 
 | Response | Cost | Effect |
@@ -524,14 +525,14 @@ Cuts [lockdown](#g-lockdown) effectiveness by 26% × [severity](#g-severity).
 | Renewed public messaging | $0.5M | Half the loss |
 | Do nothing | Free | The full loss; −4 [satisfaction](#g-satisfaction) |
 
-### 🤝 International Aid Grant (scheduled, good news)
+### International Aid Grant (scheduled, good news)
 
 | Response | Cost | Effect |
 |---|---|---|
 | Accept — general relief fund | Free | +$4M [budget](#g-budget) this week |
 | Accept — earmarked, plus matched vaccines | Free | +$3M [budget](#g-budget) and 8,000 doses (held until vaccination opens, if it has not yet) |
 
-### 💉 Vaccine Supply Windfall (scheduled, good news)
+### Vaccine Supply Windfall (scheduled, good news)
 
 | Response | Cost | Effect |
 |---|---|---|
@@ -540,7 +541,7 @@ Cuts [lockdown](#g-lockdown) effectiveness by 26% × [severity](#g-severity).
 
 If the windfall arrives before vaccination opens, the doses are held and administered in the first vaccine week.
 
-### 📢 Anti-Restriction Protests (triggered)
+### Anti-Restriction Protests (triggered)
 
 | Response | Cost | Effect |
 |---|---|---|
@@ -548,7 +549,7 @@ If the windfall arrives before vaccination opens, the doses are held and adminis
 | Hold firm | Free | −8 [satisfaction](#g-satisfaction); [compliance](#g-compliance) ×0.75 |
 | Open dialogue + financial support | $1.0M | −2 [satisfaction](#g-satisfaction) |
 
-### 🦠 Super-Spreader Cluster (triggered)
+### Super-Spreader Cluster (triggered)
 About 9,000 × [severity](#g-severity) extra people are infected at once at the start of the week. [Shielding](#g-shielding) protects some of the vulnerable people among them.
 
 | Response | Cost | Effect |
@@ -557,7 +558,7 @@ About 9,000 × [severity](#g-severity) extra people are infected at once at the 
 | Localised [lockdown](#g-lockdown) of the area | $0.5M | 50% gets through; −2 [satisfaction](#g-satisfaction) |
 | Manual [contact tracing](#g-contact-tracing) only | Free | The full cluster |
 
-### ⛑️ Hospital Staff Walkout (triggered)
+### Hospital Staff Walkout (triggered)
 
 | Response | Cost | Effect |
 |---|---|---|
@@ -584,7 +585,7 @@ After each week, a report summarises it.
 | New Cases | Change from last week: red if up, green if down |
 | Deaths This Wk | [Cumulative](#g-cumulative) deaths |
 | [Hosp. Load](#g-hospital-load) | [Peak](#g-peak) beds in use / beds available |
-| [Effective R](#g-re) | "✓ Below [epidemic threshold](#g-epidemic-threshold)" or "⚠ Above 1.0 — growing" (see [Rₑ](#g-re) in [§9](#9-reading-the-centre-panel)) |
+| [Effective R](#g-re) | "✓ Below [epidemic threshold](#g-epidemic-threshold)" or "Above 1.0 — growing" (see [Rₑ](#g-re) in [§9](#9-reading-the-centre-panel)) |
 | Economy | Change in points |
 | [Satisfaction](#g-satisfaction) | Change in points |
 
@@ -664,13 +665,13 @@ The scorecard scores the same run from the point of view of each interest group,
 
 | [Lobby](#g-lobby) | [Index](#g-index) | What it measures |
 |---|---|---|
-| 💼 **Business** | [Economy Index](#g-economy-index) | Half the final economy plus half the average economy over the 12 weeks |
-| 🏘️ **General Public** | [Satisfaction](#g-satisfaction) [Index](#g-index) | Half the final [satisfaction](#g-satisfaction) plus half the 12-week average |
-| 🛡️ **Vulnerable** | Protection [Index](#g-index) | Vulnerable-group deaths, on a [log scale](#g-log-scale) (fewer is better) |
-| 🏥 **Healthcare** (5-group mode) | Capacity [Index](#g-index) | [Peak](#g-peak) [hospital load](#g-hospital-load) as a percentage of capacity, on a [log scale](#g-log-scale) |
-| 🏛️ **Treasury** (5-group mode) | Value for Money | How well Business, Public and Vulnerable did, with a bonus for spending less of the total [budget](#g-budget). Spending nothing and achieving nothing scores 0 |
-| 👷 **Trade Unions** (7-group mode) | Worker Protection | 60% working-age (general-group) deaths, on a [log scale](#g-log-scale) (fewer is better), plus 40% the share of pay lost to restrictions that financial support replaced. The whole score is then scaled by the deaths part, so replacing pay earns little if many workers died, and doing nothing scores close to 0. Points are then deducted for breaking or refusing a hospital staff walkout (−4 or −8 each time) |
-| 🎓 **Young People** (7-group mode) | Education & Freedom | 70% how lightly restrictions fell on the young over the 12 weeks (school closures count most, then [lockdown](#g-lockdown) level, travel restrictions and masks), plus 30% total deaths on a [log scale](#g-log-scale). Doing nothing scores about 70, not 100 |
+| **Business** | [Economy Index](#g-economy-index) | Half the final economy plus half the average economy over the 12 weeks |
+| **General Public** | [Satisfaction](#g-satisfaction) [Index](#g-index) | Half the final [satisfaction](#g-satisfaction) plus half the 12-week average |
+| **Vulnerable** | Protection [Index](#g-index) | Vulnerable-group deaths, on a [log scale](#g-log-scale) (fewer is better) |
+| **Healthcare** (5-group mode) | Capacity [Index](#g-index) | [Peak](#g-peak) [hospital load](#g-hospital-load) as a percentage of capacity, on a [log scale](#g-log-scale) |
+| **Treasury** (5-group mode) | Value for Money | How well Business, Public and Vulnerable did, with a bonus for spending less of the total [budget](#g-budget). Spending nothing and achieving nothing scores 0 |
+| **Trade Unions** (7-group mode) | Worker Protection | 60% working-age (general-group) deaths, on a [log scale](#g-log-scale) (fewer is better), plus 40% the share of pay lost to restrictions that financial support replaced. The whole score is then scaled by the deaths part, so replacing pay earns little if many workers died, and doing nothing scores close to 0. Points are then deducted for breaking or refusing a hospital staff walkout (−4 or −8 each time) |
+| **Young People** (7-group mode) | Education & Freedom | 70% how lightly restrictions fell on the young over the 12 weeks (school closures count most, then [lockdown](#g-lockdown) level, travel restrictions and masks), plus 30% total deaths on a [log scale](#g-log-scale). Doing nothing scores about 70, not 100 |
 
 Each card shows the [index](#g-index), its grade and the raw figure behind it.
 
@@ -793,7 +794,7 @@ The simulation is a simplified teaching model. The behaviours below are delibera
 | The [forecast](#g-forecast) was exactly right | The model has no randomness. With an unchanged plan, next week's projection is exact, and the strip says so. Higher modelling buys a longer view and a narrower range, not a more accurate next week |
 | The [forecast](#g-forecast) for later weeks was wrong | It assumes no further events and that you keep the same plan |
 | A [variant](#g-variant)'s effect disappeared the next week | A [variant](#g-variant) is a one-week surge, as the card states. Real [variants](#g-variant) usually persist; this is a simplification worth discussing |
-| Vaccinated people became [susceptible](#g-susceptible) again | Vaccine [immunity](#g-immune) wears off at the same rate as natural [immunity](#g-immune), as the lever states |
+| Vaccinated people became [susceptible](#g-susceptible) again | Vaccine [immunity](#g-immune) wears off, though more slowly than natural [immunity](#g-immune); the lever states both rates |
 | Medical staff did not help with the burnout event, and communications did not help with misinformation | Only the response chosen changes those events. Staffing and communications still help in general |
 | Hospital strikes and protests were no worse on Hard | Those two events do not scale with difficulty |
 | The Balanced reference did far better than we could | It is labelled "no [budget](#g-budget) limit": it costs about $14M in week 1. It is a benchmark, not an achievable plan |
@@ -830,7 +831,7 @@ The simulation is a simplified teaching model. The behaviours below are delibera
 | **Individual** | Solo mode. Useful as homework or preparation; the advisors panel and model notes are visible in Solo mode only |
 
 ### Assigning teams
-The **Government** is always its own team: it hears the [lobbies](#g-lobby), decides and enters each week's plan, and is scored on the government composite. Every other team is a [lobby](#g-lobby). In 3-lobby mode, use Business, General Public and Vulnerable. In 5-lobby mode, add Healthcare and Treasury. In 7-lobby mode, add Trade Unions and Young People. Give each [lobby](#g-lobby) its [index](#g-index) from the Class Scorecard ([§15](#15-screen-6--class-scorecard)), so that each knows exactly what it is arguing for. Because the government is scored on a [geometric mean](#g-geometric-mean), a Government team that gives in to one [lobby](#g-lobby) on every argument will still score badly; this tension is the core of the exercise.
+The **Government** is always its own team: it hears the [lobbies](#g-lobby), decides and enters each week's plan, and is scored on the government composite. Every other team is a [lobby](#g-lobby). In 3-lobby mode, use Business, General Public and Vulnerable. In 5-lobby mode, add Healthcare and Treasury. In 7-lobby mode, add Trade Unions and Young People. Give each [lobby](#g-lobby) its [index](#g-index) from the Class Scorecard ([§15](#15-screen-6--class-scorecard)), so that each knows exactly what it is arguing for. Each team has a briefing in [`briefings/`](briefings/README.md) giving its context: who it represents, its situation, what it is judged on and what success means to it. The briefings deliberately do not explain events, mechanics or tactics; hand them out at the start. Because the government is scored on a [geometric mean](#g-geometric-mean), a Government team that gives in to one [lobby](#g-lobby) on every argument will still score badly; this tension is the core of the exercise.
 
 ### Weekly rhythm
 A suggested pattern for each week (adjust the time to your session length):
@@ -896,7 +897,7 @@ Definitions of the terms used in this guide. Most are the plain-English definiti
 | <a id="g-capture"></a>**Capture / captured** | When a government ends up serving one interest group at the expense of others |
 | <a id="g-capture-spread"></a>**Capture spread** | The gap between the best- and worst-scoring interest groups |
 | <a id="g-clinically-vulnerable"></a>**Clinically vulnerable** | People much more likely to become seriously ill or die if infected, such as the elderly |
-| <a id="g-compartment"></a>**Compartment** | One of the groups people are sorted into: [susceptible](#g-susceptible), [exposed](#g-exposed), [infectious](#g-infectious), [recovered](#g-recovered) or dead |
+| <a id="g-compartment"></a>**Compartment** | One of the groups people are sorted into: [susceptible](#g-susceptible), [exposed](#g-exposed), [infectious](#g-infectious), [recovered](#g-recovered), [vaccinated](#g-vaccinated) or dead |
 | <a id="g-compliance"></a>**Compliance** | The share of people who actually follow your rules |
 | <a id="g-composite-score"></a>**Composite score** | One score made by combining several others |
 | <a id="g-contact-tracing"></a>**Contact tracing** | Finding the people an infected person has been near, so they can isolate |
@@ -931,7 +932,7 @@ Definitions of the terms used in this guide. Most are the plain-English definiti
 | <a id="g-peak"></a>**Peak** | The point when the most people are infected at once |
 | <a id="g-port-of-entry"></a>**Port of entry** | A place where people arrive in the city, such as an airport, station or port |
 | <a id="g-r0"></a>**R₀ (R-nought)** | How many people, on average, one infected person passes the disease to when nobody is [immune](#g-immune) and nothing is being done |
-| <a id="g-recovered"></a>**Recovered** | Had the disease (or was vaccinated) and is currently [immune](#g-immune) |
+| <a id="g-recovered"></a>**Recovered** | Had the disease and is currently [immune](#g-immune) |
 | <a id="g-reference-strategy"></a>**Reference strategy** | An example plan the game plays automatically, for comparison |
 | <a id="g-re"></a>**Rₑ (R-effective)** | How many people, on average, one infected person actually passes the disease to, allowing for your policies and for people who are already [immune](#g-immune) |
 | <a id="g-satisfaction"></a>**Satisfaction (Public Satisfaction)** | A score from 0 to 100 for how happy the public is with your handling of the crisis |
@@ -944,6 +945,7 @@ Definitions of the terms used in this guide. Most are the plain-English definiti
 | <a id="g-susceptible"></a>**Susceptible** | Could catch the disease |
 | <a id="g-transmission"></a>**Transmission** | The spread of the disease from person to person |
 | <a id="g-triggered-event"></a>**Triggered (conditional) event** | An event that fires when the game state meets a condition. |
+| <a id="g-vaccinated"></a>**Vaccinated** | Protected by a vaccine and currently [immune](#g-immune). Tracked separately from [recovered](#g-recovered), because vaccine protection wears off more slowly |
 | <a id="g-variant"></a>**Variant** | A new version of the disease, here one that spreads more easily |
 | <a id="g-waning-immunity"></a>**Waning immunity** | Protection from the disease wearing off over time |
 | <a id="g-weighting"></a>**Weighting** | The relative importance given to each part of a [composite](#g-composite-score). |

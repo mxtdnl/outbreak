@@ -27,7 +27,7 @@ If you are running a session for others, see the [Facilitator Guide](FACILITATOR
 
 ## 1. What you are doing
 
-A new disease has broken out in Meridian City, a city of 500,000 people. You are the Emergency Public Health Director, the official in charge of the city's response.
+A new disease has broken out in Virulamium, a city of 500,000 people. You are the Emergency Public Health Director, the official in charge of the city's response.
 
 The game lasts **12 weeks**. Each week you decide:
 - how to spend a fixed amount of money on **resources**, such as hospital beds, staff, testing and vaccines;
@@ -186,7 +186,7 @@ Click a button to choose a level, or flip a switch to turn a policy on or off. E
 
 ![The policy panel](images/panel-policies.png)
 
-*The policy panel, with advisors below (Solo mode).*
+*The policy panel, with the first two advisors open (Solo mode). The communications chief is the third advisor, further down.*
 
 Several policies show a figure such as "[R₀](#g-r0) ×0.65". This means the policy cuts the spread of the disease to 65% of its normal level, **if everyone complies**. With lower [compliance](#g-compliance), the effect is smaller.
 
@@ -236,19 +236,20 @@ It also raises [satisfaction](#g-satisfaction) and [compliance](#g-compliance). 
 
 ## 8. Reading the numbers and charts
 
-### The six numbers along the top
+### The seven numbers along the top
 Everyone in the city is in one of these groups:
 
-![The six population numbers](images/stats-row.png)
+![The seven population numbers](images/stats-row.png)
 
-*The six population numbers.*
+*The seven population numbers.*
 
 | Number | Plain meaning |
 |---|---|
 | **[Susceptible](#g-susceptible)** | Could catch the disease, including people whose [immunity](#g-immune) has worn off |
 | **[Exposed](#g-exposed)** | Has caught it but cannot pass it on yet (about 6 days on average) |
 | **[Infectious](#g-infectious)** | Can pass it on right now (about 8 days on average) |
-| **[Recovered](#g-recovered)** | Currently [immune](#g-immune), after having it or being vaccinated |
+| **[Recovered](#g-recovered)** | Currently [immune](#g-immune) after having the disease |
+| **[Vaccinated](#g-vaccinated)** | Currently protected by a vaccine. Vaccine protection wears off more slowly than protection from having had the disease |
 | **Deaths ([cum.](#g-cumulative))** | Total deaths so far ("[cum.](#g-cumulative)" means [cumulative](#g-cumulative), a running total) |
 | **[Hosp. Load](#g-hospital-load)** | How full the hospitals were last week, as a percentage of beds. Above 100% means more patients than beds |
 
@@ -271,7 +272,7 @@ Both scores run from 0 to 100. Green or purple is good (70+), amber is weak (40�
 - **[Epidemic curve](#g-epidemic-curve)** (the big chart): how many people are [infectious](#g-infectious) each week (red), new cases (purple) and deaths per week (grey, measured on the right-hand scale). A dashed blue line shows the [forecast](#g-forecast) if you have one. A dashed "HOSP CAP" line shows roughly how many [infectious](#g-infectious) people it would take to fill the hospitals, based on who is currently infected; the hospital bar gives the exact figure. Small icons mark the weeks when events happened. **Hover** over a week for details.
 - **Effective [Rₑ](#g-re) over time**: [Rₑ](#g-re) ("[R-effective](#g-re)") is the average number of people each infected person actually passed the disease to that week. It takes into account both your policies and the people who are already [immune](#g-immune). Below 1 (green), each case leads to less than one new case, so the outbreak is shrinking. Above 1 (red), each case leads to more than one, so it is growing.
 - **Economy & [Satisfaction](#g-satisfaction)**: both scores over time, with guide lines at 70 (good) and 40 (weak).
-- **Population [compartments](#g-compartment)**: the whole city as a stacked chart, showing what share of people are [susceptible](#g-susceptible), [recovered](#g-recovered), [exposed](#g-exposed), [infectious](#g-infectious) or dead. "[Compartment](#g-compartment)" just means one of these groups.
+- **Population [compartments](#g-compartment)**: the whole city as a stacked chart, showing what share of people are [susceptible](#g-susceptible), [vaccinated](#g-vaccinated), [recovered](#g-recovered), [exposed](#g-exposed), [infectious](#g-infectious) or dead. "[Compartment](#g-compartment)" just means one of these groups.
 
 ![The four charts](images/charts.png)
 
@@ -320,15 +321,15 @@ These only happen in weeks without a planned event, and never two weeks running.
 
 | Event | What it does | Options (cheapest last) |
 |---|---|---|
-| 🧬 **More Transmissible [Variant](#g-variant)** | A one-week surge in how easily the disease spreads. Earlier border screening, and modelling at level 3+, make it weaker | Close borders ($1.5M) · targeted containment ($0.7M) · monitor only (free) |
-| 🏥 **Healthcare Worker Burnout** | Exhausted staff mean more deaths this week. Only your response changes how bad it is | Retention bonuses ($1.2M) · redeploy reserves ($0.5M) · push through (free, and [satisfaction](#g-satisfaction) falls) |
-| 📱 **Misinformation Surge** | False information spreads, so fewer people follow the rules this week. Only your response changes how bad it is | Counter-messaging ($1.0M) · trusted local voices ($0.4M) · ignore it (free, and [satisfaction](#g-satisfaction) falls) |
-| 😮‍💨 **[Lockdown](#g-lockdown) Fatigue** | People are tired of restrictions, so [lockdown](#g-lockdown) works less well | Support package ($1.0M) · renewed messaging ($0.5M) · do nothing (free, and [satisfaction](#g-satisfaction) falls) |
-| 🤝 **International Aid Grant** (good news) | Extra money this week | $4M extra · or $3M extra plus 8,000 vaccine doses |
-| 💉 **Vaccine Supply Windfall** (good news) | Extra vaccine doses this week | Fast-track ($0.4M, 22,000 doses) · standard (free, 13,000 doses) |
-| 📢 **Anti-Restriction Protests** | [Satisfaction](#g-satisfaction) and [compliance](#g-compliance) hit | Ease restrictions (free, [lockdown](#g-lockdown) weaker) · hold firm (free, big [satisfaction](#g-satisfaction) loss) · dialogue and support ($1.0M) |
-| 🦠 **[Super-Spreader](#g-super-spreader) Cluster** | A sudden jump of about 9,000 or more infections | Mass testing ($1.2M) · local [lockdown](#g-lockdown) ($0.5M) · [contact tracing](#g-contact-tracing) only (free) |
-| ⛑️ **Hospital Staff Walkout** | Fewer working hospital beds this week | Meet demands ($1.2M) · agency and military staff ($0.5M) · refuse (free, big capacity loss). When Trade Unions score you, agency staff costs 4 of their points and refusing costs 8 |
+| **More Transmissible [Variant](#g-variant)** | A one-week surge in how easily the disease spreads. Earlier border screening, and modelling at level 3+, make it weaker | Close borders ($1.5M) · targeted containment ($0.7M) · monitor only (free) |
+| **Healthcare Worker Burnout** | Exhausted staff mean more deaths this week. Only your response changes how bad it is | Retention bonuses ($1.2M) · redeploy reserves ($0.5M) · push through (free, and [satisfaction](#g-satisfaction) falls) |
+| **Misinformation Surge** | False information spreads, so fewer people follow the rules this week. Only your response changes how bad it is | Counter-messaging ($1.0M) · trusted local voices ($0.4M) · ignore it (free, and [satisfaction](#g-satisfaction) falls) |
+| **[Lockdown](#g-lockdown) Fatigue** | People are tired of restrictions, so [lockdown](#g-lockdown) works less well | Support package ($1.0M) · renewed messaging ($0.5M) · do nothing (free, and [satisfaction](#g-satisfaction) falls) |
+| **International Aid Grant** (good news) | Extra money this week | $4M extra · or $3M extra plus 8,000 vaccine doses |
+| **Vaccine Supply Windfall** (good news) | Extra vaccine doses this week | Fast-track ($0.4M, 22,000 doses) · standard (free, 13,000 doses) |
+| **Anti-Restriction Protests** | [Satisfaction](#g-satisfaction) and [compliance](#g-compliance) hit | Ease restrictions (free, [lockdown](#g-lockdown) weaker) · hold firm (free, big [satisfaction](#g-satisfaction) loss) · dialogue and support ($1.0M) |
+| **[Super-Spreader](#g-super-spreader) Cluster** | A sudden jump of about 9,000 or more infections | Mass testing ($1.2M) · local [lockdown](#g-lockdown) ($0.5M) · [contact tracing](#g-contact-tracing) only (free) |
+| **Hospital Staff Walkout** | Fewer working hospital beds this week | Meet demands ($1.2M) · agency and military staff ($0.5M) · refuse (free, big capacity loss). When Trade Unions score you, agency staff costs 4 of their points and refusing costs 8 |
 
 The card tells you, in teal text, when an earlier investment has softened the blow.
 
@@ -365,13 +366,13 @@ Each **[lobby](#g-lobby)**, an interest group that pushes the government to serv
 
 | [Lobby](#g-lobby) | Cares about |
 |---|---|
-| 💼 Business | The economy, both at the end and on average over the 12 weeks |
-| 🏘️ General Public | [Satisfaction](#g-satisfaction), both at the end and on average |
-| 🛡️ Vulnerable | How few vulnerable people died |
-| 🏥 Healthcare | How full the hospitals got at their worst |
-| 🏛️ Treasury | Good results for the money spent. Spending little and achieving nothing scores 0 |
-| 👷 Trade Unions | How few working-age people died, how much of the pay that workers lost to restrictions you replaced with financial support, and how you treated striking hospital staff. Replacing pay counts for little if many workers died |
-| 🎓 Young People | Mostly how lightly restrictions fell on young people (closing schools costs most, then [lockdowns](#g-lockdown), travel restrictions and masks), and partly how few people died overall |
+| Business | The economy, both at the end and on average over the 12 weeks |
+| General Public | [Satisfaction](#g-satisfaction), both at the end and on average |
+| Vulnerable | How few vulnerable people died |
+| Healthcare | How full the hospitals got at their worst |
+| Treasury | Good results for the money spent. Spending little and achieving nothing scores 0 |
+| Trade Unions | How few working-age people died, how much of the pay that workers lost to restrictions you replaced with financial support, and how you treated striking hospital staff. Replacing pay counts for little if many workers died |
+| Young People | Mostly how lightly restrictions fell on young people (closing schools costs most, then [lockdowns](#g-lockdown), travel restrictions and masks), and partly how few people died overall |
 
 Your facilitator chooses whether 3, 5 or 7 groups score you. With 3, only Business, General Public and Vulnerable take part. With 5, Healthcare and Treasury join. With 7, Trade Unions and Young People join as well.
 
@@ -426,7 +427,7 @@ You can **copy**, **download** (as a spreadsheet file or a data file) or **print
 | <a id="g-port-of-entry"></a>**Port of entry** | A place where people arrive in the city, such as an airport, station or port |
 | <a id="g-r0"></a>**R₀ (R-nought)** | How many people, on average, one infected person passes the disease to when nobody is [immune](#g-immune) and nothing is being done |
 | <a id="g-re"></a>**Rₑ (R-effective)** | How many people, on average, one infected person actually passes the disease to, allowing for your policies and for people who are already [immune](#g-immune) |
-| <a id="g-recovered"></a>**Recovered** | Had the disease (or was vaccinated) and is currently [immune](#g-immune) |
+| <a id="g-recovered"></a>**Recovered** | Had the disease and is currently [immune](#g-immune) |
 | <a id="g-reference-strategy"></a>**Reference strategy** | An example plan the game plays automatically, for comparison |
 | <a id="g-satisfaction"></a>**Satisfaction (Public Satisfaction)** | A score from 0 to 100 for how happy the public is with your handling of the crisis |
 | <a id="g-scenario"></a>**Scenario** | Which disease, with which characteristics, you are facing |
@@ -437,6 +438,7 @@ You can **copy**, **download** (as a spreadsheet file or a data file) or **print
 | <a id="g-susceptible"></a>**Susceptible** | Could catch the disease |
 | <a id="g-threshold"></a>**Threshold** | A level that, once crossed, changes what happens. For R, the threshold is 1 |
 | <a id="g-transmission"></a>**Transmission** | The spread of the disease from person to person |
+| <a id="g-vaccinated"></a>**Vaccinated** | Protected by a vaccine and currently [immune](#g-immune). Tracked separately from [recovered](#g-recovered), because vaccine protection wears off more slowly |
 | <a id="g-vaccination-priority"></a>**Vaccination priority** | Which group gets vaccinated first |
 | <a id="g-variant"></a>**Variant** | A new version of the disease, here one that spreads more easily |
 | <a id="g-waning-immunity"></a>**Waning immunity** | Protection from the disease wearing off over time |
