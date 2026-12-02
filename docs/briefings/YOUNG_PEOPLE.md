@@ -4,7 +4,7 @@
 
 ## Who you represent
 
-Virulanium's children, students and young adults, and the schools, colleges and youth services that serve them.
+Virulamium's children, students and young adults, and the schools, colleges and youth services that serve them.
 
 ## Background
 

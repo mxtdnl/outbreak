@@ -4,7 +4,7 @@
 
 ## Who you represent
 
-The working people of Virulanium and their unions: shop workers, drivers, factory staff, cleaners, care workers and hospital staff. You speak for those who keep the city running, who often cannot work from home, and who lose pay when the city shuts.
+The working people of Virulamium and their unions: shop workers, drivers, factory staff, cleaners, care workers and hospital staff. You speak for those who keep the city running, who often cannot work from home, and who lose pay when the city shuts.
 
 ## Background
 

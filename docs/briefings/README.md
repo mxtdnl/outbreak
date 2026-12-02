@@ -21,4 +21,4 @@ Each briefing gives one team its context: who it speaks for, the situation it fa
 - The **Government's score combines all the lobby scores** in a way that punishes neglect: one very low score drags the whole result down, and a lobby at 0 brings the Government to 0.
 - The scorecard also reports whether the Government was **"captured"**, meaning run for the benefit of one group at the others' expense.
 
-Virulanium is fictional. For how each measure is calculated, the facilitator can refer to the [Technical Guide](../TECHNICAL_GUIDE.md), §10.
+Virulamium is fictional. For how each measure is calculated, the facilitator can refer to the [Technical Guide](../TECHNICAL_GUIDE.md), §10.

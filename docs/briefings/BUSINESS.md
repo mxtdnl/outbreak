@@ -4,11 +4,11 @@
 
 ## Who you represent
 
-The employers, shopkeepers, restaurants, manufacturers, landlords and investors of Virulanium, and through them the jobs and tax base the city depends on. You speak for the people whose income stops when the doors close.
+The employers, shopkeepers, restaurants, manufacturers, landlords and investors of Virulamium, and through them the jobs and tax base the city depends on. You speak for the people whose income stops when the doors close.
 
 ## Background
 
-Before the outbreak, Virulanium's economy is running at full strength. Many of your members work on thin margins: a few weeks of closure can be the difference between a business that survives and one that does not reopen. Lost trade is not easily won back, and confidence, once damaged, returns slowly. At the same time, an epidemic left to run is bad for business too: sick workers, frightened customers and a city in crisis do not make a functioning economy.
+Before the outbreak, Virulamium's economy is running at full strength. Many of your members work on thin margins: a few weeks of closure can be the difference between a business that survives and one that does not reopen. Lost trade is not easily won back, and confidence, once damaged, returns slowly. At the same time, an epidemic left to run is bad for business too: sick workers, frightened customers and a city in crisis do not make a functioning economy.
 
 ## How you are assessed
 
