@@ -1426,7 +1426,7 @@ const LOBBIES = [
   { key:'H', name:'Healthcare',     metric:'Capacity Index',     ico:'🏥', c:'#1abc9c', core:false,
     raw:s=>`peak load ${Math.round(s.peakUtil)}% of beds` },
   { key:'T', name:'Treasury',       metric:'Value for Money',    ico:'🏛️', c:'#f5a000', core:false,
-    raw:s=>`${fmt(s.spent)} of ${fmt(s.maxBudget)} (${Math.round(s.frac*100)}%)` + (s.interest>0 ? ` · ${fmt(s.interest)} interest` : ``)
+    raw:s=>`${fmt(s.spent)} of ${fmt(s.maxBudget)} (${Math.round(s.frac*100)}%)` + (s.interest>0 ? ` · ${fmt(s.interest)} interest` + (s.debtPenalty ? ` (−${s.debtPenalty})` : ``) : ``)
           + (s.advicePenalty ? ` · −${s.advicePenalty} for wrong advice` : ``) },
   { key:'U', name:'Trade Unions',   metric:'Worker Protection',  ico:'👷', c:'#e74c3c', tier:7,
     raw:s=>`${fmtN(s.gDeaths)} working-age deaths · ${Math.round(s.cover)}% of lost pay covered`
@@ -1456,6 +1456,13 @@ const STRIKE_PENALTY = { reserves:4, refuse:8 };
 // Treasury: points deducted for each expert report that turned out wrong (paid-for
 // advice that misled), up to a cap. Counted once the call has been checked.
 const ADVICE_PENALTY = { perWrong:2, cap:20 };
+// Treasury: points deducted for interest paid on emergency borrowing, per $1M of
+// interest (1 point per $100K, so 2 points per $1M borrowed), up to a cap. Counted
+// in the week the loan is repaid, when the interest enters totalSpent.
+const INTEREST_PENALTY = { perMillion:10, cap:20 };
+function interestPenalty(interest){ return Math.min(INTEREST_PENALTY.cap, Math.round(INTEREST_PENALTY.perMillion*interest/1e6)); }
+// Points a further `extra` of interest would add, given what has been paid so far (respects the cap).
+function extraInterestPenalty(extra){ const p = G.interestPaid||0; return interestPenalty(p+extra) - interestPenalty(p); }
 function lobbyCal(){ return LOBBY_CAL[SETUP.difficulty] || LOBBY_CAL[CAL_FALLBACK]; }
 function calIsExact(){ return !!LOBBY_CAL[SETUP.difficulty]; }
 
@@ -1503,7 +1510,8 @@ function computeLobbyScores(){
   const frac      = Math.max(0, Math.min(1, G.totalSpent/maxBudget));
   const wrongCalls    = (G.consults||[]).filter(c=>c.resolved && !c.correct).length;
   const advicePenalty = Math.min(ADVICE_PENALTY.cap, ADVICE_PENALTY.perWrong*wrongCalls);
-  const T = Math.max(0, Math.min(100, Math.round(core*(2-frac)*cal.effK)) - advicePenalty);
+  const debtPenalty   = interestPenalty(G.interestPaid||0);
+  const T = Math.max(0, Math.min(100, Math.round(core*(2-frac)*cal.effK)) - advicePenalty - debtPenalty);
 
   // Trade Unions: working-age (general-group) deaths, plus how much of the pay
   // lost to restrictions financial support replaced. The weight of each week is
@@ -1532,7 +1540,7 @@ function computeLobbyScores(){
 
   const s = { E,S,P,H,T,U,Y, finalE:G.economy, finalS:G.satisfaction, meanE, meanS,
               vDeaths, peakUtil, spent:G.totalSpent, maxBudget, frac, interest:G.interestPaid||0,
-              gDeaths, workerIdx:W, cover, strikePenalty, wrongCalls, advicePenalty, burden, freedom, tDeaths, healthY, schoolWks, meanLock };
+              gDeaths, workerIdx:W, cover, strikePenalty, wrongCalls, advicePenalty, debtPenalty, burden, freedom, tDeaths, healthY, schoolWks, meanLock };
 
   // Geometric mean across active lobbies — non-substitutable, so a government
   // cannot buy a good score by serving one group and abandoning another.
@@ -2349,7 +2357,9 @@ function setBorrow(lv){ if (G.week >= WEEKS) return; G.borrow=lv; onSlide(); }
 function renderBorrow(d){
   const last = G.week >= WEEKS;
   document.querySelectorAll('#borrow-grid .tk-btn').forEach((b,i)=>{
-    b.classList.toggle('on', i===(last?0:G.borrow||0)); b.classList.toggle('dis', last); });
+    b.classList.toggle('on', i===(last?0:G.borrow||0)); b.classList.toggle('dis', last);
+    const amt = BORROW_LEVELS[i], pts = treasuryActive() ? extraInterestPenalty(loanInterest(Math.round(amt*BORROW_RATE))) : 0;
+    b.title = amt ? `Borrow ${fmt(amt)} now; repay ${fmt(amt*BORROW_RATE)} next week`+(pts?`. Treasury −${pts} points for the interest`:'') : 'No borrowing'; });
   document.getElementById('borrow-note').textContent = last
     ? 'Not available in the final week: there is no week 13 to repay a loan from.' : '';
   const hint = document.getElementById('borrow-hint');
@@ -2429,9 +2439,14 @@ function buildReport(week, prev, res, d){
   if (G.vaxReleased>0) items.push({ico:'💉', txt:`${fmtN(G.vaxReleased)} donated doses held before vaccination opened were administered this week.`});
   if (G.week < G.sc.vaxWeek && G.vaxBank>0) items.push({ico:'📦', txt:`${fmtN(G.vaxBank)} donated doses are in storage and will be administered when vaccination opens in week ${G.sc.vaxWeek}.`});
   if (d.perm>0) items.push({ico:'🏗️', txt:`${fmtN(d.perm*250)} permanent beds commissioned (total permanent capacity ${fmtN(CAP_BASE+G.comp.permBeds)} beds). The Permanent Capacity order has been reset to 0.`});
+  // Charged in beginWeek, so this week's interest is already in G.interestPaid.
+  const repayPts = interestPenalty(G.interestPaid||0) - interestPenalty((G.interestPaid||0) - (d.interest||0));
+  const borrowPts = extraInterestPenalty(loanInterest(Math.round((d.borrow||0)*BORROW_RATE)));
   if (d.repay>0) items.push({ico:'🏦', txt:`${fmt(d.repay)} was repaid from this week's budget for last week's emergency loan, ${fmt(d.interest)} of it interest. `
-    + `The interest counts as spending, so it lowers Value for Money as wasted spending would.`});
+    + `The interest counts as spending, so it lowers Value for Money as wasted spending would`
+    + (treasuryActive() && repayPts ? `, and costs the Treasury ${repayPts} points.` : `.`)});
   if (d.borrow>0) items.push({ico:'🏦', txt:`${fmt(d.borrow)} borrowed; ${fmt(d.borrow*BORROW_RATE)} will be repaid from next week's budget`
+    + (treasuryActive() && borrowPts ? ` (the Treasury score will lose ${borrowPts} points for the interest)` : ``)
     + (d.repay>0 ? `. The debt has been rolled forward: each week it is renewed costs another ${Math.round((BORROW_RATE-1)*100)}% in interest.` : `.`)});
   if (res.economy<40) items.push({ico:'📉', txt:`Economy index critical at ${res.economy}/100. ${d.finance>0?'Financial support is cushioning the blow.':'Consider financial support to cushion restrictions.'}`});
   if (res.satisfaction<35) items.push({ico:'😤', txt:`Public satisfaction critically low at ${res.satisfaction}/100 — risk of non-compliance and unrest.`});
@@ -3079,7 +3094,7 @@ function buildDebrief(){
     ${G.totalVaccinated>0?`<strong>${fmtN(G.totalVaccinated)}</strong> people were vaccinated; <strong>${fmtN(t.V)}</strong> were still vaccine-protected at the end.`:'No one was vaccinated.'}
     ${G.r0Variant>0.005?`Variants left R₀ permanently <strong>+${G.r0Variant.toFixed(2)}</strong> higher.`:''}
     Total expenditure: <strong>${fmt(G.totalSpent)}</strong>.
-    ${debt.borrowed>0?`Borrowed <strong>${fmt(debt.borrowed)}</strong> in ${debt.weeks} week${debt.weeks>1?'s':''}; interest <strong>${fmt(debt.interest)}</strong>, included in expenditure.`:''}`;
+    ${debt.borrowed>0?`Borrowed <strong>${fmt(debt.borrowed)}</strong> in ${debt.weeks} week${debt.weeks>1?'s':''}; interest <strong>${fmt(debt.interest)}</strong>, included in expenditure${treasuryActive()&&interestPenalty(debt.interest)?`, cost the Treasury <strong>${interestPenalty(debt.interest)}</strong> points`:''}.`:''}`;
   const cs = document.getElementById('db-consult');
   cs.style.display = G.consults.length ? '' : 'none';
   cs.parentElement.classList.toggle('has-consult', G.consults.length>0);
@@ -3244,7 +3259,7 @@ function runRecord(){
            payCoveredPct:+s.cover.toFixed(1), strikePenalty:s.strikePenalty, youthBurden:+s.burden.toFixed(3), schoolClosedWeeks:s.schoolWks,
            peakHospitalUtilPct:+s.peakUtil.toFixed(1),
            totalSpent:Math.round(s.spent), budgetAvailable:Math.round(s.maxBudget),
-           consultancyFees:Math.round(G.consults.reduce((t,c)=>t+c.fee,0)), wrongAdvice:s.wrongCalls, treasuryAdvicePenalty:s.advicePenalty,
+           consultancyFees:Math.round(G.consults.reduce((t,c)=>t+c.fee,0)), wrongAdvice:s.wrongCalls, treasuryAdvicePenalty:s.advicePenalty, treasuryInterestPenalty:s.debtPenalty,
            totalBorrowed:debtTotals().borrowed, totalInterest:debtTotals().interest },
     consultancy: G.consults.map(c=>({ week:c.week, firm:firmOf(c.firm).name, question:consultQText(qOf(c.q), c.week),
       fee:c.fee, verdict:c.verdict?'yes':'no', statedConfidence:+c.conf.toFixed(2),
@@ -3684,7 +3699,8 @@ function updateProposalBar(){
   [['Test',d.test],['Comms',d.comms],['Staff',d.staff],['Beds',d.perm+d.surge],
    ['Model',d.epi],['Border',d.poe]].forEach(([k,v])=>{ html += cell(k, 'L'+v, v?'':'off'); });
   if (G.week >= G.sc.vaxWeek) html += cell('Vaccine', 'L'+d.vax+' · '+G.vaxPriority, d.vax?'hot':'off');
-  if (G.week < WEEKS) html += cell('Borrow', d.borrow ? fmt(d.borrow)+' → repay '+fmt(d.borrow*BORROW_RATE)+' next wk' : 'None', d.borrow?'hot':'off');
+  const bPts = treasuryActive() ? extraInterestPenalty(loanInterest(Math.round(d.borrow*BORROW_RATE))) : 0;
+  if (G.week < WEEKS) html += cell('Borrow', d.borrow ? fmt(d.borrow)+' → repay '+fmt(d.borrow*BORROW_RATE)+' next wk'+(bPts?' · Treasury −'+bPts:'') : 'None', d.borrow?'hot':'off');
   if (d.repay) html += cell('Repaying', fmt(d.repay)+' due', 'hot');
   html += `<span class="pb-cost ${rem<0?'over':''}">${rem<0?'OVER '+fmt(-rem):fmt(d.total)+' committed'}</span>`;
   html += '</div>';
