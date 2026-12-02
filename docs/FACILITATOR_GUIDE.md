@@ -214,7 +214,7 @@ Resources are charged **every week they are set above zero**. The exception is P
 ### Vaccination — $1.0M per level per week
 - **Locked** (greyed out) until the [scenario](#g-scenario)'s vaccine week (week 4, or week 5 for Fast & Deadly).
 - Each level immunises about **10,000 [susceptible](#g-susceptible) people per week**, so 50,000 per week at level 5.
-- Vaccinated people become [immune](#g-immune), but that [immunity](#g-immune) **wears off at the same rate as natural [immunity](#g-immune)** for the [scenario](#g-scenario). The lever's description says so. In Slow Burn (9% per week), vaccination needs to be sustained.
+- Vaccinated people become [immune](#g-immune), but that [immunity](#g-immune) **wears off more slowly than natural [immunity](#g-immune)** (about half the rate: for example 1% per week against 2% in Novel Respiratory). The lever's description states both figures for the [scenario](#g-scenario). In Slow Burn, vaccine protection still fades at 4% per week (natural 9%), so vaccination needs to be sustained.
 - **Prioritisation** (three buttons below the slider) decides who gets doses first:
 
 | Option | Who is vaccinated first | Effect |
@@ -794,7 +794,7 @@ The simulation is a simplified teaching model. The behaviours below are delibera
 | The [forecast](#g-forecast) was exactly right | The model has no randomness. With an unchanged plan, next week's projection is exact, and the strip says so. Higher modelling buys a longer view and a narrower range, not a more accurate next week |
 | The [forecast](#g-forecast) for later weeks was wrong | It assumes no further events and that you keep the same plan |
 | A [variant](#g-variant)'s effect disappeared the next week | A [variant](#g-variant) is a one-week surge, as the card states. Real [variants](#g-variant) usually persist; this is a simplification worth discussing |
-| Vaccinated people became [susceptible](#g-susceptible) again | Vaccine [immunity](#g-immune) wears off at the same rate as natural [immunity](#g-immune), as the lever states |
+| Vaccinated people became [susceptible](#g-susceptible) again | Vaccine [immunity](#g-immune) wears off, though more slowly than natural [immunity](#g-immune); the lever states both rates |
 | Medical staff did not help with the burnout event, and communications did not help with misinformation | Only the response chosen changes those events. Staffing and communications still help in general |
 | Hospital strikes and protests were no worse on Hard | Those two events do not scale with difficulty |
 | The Balanced reference did far better than we could | It is labelled "no [budget](#g-budget) limit": it costs about $14M in week 1. It is a benchmark, not an achievable plan |
