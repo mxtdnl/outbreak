@@ -1,4 +1,4 @@
-# 👷 Trade Unions — Briefing
+# Trade Unions — Briefing
 
 **Judged on: Worker Protection · Takes part with 7 groups**
 

@@ -1,4 +1,4 @@
-# 🎓 Young People — Briefing
+# Young People — Briefing
 
 **Judged on: Education & Freedom · Takes part with 7 groups**
 

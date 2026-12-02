@@ -1,4 +1,4 @@
-# 🏘️ General Public — Briefing
+# General Public — Briefing
 
 **Judged on: Satisfaction Index · Takes part with 3, 5 and 7 groups**
 
