@@ -124,6 +124,14 @@ input[type=range]:disabled { opacity:.25; cursor:not-allowed; }
 .bd-row { display:flex; justify-content:space-between; margin-bottom:4px; color:var(--text2); }
 .bd-sep { border-top:1px solid var(--bord); padding-top:6px; margin-top:2px; display:flex; justify-content:space-between; font-weight:500; color:var(--text); }
 .bd-sep.over { color:var(--red); }
+.bd-borrow { margin-top:5px; }
+.bd-borrow-title { font-size:9px; letter-spacing:1px; text-transform:uppercase; color:var(--text3); margin-bottom:4px; display:flex; justify-content:space-between; gap:6px; }
+#borrow-hint { text-transform:none; letter-spacing:0; }
+#borrow-hint.on { color:var(--amber); }
+.bd-borrow .tk-btn { padding:3px 2px; }
+.bd-borrow-note { font-size:9px; color:var(--text3); margin-top:4px; line-height:1.35; }
+.bd-borrow-note:empty { display:none; }
+.tk-btn.dis { opacity:.4; pointer-events:none; }
 .pol-item { margin-bottom:12px; }
 .pol-item:last-child { margin-bottom:0; }
 .pol-title { font-size:12px; font-weight:600; margin-bottom:5px; }
@@ -381,6 +389,8 @@ canvas { display:block; }
 [data-mode="class"] input[type=range] { height:7px; }
 [data-mode="class"] input[type=range]::-webkit-slider-thumb { width:22px; height:22px; }
 [data-mode="class"] .bd-box { font-size:16px; }
+[data-mode="class"] .bd-borrow-title, [data-mode="class"] .bd-borrow-note { font-size:12px; }
+[data-mode="class"] .bd-borrow .tk-btn { font-size:14px; padding:4px 2px; }
 [data-mode="class"] .tk-btn { font-size:16px; padding:10px 2px; }
 [data-mode="class"] .tk-cost { font-size:13px; }
 [data-mode="class"] .pol-title { font-size:18px; }
@@ -467,7 +477,7 @@ canvas { display:block; }
   [data-mode="class"] .ticker-text { font-size:18px; line-height:34px; }
   [data-mode="class"] .psec { padding:8px 13px; }
   [data-mode="class"] .psec-title { font-size:12px; margin-bottom:6px; }
-  [data-mode="class"] .res-item { margin-bottom:5px; }
+  [data-mode="class"] .res-item { margin-bottom:3px; }
   [data-mode="class"] .res-name { font-size:16px; }
   [data-mode="class"] .res-cost { font-size:15px; }
   [data-mode="class"] input[type=range] { height:5px; }
@@ -479,7 +489,15 @@ canvas { display:block; }
   [data-mode="class"] .vp-btn { font-size:12px; padding:6px 2px; }
   [data-mode="class"] .tog-info .tog-name { font-size:16px; }
   [data-mode="class"] .tog-info .tog-detail { font-size:11px; }
-  [data-mode="class"] .bd-box { font-size:14px; padding:7px 13px; }
+  [data-mode="class"] .bd-box { font-size:13px; padding:4px 13px; }
+  [data-mode="class"] .bd-row { margin-bottom:1px; }
+  /* Emergency borrowing on one line: label beside the four buttons. */
+  [data-mode="class"] .bd-borrow { display:grid; grid-template-columns:auto 1fr; column-gap:8px; align-items:center; margin-top:2px; }
+  [data-mode="class"] .bd-borrow-title { margin:0; font-size:11px; }
+  [data-mode="class"] #borrow-hint { display:none; }
+  [data-mode="class"] .bd-borrow .tier-grid { margin:0; }
+  [data-mode="class"] .bd-borrow .tk-btn { font-size:12px; padding:3px 1px; }
+  [data-mode="class"] .bd-borrow-note { grid-column:1 / -1; font-size:11px; }
   [data-mode="class"] .stat-val { font-size:32px; }
   [data-mode="class"] .econ-val { font-size:22px; }
   [data-mode="class"] .charts-bottom { flex:0 0 190px; }
@@ -613,6 +631,8 @@ canvas { display:block; }
 [data-mode="class"] .cmp-wrap { height:clamp(200px, 30vh, 330px); }
 /* The Expert Advice block (shown only when reports were bought) takes its room from the chart. */
 [data-mode="class"] .db-col.has-consult .cmp-wrap { height:clamp(160px, 24vh, 260px); }
+/* With the borrowing line as well, the chart gives up a little more. */
+[data-mode="class"] .db-col.has-consult.has-debt .cmp-wrap { height:clamp(140px, 21vh, 230px); }
 [data-mode="class"] .cmp-legend { gap:6px 16px; }
 [data-mode="class"] .db-outcomes { line-height:1.6; }
 [data-mode="class"] .rq { margin-bottom:12px; padding-bottom:12px; }
@@ -982,7 +1002,19 @@ canvas { display:block; }
         <div class="bd-row"><span>Policies</span><span id="bd-pol">–$0</span></div>
         <div class="bd-row" id="bd-evt-row" style="display:none"><span>Event response</span><span id="bd-evt">–$0</span></div>
         <div class="bd-row" id="bd-con-row" style="display:none"><span>Consultants</span><span id="bd-con">–$0</span></div>
+        <div class="bd-row" id="bd-bor-row" style="display:none"><span>Borrowed</span><span style="color:var(--green)" id="bd-bor">+$0</span></div>
+        <div class="bd-row" id="bd-rep-row" style="display:none"><span>Repayment</span><span style="color:var(--red)" id="bd-rep">–$0</span></div>
         <div class="bd-sep" id="bd-sep"><span>Remaining</span><span id="bd-rem">$10.0M</span></div>
+        <div class="bd-borrow">
+          <div class="bd-borrow-title"><span>Emergency borrowing</span><span id="borrow-hint"></span></div>
+          <div class="tier-grid g4" id="borrow-grid">
+            <div class="tk-btn on" onclick="setBorrow(0)">None</div>
+            <div class="tk-btn"    onclick="setBorrow(1)">$1M</div>
+            <div class="tk-btn"    onclick="setBorrow(2)">$2M</div>
+            <div class="tk-btn"    onclick="setBorrow(3)">$3M</div>
+          </div>
+          <div class="bd-borrow-note" id="borrow-note"></div>
+        </div>
       </div>
     </div>
 
@@ -1307,6 +1339,11 @@ const HOSP_V     = 0.22;  // hospitalisation rate, vulnerable
 const VAX_LEVEL  = 10000; // people immunised per vax level per week
 const WEEKS      = 12;
 const BASE_BUDGET= 10e6;
+// Emergency borrowing: a loan adds to this week's budget and is repaid, with
+// interest, out of next week's before anything else is spent. Not offered in
+// the last week, which has no next week to repay it from.
+const BORROW_LEVELS = [0, 1e6, 2e6, 3e6];
+const BORROW_RATE   = 1.2;    // repay 1.2× the amount borrowed (20% interest)
 // Variants raise R₀ permanently and stack, but total R₀ is capped at this
 // multiple of the scenario's (difficulty-scaled) R₀.
 const VARIANT_R0_CAP = 1.45;
@@ -1389,7 +1426,7 @@ const LOBBIES = [
   { key:'H', name:'Healthcare',     metric:'Capacity Index',     ico:'🏥', c:'#1abc9c', core:false,
     raw:s=>`peak load ${Math.round(s.peakUtil)}% of beds` },
   { key:'T', name:'Treasury',       metric:'Value for Money',    ico:'🏛️', c:'#f5a000', core:false,
-    raw:s=>`${fmt(s.spent)} of ${fmt(s.maxBudget)} (${Math.round(s.frac*100)}%)`
+    raw:s=>`${fmt(s.spent)} of ${fmt(s.maxBudget)} (${Math.round(s.frac*100)}%)` + (s.interest>0 ? ` · ${fmt(s.interest)} interest` : ``)
           + (s.advicePenalty ? ` · −${s.advicePenalty} for wrong advice` : ``) },
   { key:'U', name:'Trade Unions',   metric:'Worker Protection',  ico:'👷', c:'#e74c3c', tier:7,
     raw:s=>`${fmtN(s.gDeaths)} working-age deaths · ${Math.round(s.cover)}% of lost pay covered`
@@ -1494,7 +1531,7 @@ function computeLobbyScores(){
   const meanLock  = wk.length ? wk.reduce((a,h)=>a+((h.dec&&h.dec.lock)||0),0)/wk.length : 0;
 
   const s = { E,S,P,H,T,U,Y, finalE:G.economy, finalS:G.satisfaction, meanE, meanS,
-              vDeaths, peakUtil, spent:G.totalSpent, maxBudget, frac,
+              vDeaths, peakUtil, spent:G.totalSpent, maxBudget, frac, interest:G.interestPaid||0,
               gDeaths, workerIdx:W, cover, strikePenalty, wrongCalls, advicePenalty, burden, freedom, tDeaths, healthY, schoolWks, meanLock };
 
   // Geometric mean across active lobbies — non-substitutable, so a government
@@ -1776,6 +1813,8 @@ function newGame(seed){
     eventSchedule: buildEventSchedule(sc, df, rng),
     eventMods: baseMods(), eventCost:0, activeEvent:null,
     consults:[], consultCost:0,   // expert reports bought, and this week's fees
+    borrow:0, debtDue:0,          // this week's loan (BORROW_LEVELS index), and the repayment due this week
+    interestPaid:0,               // interest on emergency loans so far (also inside totalSpent)
     totalSpent:0,
     forecast:null,
     history:[{ week:0, S:t.S, E:t.E, I:t.I, R:t.R, V:0, D:0, vaxGiven:0, r0Variant:0,
@@ -1919,14 +1958,28 @@ function decisionCost(d){
   d.polCost = LOCK_COST[d.lock] + SHIELD_COST[d.shield] + FIN_COST[d.finance]
             + (d.masks?0.5e6:0) + (d.schools?1e6:0) + (d.travel?0.5e6:0);
   d.consultCost = G.consultCost||0;
-  d.total = d.resCost + d.polCost + G.eventCost + d.consultCost;
+  d.total = d.resCost + d.polCost + G.eventCost + d.consultCost;   // money spent this week
+  // Money raised and repaid this week. Not spending: they change what is available.
+  d.borrow = borrowThisWeek(); d.repay = G.debtDue||0; d.interest = loanInterest(d.repay);
   return d;
+}
+
+// Borrowing. The loan chosen this week (none in the last week), the interest
+// part of a repayment, and the money available to spend this week.
+function borrowThisWeek(){ return G.week < WEEKS ? BORROW_LEVELS[G.borrow||0] : 0; }
+function loanInterest(repay){ return Math.round(repay*(BORROW_RATE-1)/BORROW_RATE); }
+function availableBudget(){
+  return G.budget + (G.eventMods.bonusBudget||0) + borrowThisWeek() - (G.debtDue||0);
 }
 
 // Start-of-week bookkeeping. Returns the event to show this week, or null.
 function beginWeek(){
   G.eventMods = baseMods(); G.eventCost=0; G.activeEvent=null; G.eventChoice=null;
   G.consultCost = 0;
+  // Last week's loan is repaid first. The principal was counted when it was
+  // spent; only the interest is new spending, and Treasury sees it as such.
+  const interest = loanInterest(G.debtDue||0);
+  G.totalSpent += interest; G.interestPaid = (G.interestPaid||0) + interest;
   if (G.week >= G.sc.vaxWeek && G.vaxBank > 0){
     G.eventMods.bonusVax += G.vaxBank; G.vaxReleased = G.vaxBank; G.vaxBank = 0;
   }
@@ -1978,7 +2031,8 @@ function stepGame(d){
     dec:{ perm:d.perm, surge:d.surge, staff:d.staff, test:d.test, vax:d.vax, epi:d.epi, poe:d.poe, comms:d.comms,
           lock:d.lock, shield:d.shield, finance:d.finance,
           masks:d.masks, schools:d.schools, travel:d.travel, vaxPriority:d.vaxPriority,
-          consult:d.consultCost||0, spend:d.total },
+          consult:d.consultCost||0, spend:d.total,
+          borrow:d.borrow||0, repay:d.repay||0, interest:d.interest||0 },
     event: G.activeEvent ? { icon:EVENTS[G.activeEvent].icon, title:EVENTS[G.activeEvent].title,
                              choice:G.eventChoice?G.eventChoice.name:null,
                              unionPenalty:G.eventChoice?G.eventChoice.unionPenalty:0 } : null,
@@ -1988,6 +2042,9 @@ function stepGame(d){
   G.r0Variant = res.r0Variant;
   G.comp=res.comp; G.economy=res.economy; G.satisfaction=res.satisfaction;
   G.econX=res.economyX; G.satX=res.satisfactionX;
+  // Next week repays this week's loan. The choice resets, so a loan never repeats by accident.
+  G.debtDue = Math.round((d.borrow||0)*BORROW_RATE);
+  G.borrow = 0;
   // After the state is committed, so event questions see this week as having run.
   G.consultChecked = resolveConsults(d, res);
   return { prev, res };
@@ -2144,9 +2201,16 @@ function onSlide(){
   });
   document.getElementById('perm-built').textContent =
     G.comp.permBeds ? '· '+fmtN(G.comp.permBeds)+' built' : '';
-  const budget = G.budget + (G.eventMods.bonusBudget||0);
+  const budget = availableBudget();
   const rem = budget - d.total;
-  document.getElementById('bd-inc').textContent = '+'+fmt(budget);
+  document.getElementById('bd-inc').textContent = '+'+fmt(G.budget + (G.eventMods.bonusBudget||0));
+  const borRow = document.getElementById('bd-bor-row');
+  borRow.style.display = d.borrow>0 ? 'flex' : 'none';
+  document.getElementById('bd-bor').textContent = '+'+fmt(d.borrow);
+  const repRow = document.getElementById('bd-rep-row');
+  repRow.style.display = d.repay>0 ? 'flex' : 'none';
+  document.getElementById('bd-rep').textContent = '–'+fmt(d.repay);
+  renderBorrow(d);
   document.getElementById('bd-res').textContent = '–'+fmt(d.resCost);
   document.getElementById('bd-pol').textContent = '–'+fmt(d.polCost);
   const evtRow = document.getElementById('bd-evt-row');
@@ -2281,14 +2345,24 @@ function updateForecast(d){
 function setLock(lv){ G.lock=lv; document.querySelectorAll('#screen-command .pol-item .tier-grid.g4 .tk-btn').forEach((b,i)=>b.classList.toggle('on',i===lv)); onSlide(); }
 function setShield(lv){ G.shield=lv; const btns=document.querySelectorAll('#screen-command .pol-item')[1].querySelectorAll('.tk-btn'); btns.forEach((b,i)=>b.classList.toggle('on',i===lv)); onSlide(); }
 function setFinance(lv){ G.finance=lv; const btns=document.querySelectorAll('#screen-command .pol-item')[2].querySelectorAll('.tk-btn'); btns.forEach((b,i)=>b.classList.toggle('on',i===lv)); onSlide(); }
+function setBorrow(lv){ if (G.week >= WEEKS) return; G.borrow=lv; onSlide(); }
+function renderBorrow(d){
+  const last = G.week >= WEEKS;
+  document.querySelectorAll('#borrow-grid .tk-btn').forEach((b,i)=>{
+    b.classList.toggle('on', i===(last?0:G.borrow||0)); b.classList.toggle('dis', last); });
+  document.getElementById('borrow-note').textContent = last
+    ? 'Not available in the final week: there is no week 13 to repay a loan from.' : '';
+  const hint = document.getElementById('borrow-hint');
+  hint.textContent = last ? '' : d.borrow ? `repay ${fmt(d.borrow*BORROW_RATE)} next wk` : `repay ×${BORROW_RATE} next wk`;
+  hint.classList.toggle('on', !!d.borrow);
+}
 function setVaxPriority(p){ G.vaxPriority=p; ['elderly','balanced','workers'].forEach(k=>document.getElementById('vp-'+k).classList.toggle('on',k===p)); onSlide(); }
 
 // ══ ADVANCE WEEK ═══════════════════════════════════════════
 function advanceWeek(){
   closeConsult();
   const d = getDecisions();
-  const budget = G.budget + (G.eventMods.bonusBudget||0);
-  if (d.total > budget) return;
+  if (d.total > availableBudget()) return;
   const { prev, res } = stepGame(d);
   // Permanent capacity is a one-off purchase: the beds stay, the order does not repeat.
   document.getElementById('r-perm').value = 0;
@@ -2355,6 +2429,10 @@ function buildReport(week, prev, res, d){
   if (G.vaxReleased>0) items.push({ico:'💉', txt:`${fmtN(G.vaxReleased)} donated doses held before vaccination opened were administered this week.`});
   if (G.week < G.sc.vaxWeek && G.vaxBank>0) items.push({ico:'📦', txt:`${fmtN(G.vaxBank)} donated doses are in storage and will be administered when vaccination opens in week ${G.sc.vaxWeek}.`});
   if (d.perm>0) items.push({ico:'🏗️', txt:`${fmtN(d.perm*250)} permanent beds commissioned (total permanent capacity ${fmtN(CAP_BASE+G.comp.permBeds)} beds). The Permanent Capacity order has been reset to 0.`});
+  if (d.repay>0) items.push({ico:'🏦', txt:`${fmt(d.repay)} was repaid from this week's budget for last week's emergency loan, ${fmt(d.interest)} of it interest. `
+    + `The interest counts as spending, so it lowers Value for Money as wasted spending would.`});
+  if (d.borrow>0) items.push({ico:'🏦', txt:`${fmt(d.borrow)} borrowed; ${fmt(d.borrow*BORROW_RATE)} will be repaid from next week's budget`
+    + (d.repay>0 ? `. The debt has been rolled forward: each week it is renewed costs another ${Math.round((BORROW_RATE-1)*100)}% in interest.` : `.`)});
   if (res.economy<40) items.push({ico:'📉', txt:`Economy index critical at ${res.economy}/100. ${d.finance>0?'Financial support is cushioning the blow.':'Consider financial support to cushion restrictions.'}`});
   if (res.satisfaction<35) items.push({ico:'😤', txt:`Public satisfaction critically low at ${res.satisfaction}/100 — risk of non-compliance and unrest.`});
   items.forEach(it=>{ const div=document.createElement('div'); div.className='ev'; div.innerHTML=`<span>${it.ico}</span><span>${it.txt}</span>`; evBox.appendChild(div); });
@@ -2553,8 +2631,7 @@ function recordText(r){
   return r.checked ? `${r.right} of ${r.checked} right · claimed ${cPct(r.claimed)} on average` : (r.bought ? 'no calls checked yet' : 'no record yet');
 }
 function consultRemaining(){
-  const d = getDecisions();
-  return G.budget + (G.eventMods.bonusBudget||0) - d.total;
+  return availableBudget() - getDecisions().total;
 }
 
 function updateConsultPanel(d){
@@ -2959,6 +3036,13 @@ const REF_STRATS = {
 };
 
 // ══ DEBRIEF ════════════════════════════════════════════════
+// Emergency borrowing over the run, from the history records.
+function debtTotals(){
+  const wk = G.history.filter(h=>h.dec);
+  return { borrowed: wk.reduce((t,h)=>t+(h.dec.borrow||0),0),
+           interest: G.interestPaid||0,
+           weeks:    wk.filter(h=>h.dec.borrow>0).length };
+}
 function buildDebrief(){
   const t=totals(G.comp);
   const peakI=Math.max(...G.history.map(h=>h.I));
@@ -2983,6 +3067,7 @@ function buildDebrief(){
 
   const peakWk=G.history.findIndex(h=>h.I===peakI);
   const vDead=Math.round(G.comp.Dv), gDead=Math.round(G.comp.Dg);
+  const debt=debtTotals();
   const weakDim=deathScore<40?'health outcomes':finalEcon<40?'economic impact':finalSat<40?'public satisfaction':'no single clear weakness';
 
   document.getElementById('db-outcomes').innerHTML=
@@ -2993,10 +3078,12 @@ function buildDebrief(){
     Composite score <strong>${composite}/100</strong>. ${weakDim!=='no single clear weakness'?`The principal drag was <strong>${weakDim}</strong>.`:''}
     ${G.totalVaccinated>0?`<strong>${fmtN(G.totalVaccinated)}</strong> people were vaccinated; <strong>${fmtN(t.V)}</strong> were still vaccine-protected at the end.`:'No one was vaccinated.'}
     ${G.r0Variant>0.005?`Variants left R₀ permanently <strong>+${G.r0Variant.toFixed(2)}</strong> higher.`:''}
-    Total expenditure: <strong>${fmt(G.totalSpent)}</strong>.`;
+    Total expenditure: <strong>${fmt(G.totalSpent)}</strong>.
+    ${debt.borrowed>0?`Borrowed <strong>${fmt(debt.borrowed)}</strong> in ${debt.weeks} week${debt.weeks>1?'s':''}; interest <strong>${fmt(debt.interest)}</strong>, included in expenditure.`:''}`;
   const cs = document.getElementById('db-consult');
   cs.style.display = G.consults.length ? '' : 'none';
   cs.parentElement.classList.toggle('has-consult', G.consults.length>0);
+  cs.parentElement.classList.toggle('has-debt', debt.borrowed>0);
   document.getElementById('db-consult-body').innerHTML = consultSummary();
 
   // Comparison chart
@@ -3157,7 +3244,8 @@ function runRecord(){
            payCoveredPct:+s.cover.toFixed(1), strikePenalty:s.strikePenalty, youthBurden:+s.burden.toFixed(3), schoolClosedWeeks:s.schoolWks,
            peakHospitalUtilPct:+s.peakUtil.toFixed(1),
            totalSpent:Math.round(s.spent), budgetAvailable:Math.round(s.maxBudget),
-           consultancyFees:Math.round(G.consults.reduce((t,c)=>t+c.fee,0)), wrongAdvice:s.wrongCalls, treasuryAdvicePenalty:s.advicePenalty },
+           consultancyFees:Math.round(G.consults.reduce((t,c)=>t+c.fee,0)), wrongAdvice:s.wrongCalls, treasuryAdvicePenalty:s.advicePenalty,
+           totalBorrowed:debtTotals().borrowed, totalInterest:debtTotals().interest },
     consultancy: G.consults.map(c=>({ week:c.week, firm:firmOf(c.firm).name, question:consultQText(qOf(c.q), c.week),
       fee:c.fee, verdict:c.verdict?'yes':'no', statedConfidence:+c.conf.toFixed(2),
       estimate:c.est!=null?+c.est.toFixed(3):null, truth:c.truth?'yes':'no',
@@ -3203,7 +3291,7 @@ function exportCSV(){
   Object.entries(r.raw).forEach(([k,v])=>lines.push([k,v].map(esc).join(',')));
   lines.push('');
   lines.push('WEEK BY WEEK');
-  const dk = ['lock','shield','finance','masks','schools','travel','perm','surge','staff','test','vax','vaxPriority','epi','poe','comms','consult','spend'];
+  const dk = ['lock','shield','finance','masks','schools','travel','perm','surge','staff','test','vax','vaxPriority','epi','poe','comms','consult','spend','borrow','repay','interest'];
   lines.push(['week','event','eventChoice',...dk,'economy','satisfaction','newCases','newDeaths','cumulativeDeaths','infectious','recovered','vaccinated','newlyVaccinated','variantR0','Reff','hospitalUtilPct'].join(','));
   r.weeks_detail.forEach(w=>lines.push([w.week,w.event,w.eventChoice,...dk.map(k=>(w.decisions||{})[k]),
     w.economy,w.satisfaction,w.newCases,w.newDeaths,w.cumulativeDeaths,w.infectious,w.recovered,w.vaccinated,w.newlyVaccinated,w.variantR0,w.Reff,w.hospitalUtilPct].map(esc).join(',')));
@@ -3584,8 +3672,7 @@ function updateProposalBar(){
   const bar = document.getElementById('proposal-bar');
   if (!DEBATEVIEW || !G){ bar.classList.remove('on'); return; }
   const d = getDecisions();
-  const budget = G.budget + (G.eventMods.bonusBudget||0);
-  const rem = budget - d.total;
+  const rem = availableBudget() - d.total;
   const cell = (k,v,cls)=>`<div class="pb-item"><span class="pb-k">${k}</span><span class="pb-v ${cls||''}">${v}</span></div>`;
   const onoff = (b,label)=>cell(label, b?'ON':'off', b?'hot':'off');
   let html = '<div class="pb-row">';
@@ -3597,6 +3684,8 @@ function updateProposalBar(){
   [['Test',d.test],['Comms',d.comms],['Staff',d.staff],['Beds',d.perm+d.surge],
    ['Model',d.epi],['Border',d.poe]].forEach(([k,v])=>{ html += cell(k, 'L'+v, v?'':'off'); });
   if (G.week >= G.sc.vaxWeek) html += cell('Vaccine', 'L'+d.vax+' · '+G.vaxPriority, d.vax?'hot':'off');
+  if (G.week < WEEKS) html += cell('Borrow', d.borrow ? fmt(d.borrow)+' → repay '+fmt(d.borrow*BORROW_RATE)+' next wk' : 'None', d.borrow?'hot':'off');
+  if (d.repay) html += cell('Repaying', fmt(d.repay)+' due', 'hot');
   html += `<span class="pb-cost ${rem<0?'over':''}">${rem<0?'OVER '+fmt(-rem):fmt(d.total)+' committed'}</span>`;
   html += '</div>';
   const advice = (G.consults||[]).filter(c=>c.week===G.week);
@@ -3742,6 +3831,9 @@ function restoreState(){
     G = snap.G;
     G.rng = makeRng(G.seedStr); G.forecast = null;
     if (!G.consults){ G.consults = []; G.consultCost = 0; }
+    if (G.borrow == null) G.borrow = 0;      // saved before emergency borrowing existed
+    if (G.debtDue == null) G.debtDue = 0;
+    if (G.interestPaid == null) G.interestPaid = 0;
     // Rebuild the command screen exactly as the controls stood.
     SLIDERS.forEach((id,i)=>{ document.getElementById(id).value = (snap.sliders||[])[i]||0; });
     TOGGLES.forEach((id,i)=>{ document.getElementById(id).checked = !!(snap.toggles||[])[i]; });
