@@ -27,10 +27,10 @@ This document specifies the simulation engine, every mechanic and constant, the 
 
 ## 1. Architecture
 
-- **One file**: `index.html`, containing the [CSS](#g-html) (lines 11–667), the markup for all screens (669–1075) and the script (1077–3153). It has no dependencies, build step or server. The only external resource is Google Fonts, which have system fallbacks.
-- **Screens** are `div.screen`s. Exactly one has `.active` at a time (`showScreen`, line 3088): `screen-briefing`, `screen-command`, `screen-event`, `screen-report`, `screen-debrief`, `screen-scorecard`, and in Classroom mode the optional `screen-teamdebrief`.
+- **One file**: `index.html`, containing the [CSS](#g-html), then the markup for all screens, then one script. It has no dependencies, build step or server. The only external resource is Google Fonts, which have system fallbacks.
+- **Screens** are `div.screen`s. Exactly one has `.active` at a time (`showScreen`): `screen-briefing`, `screen-command`, `screen-event`, `screen-report`, `screen-debrief`, `screen-scorecard`, and in Classroom mode the optional `screen-teamdebrief`.
 - **[Global state](#g-global-state)**: `G` (the current game, built by `init()`), `SETUP` (scenario, difficulty and [lobby](#g-lobby) count chosen on the briefing), plus the display flags `CLASSMODE`, `DEBATEVIEW` and `SHOWSCORES`.
-- **Pure core**: `computeStep(comp, econ, sat, week, d, sc, mods)` (line 1552) has no [side effects](#g-side-effect) and does not touch the [DOM](#g-dom). Gameplay (`advanceWeek`), forecasting (`updateForecast`) and the [reference strategies](#g-reference-strategy) (`runStrategy`) all call it, so all three use exactly the same dynamics.
+- **Pure core**: `computeStep(comp, econ, sat, week, d, sc, mods)` has no [side effects](#g-side-effect) and does not touch the [DOM](#g-dom). Gameplay (`advanceWeek`), forecasting (`updateForecast`) and the [reference strategies](#g-reference-strategy) (`runStrategy`) all call it, so all three use exactly the same dynamics.
 - **Pure game loop**: `newGame`, `beginWeek`, `pickEvent`, `openEvent`, `applyEventOption`, `decisionCost` and `stepGame` hold every state change of a played week without touching the [DOM](#g-dom). The page's handlers (`init`, `enterWeek`, `showEventModal`, `chooseEventOption`, `advanceWeek`, `getDecisions`) wrap them, and `tools/calibrate.js` calls them directly, so the [calibration](#g-calibration) harness plays exactly the game the page plays.
 - **The [DOM](#g-dom) holds the decision state**: slider and toggle values are read back from the [DOM](#g-dom) by `getDecisions()` every time they are needed. Tiered policies and vaccine priority are kept in `G` (`G.lock`, `G.shield`, `G.finance`, `G.vaxPriority`). Neither is reset between weeks, so the plan persists.
 - **Persistence**: `saveState()` writes a snapshot to `localStorage['outbreak-state']` on every screen change, lever change and setup change (and on `pagehide`): `SETUP`, the [seed](#g-seed), the active screen, `G` (minus `rng` and `forecast`, which are rebuilt), slider and toggle values, debate/scores view, and the Team Debrief stage timer and focus. `G.lastReport` and `G.eventPanel` let the week report and event panel be rebuilt. `restoreState()` runs once at load, before any write is allowed, and discards a snapshot it cannot rebuild. Display mode (`outbreak-mode`), debrief mode (`outbreak-debrief`) and Team Debrief notes (`outbreak-td4:*`) keep their own keys. `resetAll()` (the ↺ RESET button) removes every `outbreak*` key and reloads.
@@ -61,7 +61,7 @@ This document specifies the simulation engine, every mechanic and constant, the 
 
 ## 2. Constants and parameter tables
 
-### Global (lines 1081–1091)
+### Global (`CONSTANTS` section)
 
 | Constant | Value | Meaning |
 |---|---|---|
@@ -74,6 +74,10 @@ This document specifies the simulation engine, every mechanic and constant, the 
 | `HOSP_G` / `HOSP_V` | 0.05 / 0.22 | Fraction of currently [infectious](#g-infectious) people needing a bed |
 | `VAX_LEVEL` | 10,000 | Doses per vaccination level per week |
 | `WEEKS` | 12 | Game length |
+| `VARIANT_R0_CAP` | 1.45 | Total [R₀](#g-r0) including [variants](#g-variant) is capped at 1.45 × the scenario's (difficulty-scaled) [R₀](#g-r0) |
+| `MIT_PER_LEVEL`, `MIT_MAX` | 0.12, 0.60 | Share of the burnout spike / misinformation loss absorbed per level of last week's Medical Staff / Public Communications, and its maximum |
+| `FC_ERR_BASE`, `FC_ERR_W` | 0.30; r0 0.5, comply 0.5, ifr 1.0 | Forecast input error: relative SD = 0.30 / level × weight (§6) |
+| `FC_ENSEMBLE` | 9 | Projections whose range forms the forecast band (§6) |
 | `BASE_BUDGET` | $10M | Weekly budget before the difficulty [multiplier](#g-multiplier) |
 
 ### Resource unit costs (`RES_COST`, per level per week)
@@ -109,12 +113,12 @@ Toggles (hard-coded in `getDecisions` and `computeStep`):
 
 ### Scenarios (`SCENARIOS`)
 
-| Key | [R0](#g-r0) | ifrG | ifrV | waning (/wk) | vaxWeek | seed0 | extraVariant |
-|---|---|---|---|---|---|---|---|
-| `baseline` | 3.4 | 0.006 | 0.080 | 0.020 | 4 | 200 | — |
-| `fast` | 4.5 | 0.012 | 0.140 | 0.012 | 5 | 280 | — |
-| `slow` | 2.6 | 0.004 | 0.050 | 0.090 | 4 | 180 | — |
-| `storm` | 3.2 | 0.007 | 0.090 | 0.030 | 4 | 200 | true |
+| Key | [R0](#g-r0) | ifrG | ifrV | waning (/wk) | vaxWaning (/wk) | vaxWeek | seed0 | extraVariant |
+|---|---|---|---|---|---|---|---|---|
+| `baseline` | 3.4 | 0.006 | 0.080 | 0.020 | 0.010 | 4 | 200 | — |
+| `fast` | 4.5 | 0.012 | 0.140 | 0.012 | 0.006 | 5 | 280 | — |
+| `slow` | 2.6 | 0.004 | 0.050 | 0.090 | 0.040 | 4 | 180 | — |
+| `storm` | 3.2 | 0.007 | 0.090 | 0.030 | 0.015 | 4 | 200 | true |
 
 ### Difficulties (`DIFFICULTIES`)
 
@@ -131,12 +135,13 @@ Toggles (hard-coded in `getDecisions` and `computeStep`):
 ## 3. State model
 
 ### Compartments (`G.comp`)
-A two-group [SEIRD-S](#g-seir) model with the [cumulative](#g-cumulative) permanent bed count:
+A two-group [SEIRD-S](#g-seir) model with a vaccinated [compartment](#g-compartment), the [cumulative](#g-cumulative) permanent bed count and the established [variants](#g-variant):
 
 ```
-{ Sg, Eg, Ig, Rg, Dg,   // general group
-  Sv, Ev, Iv, Rv, Dv,   // vulnerable group
-  permBeds }            // cumulative permanent beds bought
+{ Sg, Eg, Ig, Rg, Vg, Dg,   // general group (V = vaccine-immune)
+  Sv, Ev, Iv, Rv, Vv, Dv,   // vulnerable group
+  permBeds,                 // cumulative permanent beds bought
+  variants }                // [{ start, delta, ramp, final }], one per variant that has arrived
 ```
 
 These are **continuous** values (floats). Displays round them.
@@ -144,13 +149,14 @@ These are **continuous** values (floats). Displays round them.
 ### Initial conditions (`freshComp`)
 - Vulnerable = round(500,000 × 0.18) = 90,000; general = 410,000.
 - Initial [infectious](#g-infectious) = `seed0`, of which round(10%) are vulnerable. For example, the baseline has Ig = 180 and Iv = 20.
-- E = R = D = 0, `permBeds` = 0.
+- E = R = V = D = 0, `permBeds` = 0, [`variants`](#g-variant) = [].
 
 ### Game object (`G`, built in `init`)
 
 | Field | Initial | Meaning |
 |---|---|---|
-| `sc`, `df`, `rng` | — | Scenario parameters ([R0](#g-r0) already scaled), difficulty, [seeded](#g-seed) [RNG](#g-rng) |
+| `sc`, `df`, `rng`, `seedStr` | — | Scenario parameters ([R0](#g-r0) already scaled), difficulty, [seeded](#g-seed) [RNG](#g-rng) for the event schedule, and the [seed](#g-seed) string the forecast and consultants derive their own generators from |
+| `startedAt` | `Date.now()` | Distinguishes replays of the same [seed](#g-seed) (Team Debrief storage) |
 | `week` | 1 | The week about to be played |
 | `economy`, `satisfaction` | 100, 100 | [Indices](#g-index) from 0 to 100, rounded to integers, used for every display and score |
 | `econX`, `satX` | 100, 100 | The same [indices](#g-index) [unrounded](#g-unrounded-value). These are what is carried into the next step, so changes smaller than half a point accumulate |
@@ -162,23 +168,26 @@ These are **continuous** values (floats). Displays round them.
 | `lastEpi` | 0 | Modelling level funded in the previous week |
 | `lockStreak` | 0 | Consecutive completed weeks with lock ≥ 2 |
 | `lastCondWeek` | −3 | Week of the last [triggered event](#g-triggered-event) (for the [cooldown](#g-cooldown)) |
+| `r0Variant` | 0 | Lasting [R₀](#g-r0) increase from [variants](#g-variant) in the week just run (after the cap) |
+| `totalVaccinated` | 0 | People vaccinated so far |
 | `eventSchedule` | from `buildEventSchedule` | `{ week: eventId }` |
-| `eventMods`, `eventCost`, `activeEvent` | `baseMods()`, 0, null | This week's event effects |
+| `eventMods`, `eventCost`, `activeEvent`, `eventChoice` | `baseMods()`, 0, null, null | This week's event effects and the response chosen |
 | `consults`, `consultCost` | [], 0 | Every consultant's report bought (§6), and this week's fees |
 | `consultChecked` | — | Reports checked in the week just run (for the weekly report) |
 | `totalSpent` | 0 | Sum of weekly `d.total` |
 | `forecast` | null | Array of projected points, or null |
 | `history` | `[week 0 record]` | One record per completed week |
+| `lastReport`, `eventPanel` | — | Kept so the week report and event panel can be rebuilt after a reload |
 
 ### History record
-One record is pushed per week in `advanceWeek` (week 0 is a synthetic baseline):
+One record is pushed per week by `stepGame` (week 0 is a synthetic baseline):
 
 ```
-{ week, S, E, I, R, D, newCases, newDeaths, hospLoad, hospCap, Reff, Rpolicy,
-  economy, satisfaction, compliance,
+{ week, S, E, I, R, V, D, newCases, newDeaths, vaxGiven, r0Variant,
+  hospLoad, hospCap, Reff, Rpolicy, economy, satisfaction, compliance,
   dec: { perm, surge, staff, test, vax, epi, poe, comms, lock, shield, finance,
          masks, schools, travel, vaxPriority, consult, spend },
-  event: { icon, title } | null }
+  event: { icon, title, choice, unionPenalty } | null }
 ```
 
 The week-0 record sets `newCases = seed0`, `hospLoad = round(I × 0.1)`, `Reff = R0`, and `dec = null`. Because almost everyone is [susceptible](#g-susceptible) at the start, [R0](#g-r0) is also the correct immunity-adjusted value for week 0.
@@ -214,8 +223,13 @@ pf ×= (1 − 0.11·cf)   if schools
 pf ×= 0.94            if travel
 pf ×= (1 − 0.055·test)
 pf ×= (1 − 0.01·poe)
-Reff = max(0.05, (R0 + mods.r0Delta) · pf)
+variants  = comp.variants, plus mods.newVariant (with start = week) if a variant arrives this week
+r0Variant = min(sc.R0 · VARIANT_R0_CAP, sc.R0 + Σ delta·final·min(1, (week − start + 1)/ramp)) − sc.R0
+R0now     = (sc.R0 + r0Variant + mods.r0Delta) · mods.r0Mult
+Reff      = max(0.05, R0now · pf)
 ```
+
+Each [variant](#g-variant) phases in linearly over `ramp` weeks to `final` × its `delta` and then stays: the list travels in `comp`, so the forecast and later weeks inherit it. `mods.r0Delta` is unused by the current events. `mods.r0Mult` is 1 in play; the forecast uses it to apply its [R₀](#g-r0) error (§6).
 
 Testing, travel restrictions and [POE](#g-port-of-entry) do not depend on [compliance](#g-compliance). Inside the step, this policy-adjusted [`Reff`](#g-re) drives [transmission](#g-transmission) (§4.5). It is returned as [`Rpolicy`](#g-rpolicy). The [`Reff`](#g-re) the step **returns** and the interface shows also allows for immunity (§4.5, *[susceptible share](#g-susceptible-share)*). Both are rounded to 2 decimal places for output.
 
@@ -246,7 +260,7 @@ S → E by those amounts
 For each [sub-step](#g-sub-step):
 
 ```
-N      = Sg+Eg+Ig+Rg + Sv+Ev+Iv+Rv                 (living population)
+N      = Sg+Eg+Ig+Rg+Vg + Sv+Ev+Iv+Rv+Vv           (living population)
 share += (Sg + Sv·(1 − shieldEff)) / N / 7          (susceptible share, averaged over the week)
 λ      = Reff · γ · (Ig + Iv) / N · dt               (force of infection per sub-step)
 newE_g = min(Sg, λ·Sg)
@@ -282,20 +296,21 @@ doses = week ≥ sc.vaxWeek ? vax·10,000 + mods.bonusVax : 0
 elderly : V first (up to Sv), the rest to G
 workers : G first (up to Sg), the rest to V
 balanced: split in proportion to Sg : Sv
-S → R
+S → V
 ```
 
-Unused doses (when the [susceptible](#g-susceptible) pool is exhausted) are lost. Vaccinated people join **R**, so they wane with the scenario's waning rate; the interface says so on the vaccination lever and in the model notes.
+Unused doses (when the [susceptible](#g-susceptible) pool is exhausted) are lost. Vaccinated people are held in **V**, separate from R, so they can wane at the slower `sc.vaxWaning` (§4.7); the vaccination lever and the model notes state both rates.
 
 Event doses (`bonusVax`) arriving before `vaxWeek` are not given out early. `advanceWeek` adds them to `G.vaxBank`, and in the first week with `week ≥ vaxWeek`, `enterWeek` moves the [bank](#g-bank) into that week's `eventMods.bonusVax`. The event card and the weekly report say when doses are being held and when they are released.
 
 ### 4.7 Waning (once, after vaccination)
 
 ```
-R_x → S_x at rate sc.waning (fraction per week)
+R_x → S_x at rate sc.waning      (natural immunity, fraction per week)
+V_x → S_x at rate sc.vaxWaning   (vaccine immunity; falls back to sc.waning if unset)
 ```
 
-All [compartments](#g-compartment) are then [clamped](#g-clamp) to ≥ 0. `permBeds ← comp.permBeds + 250·perm`.
+All [compartments](#g-compartment) are then [clamped](#g-clamp) to ≥ 0. `permBeds ← comp.permBeds + 250·perm`, and [`variants`](#g-variant) is carried forward.
 
 ### 4.8 Economy
 
@@ -326,7 +341,7 @@ Across 4,000 random 12-week policies (4 scenarios × Standard/Hard × 500), chan
 
 ```
 { comp, economy, satisfaction (rounded), economyX, satisfactionX (unrounded), compliance: cf,
-  S, E, I, R, D, newCases, newDeaths, hospLoad, hospCap: cap, capMet,
+  S, E, I, R, V, D, newCases, newDeaths, vaxGiven, r0Variant, R0now, hospLoad, hospCap: cap, capMet,
   Reff (immunity-adjusted, 2 dp), Rpolicy (policy-only, 2 dp), ifrEff: newDeaths / newCases }
 ```
 
@@ -334,7 +349,7 @@ Across 4,000 random 12-week policies (4 scenarios × Standard/Hard × 500), chan
 
 ## 5. Decisions and costing
 
-`getDecisions()` (line 1756) reads:
+`getDecisions()` reads:
 - the sliders `r-perm … r-comms` (integers 0–5); `vax` is forced to 0 if `G.week < sc.vaxWeek`;
 - the toggles `p-masks`, `p-schools`, `p-travel`;
 - `G.lock`, `G.shield`, `G.finance`, `G.vaxPriority`.
@@ -358,7 +373,7 @@ Available budget = `G.budget + G.eventMods.bonusBudget`. After a week runs, the 
 
 ## 6. Forecasting engine and expert consultants
 
-`updateForecast(d)` (line 1816).
+`updateForecast(d)`.
 
 ### Gating
 - `funded = G.lastEpi` (the level committed in the previous completed week). `pending = d.epi` (the live slider).
@@ -368,38 +383,45 @@ Available budget = `G.budget + G.eventMods.bonusBudget`. After a week runs, the 
 ### Projection
 
 ```
-horizon = min(6, 2 + funded)          → 3, 4, 5, 6, 6
-unc     = 0.30 / funded               → 0.30, 0.15, 0.10, 0.075, 0.06
-for k = 1..horizon:
-    r = k = 1 ? computeStep(comp, econ, sat, G.week, d,            G.sc, G.eventMods)
-              : computeStep(comp, econ, sat, G.week−1+k, d with perm=0, G.sc, baseMods())
-    econ, sat ← r.economyX, r.satisfactionX
-    band_I  = r.I · unc · k
-    band_ix = min(35, |proj − current|·unc·k + 4·unc·k)     (economy, satisfaction)
+horizon = min(6, 2 + funded)                        → 3, 4, 5, 6, 6
+unc     = FC_ERR_BASE / funded                      → 0.30, 0.15, 0.10, 0.075, 0.06
+frng    = makeRng(seedStr + '|forecast|' + week + '|' + funded)
+z()     = clamp((frng()+frng()+frng() − 1.5)·2, −2.5, 2.5)          ≈ N(0,1)
+err()   = { r0: 0.5·unc·z(), comply: 0.5·unc·z(), ifr: 1.0·unc·z() }
+est     = err()                                      the modellers' error this week
+members = [est] + 8 × (est + err())                  FC_ENSEMBLE = 9
+fac(x)  = max(0.3, 1 + x)
+
+each member e is projected with  ifrG, ifrV × fac(e.ifr),  mods.r0Mult × fac(e.r0),  mods.complyMult × fac(e.comply):
+  for k = 1..horizon:
+    r = k = 1 ? computeStep(comp, econ, sat, G.week, d,            sc_e, perturb(G.eventMods))
+              : computeStep(comp, econ, sat, G.week−1+k, d with perm=0, sc_e, perturb(baseMods()))
+central = member 0 (est);  lo, hi = min, max over the 9 members, per week and per quantity
 ```
 
-Point 0 is the current state with zero width. The first projected week is the week being planned, so it uses this week's event [modifiers](#g-modifier) (the response already chosen). Later weeks assume no events, keep every other decision fixed, and do not repeat a one-off permanent-bed order.
+Point 0 is the current state with zero width. The first projected week is the week being planned, so it carries this week's event [modifiers](#g-modifier) (the response already chosen). Later weeks assume no new events, keep every other decision fixed and do not repeat a one-off permanent-bed order; established [variants](#g-variant) persist through `comp.variants`.
 
 ### Properties
-- The projection is **[deterministic](#g-deterministic)** and uses the same function as gameplay. If the plan is not changed, the next-week projection (k = 1) equals the actual outcome exactly, including weeks with events, because this week's event response is already known. This was checked by playing a full game in a [headless](#g-headless) browser, with and without events.
-- Weeks beyond the first assume no further events, so projections further ahead are uncertain only because events may occur and the player may change the plan.
-- The band is a **[heuristic](#g-heuristic)** width that grows with distance ahead. It is presented as "indicative", not as a statistical interval. The strip says the next-week figure is exact if no event fires and the plan is unchanged. Higher modelling levels buy a longer [horizon](#g-horizon) and a narrower band; they do not change the central projection.
+- The projection uses the same `computeStep` as gameplay, but with the modellers' **estimates** of [R₀](#g-r0), [compliance](#g-compliance) and fatality, which are off by `est`. The central line is therefore **not** exact, even for next week with an unchanged plan. The error shrinks as `1/level`.
+- The error is drawn from its own [RNG](#g-rng), [seeded](#g-seed) by [seed](#g-seed), week and funded level, so it is fixed for the week and does not flicker as sliders move, and it never consumes `G.rng`.
+- The band is the range of the nine members. Relative to the central estimate, the true path and each member are offset by an independent draw of the same error, so the truth lies inside the range about (n − 1)/(n + 1) = 80% of the time. The strip labels figures "estimated" and states the error and the ≈80% band.
+- Further ahead, projections also differ from outcomes because events occur and the player changes the plan.
 - `d.vax` is 0 before `vaxWeek`, so vaccination does not enter a projection made before vaccines unlock. [Banked](#g-bank) doses enter the first projected week once they are released.
 - Outputs: `G.forecast[]` with `{week, I, lo, hi, economy, econLo, econHi, satisfaction, satLo, satHi, cumD, newDeaths, hospPct}`. These feed the strip, the hospital bar's "next wk" figure, the dashed lines and bands on the [epidemic curve](#g-epidemic-curve) and the economy/satisfaction chart.
 
 ### Side effect: variant forewarning
-`EVENTS.variant.build` checks `G.lastEpi ≥ 3` (§7.3).
+`EVENTS.variant.build` checks `G.lastEpi ≥ 3` and, if so, reduces the [variant](#g-variant)'s lasting [R₀](#g-r0) rise (§7.4).
 
 ### Expert consultants
 The consultants are a second paid information source, separate from the forecast. They live in two code sections: **CONSULTANCY (pure)**, which sits inside the block `tools/calibrate.js` loads, and **CONSULTANTS (panel + dialog)**, which is page-only. They change nothing in `computeStep`. Their only effects on a game are the fee, which enters `d.total` through `decisionCost`, and the player's response to the advice.
 
-**Firms (`FIRMS`).** `fee`, `sd` (the true relative error of plan-question estimates), `claimSd` (the error the firm believes it has, used for its stated confidence), `eventAcc` (the probability an event-question verdict is right) and `claimAcc` (the range its stated event confidence is drawn from).
+**Firms (`FIRMS`).** `fee`; `sd`, the true relative error of plan-question estimates; `blunder`, the probability of misreading a plan question outright; `claimSd` and `claimBlunder`, the error and blunder rate the firm believes it has, used for its stated confidence; `eventAcc`, the probability an event-question verdict is right; and `claimAcc`, the range its stated event confidence is drawn from.
 
-| Key | Name | Fee | `sd` | `claimSd` | `eventAcc` | `claimAcc` |
-|---|---|---|---|---|---|---|
-| `varrow` | Varrow & Teal | $0.8M | 0.06 | 0.06 | 0.88 | 0.84–0.92 |
-| `kestrand` | Kestrand Analytics | $0.4M | 0.14 | 0.14 | 0.72 | 0.66–0.78 |
-| `quickline` | Quickline Strategy | $0.15M | 0.35 | 0.07 | 0.58 | 0.88–0.96 |
+| Key | Name | Fee | `sd` | `blunder` | `claimSd` | `claimBlunder` | `eventAcc` | `claimAcc` |
+|---|---|---|---|---|---|---|---|---|
+| `varrow` | Varrow & Teal | $0.8M | 0.10 | 0.04 | 0.10 | 0.04 | 0.82 | 0.78–0.86 |
+| `kestrand` | Kestrand Analytics | $0.4M | 0.20 | 0.08 | 0.20 | 0.08 | 0.67 | 0.61–0.73 |
+| `quickline` | Quickline Strategy | $0.15M | 0.45 | 0.12 | 0.07 | 0 | 0.55 | 0.88–0.96 |
 
 **Questions (`CONSULT_QS`).** Two `plan` questions (`reff`: [Rₑ](#g-re) < 1 this week; `overflow`: peak bed demand / capacity > 1 this week) and three `event` questions ([`variant`](#g-variant); `shock` = `fatigue`, `misinfo` or `erosion`; `help` = `aid` or `vaxboost`) over the window `consultWindow(week)` = [week + 1, min(12, week + 3)]. Event questions are unavailable in week 12. They concern [scheduled event](#g-scheduled-event) types only, so the answer is fixed when the game is created.
 
@@ -409,8 +431,11 @@ The consultants are a second paid information source, separate from the forecast
 plan:   r       = computeStep(G.comp, G.econX, G.satX, G.week, d, G.sc, G.eventMods)
         truth   = yes(value(r))                     value: r.Reff, or r.hospLoad / r.hospCap
         est     = value(r) · exp(sd · z)             z ≈ N(0,1), clamped to ±2.5 (as the forecast)
+        if u₃ < blunder:                             a blunder: a plausible estimate on the wrong side of 1
+            est = exp(−sign(ln value(r)) · (0.04 + 0.22·u₂))
         verdict = yes(est)
-        conf    = clamp(Φ(|ln est| / claimSd), 0.51, 0.98)
+        p       = Φ(|ln est| / claimSd)
+        conf    = clamp((1 − claimBlunder)·p + claimBlunder·(1 − p), 0.51, 0.98)
         plan    = planSig(d)                         the reviewed plan's decisions
 event:  eventWeek = first week in the window whose scheduled event is of the question's types
         truth   = eventWeek ≠ null
@@ -418,19 +443,21 @@ event:  eventWeek = first week in the window whose scheduled event is of the que
         conf    = claimAcc[0] + (claimAcc[1] − claimAcc[0]) · u₂
 ```
 
-When `claimSd = sd` the stated plan confidence is the posterior probability of the verdict under a flat prior on ln(value), so Varrow & Teal and Kestrand are [calibrated](#g-calibration) and Quickline is overconfident. Because this week's event response is already in `G.eventMods`, the plan truth is exact. A check over 1,500 random-plan games (all firms, all questions, every week) gave:
+Without blunders, `p` is the posterior probability of the verdict under a flat prior on ln(value); folding in the believed blunder rate keeps Varrow & Teal and Kestrand close to [calibrated](#g-calibration), while Quickline, which believes it is precise and never blunders, is overconfident. Because this week's event response is already in `G.eventMods`, the plan truth is exact. `node tools/consult_check.js` (1,500 random-plan games, every firm asked every question every week, fixed [seed](#g-seed)) gives:
 
 | Firm | Plan: right / stated | Plan, \|ln truth\| < 0.25: right | Event: right / stated |
 |---|---|---|---|
-| Varrow & Teal | 98.9% / 97.0% | 90.7% | 87.9% / 88.0% |
-| Kestrand Analytics | 97.5% / 95.8% | 79.3% | 72.2% / 72.0% |
-| Quickline Strategy | 93.1% / 96.7% | 64.4% | 58.1% / 92.0% |
+| Varrow & Teal | 94.3% / 94.1% | 81.0% | 81.8% / 82.0% |
+| Kestrand Analytics | 88.8% / 87.4% | 67.3% | 67.0% / 67.0% |
+| Quickline Strategy | 79.8% / 96.4% | 54.5% | 55.0% / 92.0% |
 
 **Resolution (`resolveConsults(d, res)`, called at the end of `stepGame`).** Plan reports resolve in the week they were bought, against the reviewed plan's value; `planChanged` and `actualVal` record whether, and how, the committed plan differed. Event reports resolve after the week in which the event arrives (`week ≥ eventWeek`) or after the last week of the window. Since the window never passes week 12, every report has resolved by the debrief. The reports checked in a week are kept in `G.consultChecked` for the weekly report.
 
 **Record (`consultRecord()`).** For each firm: reports bought, checked, right, mean stated confidence of the checked ones, and fees. It is shown in the dialog, the panel, the debrief's Expert Advice box and the exports.
 
-**[Calibration](#g-calibration).** The harness never commissions a report, so `G.consultCost` stays 0 and its output is unchanged (checked byte for byte against the previous version). Fees count towards `G.totalSpent`, so a game that buys reports scores lower on Treasury's Value for Money, as any other spending does.
+**Treasury.** Fees count towards `G.totalSpent`, so they lower Treasury's Value for Money as any other spending does. In addition, each checked wrong call deducts `ADVICE_PENALTY.perWrong` = 2 points from the Treasury [index](#g-index), up to `ADVICE_PENALTY.cap` = 20 (§10). The dialog, the weekly report, the debrief and the scorecard state the deduction when Treasury is an active [lobby](#g-lobby).
+
+**[Calibration](#g-calibration).** The harness never commissions a report, so `G.consultCost` stays 0, `G.consults` stays empty and its output is unchanged (checked byte for byte, at `--n 4000 --seeds 8`, against the version before the consultants).
 
 
 ---
@@ -441,18 +468,22 @@ When `claimSd = sd` the stated plan confidence is the posterior probability of t
 
 ```
 baseMods() = { r0Delta:0, ifrMult:1, lockEffMult:1, complyMult:1, capMult:1,
-               bonusVax:0, extraInf:0, satDelta:0, bonusBudget:0 }
+               bonusVax:0, extraInf:0, satDelta:0, bonusBudget:0,
+               r0Mult:1,          // forecast model error only
+               newVariant:null }  // { delta, ramp, final } for a variant arriving this week
 ```
 
-`enterWeek` resets `G.eventMods` to `baseMods()` and `G.eventCost` to 0, then adds any [banked](#g-bank) vaccine doses (§4.6). An event response's `apply(m)` changes `G.eventMods`, and its `cost` sets `G.eventCost`. **All event effects last one week**, and the event text says so: the [variant](#g-variant) card describes a "one-week surge", and the burnout and misinformation cards state the effect "this week" and no longer claim that staffing or communications reduce them, since neither is modelled.
+`beginWeek` resets `G.eventMods` to `baseMods()` and `G.eventCost` to 0, then adds any [banked](#g-bank) vaccine doses (§4.6). An event response's `apply(m)` changes `G.eventMods`, and its `cost` sets `G.eventCost`. **Every event effect lasts one week except a [variant](#g-variant)**: `newVariant` is appended to `comp.variants` in that week's step and raises [R₀](#g-r0) for the rest of the game (§4.2). The event cards say which applies.
 
-### 7.2 Scheduling (`buildEventSchedule`, line 1494)
+Standing investment mitigates two events before the response is chosen: `levelMit(lv) = min(MIT_MAX, MIT_PER_LEVEL·lv)`, where `lv` is **last** completed week's Medical Staff level (burnout) or Public Communications level (misinformation). The card states how much was absorbed.
+
+### 7.2 Scheduling (`buildEventSchedule`)
 Uses the [seeded](#g-seed) [RNG](#g-rng):
 1. A **[variant](#g-variant)** is placed in week `3 + floor(rng·3)`, which is week 3, 4 or 5.
 2. Further events, up to `df.events` in total, are placed in distinct weeks chosen uniformly from `[3..11]`. Each event type is drawn uniformly from the pool `['variant','fatigue','misinfo','erosion','aid','vaxboost']`. For `storm`, a second `'variant'` entry is added at the front, giving 2/7 odds per draw. There is a guard of 100 iterations.
 3. The same event type can occur more than once. Weeks 1, 2 and 12 never hold a [scheduled event](#g-scheduled-event). (The code comment says "weeks 2..11"; the candidate list actually starts at 3.)
 
-### 7.3 Triggered events (`pickEvent`, line 1698)
+### 7.3 Triggered events (`pickEvent`)
 These are evaluated in `enterWeek` only if the week has no [scheduled event](#g-scheduled-event) and `G.week − G.lastCondWeek ≥ 2`. The conditions use `last = G.history[-1]` (the week just completed) and its `dec`. They are checked in this order, and the first match fires:
 
 | Event | Condition |
@@ -468,15 +499,15 @@ Each event has `build(G, sev) → ctx` (body text and parameters) and `opts(ctx)
 
 | Event | `build` parameters | Options → [modifier](#g-modifier) effect |
 |---|---|---|
-| **[variant](#g-variant)** | `poeMit = min(0.75, 0.06·poeCum)`; `base = (lastEpi ≥ 3 ? 1.1 : 1.4)·sev`; `eff = base·(1 − poeMit)` | $1.5M: r0Δ += 0.4·eff, sat −2 · $0.7M: r0Δ += 0.7·eff · free: r0Δ += eff |
-| **fatigue** | `mult = 1 + 0.25·sev` | $1.2M: ifr ×1 · $0.5M: ifr ×(1 + (mult−1)/2) · free: ifr ×mult, sat −3 |
-| **misinfo** | `drop = 0.28·sev` | $1.0M: comply ×(1 − 0.15·drop), sat −1 · $0.4M: comply ×(1 − 0.5·drop), sat −2 · free: comply ×(1 − drop), sat −6 |
+| **[variant](#g-variant)** | `poeMit = min(0.75, 0.06·poeCum)`; `base = (lastEpi ≥ 3 ? 0.55 : 0.7)·sev`; `delta = base·(1 − poeMit)` | Lasting [R₀](#g-r0) rise `newVariant = {delta, ramp, final}`: $1.5M: ramp 5 wk, final 0.85, sat −2 · $0.7M: ramp 3 wk, final 1.0 · free: ramp 1 wk, final 1.0. Stacks with earlier [variants](#g-variant) up to the cap |
+| **fatigue** | `spike = 0.25·sev·(1 − levelMit(last staff))`; `mult = 1 + spike` | $1.2M: ifr ×1 · $0.5M: ifr ×(1 + spike/2) · free: ifr ×mult, sat −3 |
+| **misinfo** | `drop = 0.28·sev·(1 − levelMit(last comms))` | $1.0M: comply ×(1 − 0.15·drop), sat −1 · $0.4M: comply ×(1 − 0.5·drop), sat −2 · free: comply ×(1 − drop), sat −6 |
 | **erosion** | `drop = 0.26·sev` | $1.0M: lockEff ×(1 − 0.15·drop), sat +2 · $0.5M: lockEff ×(1 − 0.5·drop) · free: lockEff ×(1 − drop), sat −4 |
 | **aid** | — | free: budget +$4M · free: budget +$3M, bonusVax +8,000 |
 | **vaxboost** | — | $0.4M: bonusVax +22,000 · free: bonusVax +13,000 |
-| **protests** | (sev unused) | free: sat −1, lockEff ×0.68 · free: sat −8, comply ×0.75 · $1.0M: sat −2 |
+| **protests** | `v = sev` | free: sat −1·v, lockEff ×(1 − 0.32·v) · free: sat −8·v, comply ×(1 − 0.25·v) · $1.0M: sat −2·v |
 | **superspreader** | `extra = 9000·sev` | $1.2M: extraInf += 0.2·extra · $0.5M: extraInf += 0.5·extra, sat −2 · free: extraInf += extra |
-| **strike** | `mult = 0.68` (not scaled by sev) | $1.2M: cap ×0.95 · $0.5M: cap ×0.85 · free: cap ×0.68, sat −4. 7-group mode: Trade Unions −4 ($0.5M) / −8 (free) |
+| **strike** | `v = sev` | $1.2M: cap ×(1 − 0.05·v) · $0.5M: cap ×(1 − 0.15·v) · free: cap ×(1 − 0.32·v), sat −4. 7-group mode: Trade Unions −4 ($0.5M) / −8 (free) |
 
 `satDelta` from an event is added inside the satisfaction formula, so it is applied once, in the same week.
 
@@ -489,7 +520,7 @@ startGame()
   init(); reset the DOM controls; setLock/Shield/Finance(0); setVaxPriority('elderly')
   renderAdvisorShell(); enterWeek()
 
-enterWeek()
+enterWeek() → beginWeek()
   eventMods ← baseMods(); eventCost ← 0; activeEvent ← null; consultCost ← 0
   if week ≥ vaxWeek and vaxBank > 0: eventMods.bonusVax += vaxBank; vaxBank ← 0
   if week ≥ vaxWeek: enable the vaccine slider
@@ -505,6 +536,7 @@ buyConsult(firm, q)                             (any number of times, before RUN
 
 advanceWeek()                                   (RUN WEEK)
   d ← getDecisions(); abort if over budget
+  stepGame(d):
   res ← computeStep(G.comp, G.econX, G.satX, G.week, d, G.sc, G.eventMods)
   if week < vaxWeek: vaxBank += eventMods.bonusVax
   poeCum += d.poe; lastEpi ← d.epi
@@ -524,7 +556,7 @@ afterReport()                                   (CONTINUE)
 
 ## 9. Debrief scoring and reference strategies
 
-### Composite (`buildDebrief`, line 2456)
+### Composite (`buildDebrief`)
 
 ```
 deathScore = max(0, 100 − totalDeaths/100)
@@ -569,7 +601,7 @@ In a "do nothing" run the economy reaches 0 because of deaths (−newDeaths/90),
 
 ## 10. Lobby scoring (Class Scorecard)
 
-`computeLobbyScores()` (line 1217). Here `wk` is the set of history records with week > 0, and `cal = LOBBY_CAL[difficulty]`, falling back to `hard`.
+`computeLobbyScores()`. Here `wk` is the set of history records with week > 0, and `cal = LOBBY_CAL[difficulty]`, falling back to `hard`.
 
 ### Calibration table
 
@@ -593,7 +625,8 @@ P = logIndex(Dv, vd.best, vd.worst)
 H = logIndex(max over wk of hospLoad/hospCap · 100, util.best, util.worst)
 core = cbrt(E · S · P)
 frac = clamp(totalSpent / (BASE_BUDGET · budgetMult · 12), 0, 1)
-T = clamp(round(core · (2 − frac) · effK), 0, 100)
+wrong = number of checked consultant reports that were wrong (§6)
+T = max(0, clamp(round(core · (2 − frac) · effK), 0, 100) − min(20, 2·wrong))
 
 # Trade Unions (7-group mode)
 W     = logIndex(max(1, Dg), gd.best, gd.worst)                 # working-age deaths
@@ -688,7 +721,8 @@ if finance > 0: served += '+Public'
   raw: { finalEconomy, meanEconomy, finalSatisfaction, meanSatisfaction,
          totalDeaths, totalVaccinated, vaccineProtectedFinal, variantR0Final,
          vulnerableDeaths, generalDeaths, payCoveredPct, strikePenalty, youthBurden,
-         schoolClosedWeeks, peakHospitalUtilPct, totalSpent, budgetAvailable, consultancyFees },
+         schoolClosedWeeks, peakHospitalUtilPct, totalSpent, budgetAvailable, consultancyFees,
+         wrongAdvice, treasuryAdvicePenalty },
   consultancy: [ { week, firm, question, fee, verdict, statedConfidence, estimate, truth,
                    checkedWeek, correct, planChangedAfterReview } ],
   weeks_detail: [ { week, event, eventChoice, decisions, economy, satisfaction, newCases,
@@ -729,7 +763,7 @@ The chart helpers `CFS` (font ×1.8), `CLW` (line ×1.9), `CDOT` (dot ×1.7), `C
 - **Keys**: Ctrl/Cmd+Alt+C works globally. Bare `D` and `S` work only in class mode on the command screen, and are ignored while focus is in a text input, textarea or contenteditable element.
 
 ### Advisors and ticker
-Both are [pure functions](#g-pure-function) of `G`, the current decisions and the last history record. They hold no state of their own. See `ADVISORS` (line 2102) and `updateTicker` (line 2081) for the exact conditions.
+Both are [pure functions](#g-pure-function) of `G`, the current decisions and the last history record. They hold no state of their own. See `ADVISORS` and `updateTicker` for the exact conditions.
 
 ---
 
@@ -745,19 +779,20 @@ Both are [pure functions](#g-pure-function) of `G`, the current decisions and th
 ## 14. Resolved discrepancies and remaining simplifications
 
 ### 14.1 Resolved
-An earlier version of this guide listed eighteen discrepancies. Items 1–16 have been addressed, either by fixing the code or by correcting the on-screen text to describe what the code does. None of the changes alters the game's balance beyond the small rounding effect measured in §4.9, so the [lobby](#g-lobby) [calibration](#g-calibration) (§10) still applies.
+An earlier version of this guide listed eighteen discrepancies. Items 1–16 were first addressed without changing balance, by fixing the code or correcting the on-screen text. A later mechanics change then replaced the text-only resolutions of items 4, 5, 8, 9 and 10 with model changes; the last column gives the current state. Those mechanics changes do alter balance, and the original `vd`/`util`/`effK`/`bands` [calibration](#g-calibration) predates them (§10, *Acceptance checks*).
 
 | # | Area | Previous behaviour | Resolution |
 |---|---|---|---|
 | 1 | [Rₑ](#g-re) display | Excluded immunity, so "above 1 — growing" could appear while infections fell | **Code.** Reported [Rₑ](#g-re) = policy R × [susceptible share](#g-susceptible-share) (§4.5). The policy-only value is kept as [`Rpolicy`](#g-rpolicy) |
 | 2 | HOSP CAP line | Used an unweighted mean hospitalisation rate | **Code.** Weighted by the current [infectious](#g-infectious) mix (§12) |
 | 3 | Permanent capacity | The order repeated every week the slider stayed up | **Code.** The slider resets to 0 after each week, and the lever shows beds built (§5) |
-| 4 | [Variant](#g-variant) duration | The text implied a lasting change | **Text.** The card describes a one-week surge, and the options refer to "this week's" surge |
-| 5 | Vaccine immunity | Waning of vaccine immunity was not mentioned | **Text.** The vaccination lever and model notes say vaccine immunity wanes at the natural rate |
+| 4 | [Variant](#g-variant) duration | A one-week surge, with text that implied a lasting change | **Code.** [Variants](#g-variant) raise [R₀](#g-r0) for the rest of the game, phase in over the weeks set by the response, stack, and are capped at 1.45 × [R₀](#g-r0) (§4.2, §7.4) |
+| 5 | Vaccine immunity | Vaccinated people joined R and waned at the natural rate | **Code.** A separate V [compartment](#g-compartment) wanes at the slower `sc.vaxWaning` (§4.6–4.7) |
 | 6 | Bonus doses | Given out before vaccination opened | **Code.** [Banked](#g-bank) until `vaxWeek` (§4.6) |
 | 7 | Forecast vs events | The forecast ignored this week's event | **Code.** The first projected week uses this week's event [modifiers](#g-modifier) (§6) |
-| 8 | Forecast accuracy | The band implied uncertainty that the central projection does not have | **Text.** The strip calls the range "indicative" and says next week is exact if no event fires and the plan is unchanged; the modelling lever says higher levels mean "further ahead, narrower indicative range" |
-| 9 | Event text vs mechanics | Burnout and misinformation claimed interactions with staffing and comms | **Text.** Those claims were removed |
+| 8 | Forecast accuracy | The band implied uncertainty that the central projection did not have | **Code.** The forecast's inputs carry a [seeded](#g-seed) error of SD 0.30/level, and the band is the range of a 9-member [ensemble](#g-ensemble) (≈80% coverage). The strip says "estimated" (§6) |
+| 9 | Event text vs mechanics | Burnout and misinformation claimed interactions with staffing and comms | **Code.** Last week's Medical Staff and Communications levels absorb 12% per level, up to 60%, of those shocks (§7.1) |
+| 10 | Strike and protest [severity](#g-severity) | Neither scaled with difficulty | **Code.** Both scale with `sev` (§7.4) |
 | 11 | Reference "Balanced" | Over budget without saying so | **Text.** Labelled "no budget limit" on the debrief |
 | 12 | Integer [indices](#g-index) | Weekly rounding lost changes below ±0.5 | **Code.** [Unrounded](#g-unrounded-value) values carried between weeks (§4.9) |
 | 13 | Economy recovery bonus | The rule was not stated | **Text.** The model notes state the exact condition |
@@ -768,15 +803,13 @@ An earlier version of this guide listed eighteen discrepancies. Items 1–16 hav
 The permanent-capacity forecast was also corrected: projections no longer assume that a one-off bed order repeats in later weeks.
 
 ### 14.2 Remaining simplifications
-These are deliberate simplifications of the model. They are described accurately in the interface and the guides, and changing them would alter game balance and require recalibration. A brief for that work is in [`docs/prompts/mechanics-and-calibration.md`](prompts/mechanics-and-calibration.md).
+These are deliberate simplifications of the model. They are described accurately in the interface and the guides, and changing them would alter game balance and require recalibration. The brief for the earlier mechanics changes is in [`docs/prompts/mechanics-and-calibration.md`](prompts/mechanics-and-calibration.md).
 
 | # | Area | Behaviour |
 |---|---|---|
-| 4 | [Variant](#g-variant) | A one-week rise in [R₀](#g-r0), not a permanent change in the [pathogen](#g-pathogen) |
-| 5 | Vaccine immunity | Vaccinated people are held in their own [compartment](#g-compartment) and wane at a scenario-specific rate (`sc.vaxWaning`), slower than natural immunity (`sc.waning`). Both rates are fixed fractions per week |
-| 8 | Forecast | The band is a [heuristic](#g-heuristic) width; modelling level does not change how accurate the central projection is |
-| 9 | Events | Staffing and communications do not interact with the burnout and misinformation events |
-| 10 | Strike and protest [severity](#g-severity) | `strike.mult` is fixed at 0.68 and `protests` ignores `sev`, so neither scales with difficulty |
+| 4 | [Variant](#g-variant) | A [variant](#g-variant) is a fixed [R₀](#g-r0) increment, phased in linearly; there is no competition between strains and no immune escape |
+| 5 | Vaccine immunity | Vaccinated people wane at a scenario-specific fixed fraction per week (`sc.vaxWaning`), slower than natural immunity (`sc.waning`); one dose gives full protection |
+| 8 | Forecast | The forecast's error is in [R₀](#g-r0), [compliance](#g-compliance) and fatality only; the model structure itself is assumed correct |
 | 17 | [Homogeneous mixing](#g-homogeneous-mixing) | One [force of infection](#g-force-of-infection) for both groups, with no age or contact structure; [shielding](#g-shielding) only reduces vulnerable susceptibility |
 | 18 | Hospital demand | Prevalence-based (beds = a fraction of current I), with no length of stay, so bed occupancy follows infections with no [lag](#g-lag) |
 | — | [Reference strategies](#g-reference-strategy) | Run without events and without a budget limit |
@@ -834,7 +867,7 @@ The terms below appear in this guide or in the code, and are not plain English. 
 | <a id="g-clinically-vulnerable"></a>**Clinically vulnerable** | People at high risk of severe disease. In OUTBREAK, the 18% group with higher hospitalisation and fatality rates. |
 | <a id="g-shielding"></a>**Shielding** | Measures to reduce the exposure of vulnerable people specifically. Modelled as a cut in the vulnerable group's susceptibility. |
 | <a id="g-compliance"></a>**Compliance** | The fraction of the population following guidance. Here `cf`, from 0.15 to 1.0, which scales the effect of lockdown, masks, school closures and [shielding](#g-shielding). |
-| <a id="g-variant"></a>**Variant** | A genetically changed form of the [pathogen](#g-pathogen). Here, a one-week increase in [R₀](#g-r0). |
+| <a id="g-variant"></a>**Variant** | A genetically changed form of the [pathogen](#g-pathogen). Here, a lasting increase in [R₀](#g-r0) that phases in over one to five weeks and stacks with earlier variants, up to 1.45 × the starting [R₀](#g-r0). |
 | <a id="g-super-spreader-cluster"></a>**Super-spreader cluster** | A single event or setting that causes an unusually large number of infections. Here, a one-off transfer of people from S to E. |
 | <a id="g-surge-capacity"></a>**Surge capacity** | Temporary extra hospital capacity. Here, beds that last one week. |
 | <a id="g-port-of-entry"></a>**Port of entry (POE)** | A border crossing point, such as an airport or seaport, where arrivals can be screened. |
@@ -854,9 +887,9 @@ The terms below appear in this guide or in the code, and are not plain English. 
 | <a id="g-numerical-stability"></a>**Numerical stability** | Whether a step-by-step calculation stays well-behaved (for example, never producing negative people). Daily [sub-steps](#g-sub-step) are used for this reason. |
 | <a id="g-deterministic"></a>**Deterministic** | Producing the same output every time for the same input; involving no randomness. |
 | <a id="g-stochastic"></a>**Stochastic** | Involving randomness. |
-| <a id="g-ensemble"></a>**Ensemble** | Many runs of a [stochastic](#g-stochastic) model, used to estimate a range of outcomes. The forecast band is *not* an ensemble. |
+| <a id="g-ensemble"></a>**Ensemble** | Several runs of a model with different inputs, used to estimate a range of outcomes. The forecast band is the range of a nine-member ensemble (§6). |
 | <a id="g-horizon"></a>**Horizon** | How many weeks ahead a forecast projects. |
-| <a id="g-uncertainty-band"></a>**Uncertainty band** | The shaded range around a forecast line. Here a [heuristic](#g-heuristic) width, `unc` × weeks ahead, not a statistical interval. |
+| <a id="g-uncertainty-band"></a>**Uncertainty band** | The shaded range around a forecast line. Here the range of nine [ensemble](#g-ensemble) projections, which contains the true path about 80% of the time. |
 | <a id="g-heuristic"></a>**Heuristic** | A rule of thumb chosen to be reasonable, not derived from data or theory. |
 | <a id="g-multiplier"></a>**Multiplier / factor** | A number that another quantity is multiplied by. For example, ×0.65 reduces [transmission](#g-transmission) to 65%. |
 | <a id="g-clamp"></a>**Clamp** | To force a value into a range, replacing anything below the minimum with the minimum and anything above the maximum with the maximum. Written clamp(x, min, max). |
@@ -886,7 +919,7 @@ The terms below appear in this guide or in the code, and are not plain English. 
 | <a id="g-scheduled-event"></a>**Scheduled event** | An event whose week is fixed at the start of the game by the [seed](#g-seed). |
 | <a id="g-triggered-event"></a>**Triggered (conditional) event** | An event that fires when the game state meets a condition. |
 | <a id="g-cooldown"></a>**Cooldown** | The minimum gap (2 weeks) between [triggered events](#g-triggered-event). |
-| <a id="g-modifier"></a>**Modifier (`mods`)** | A temporary adjustment that an event applies to the model for one week, such as `r0Delta` or `capMult`. |
+| <a id="g-modifier"></a>**Modifier (`mods`)** | An adjustment an event applies to the model for one week, such as `capMult` or `complyMult`. The exception is `newVariant`, which adds a lasting [variant](#g-variant). |
 | <a id="g-severity"></a>**Severity (`sev`)** | The difficulty's [multiplier](#g-multiplier) for event strength. |
 | <a id="g-cumulative"></a>**Cumulative** | Added up over time. `poeCum` is the total of [POE](#g-port-of-entry) levels over all completed weeks. |
 | <a id="g-bank"></a>**Bank (vaccine doses)** | A store of event doses received before vaccination opens, released in the first vaccine week. |
