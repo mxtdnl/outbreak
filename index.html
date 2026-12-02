@@ -512,6 +512,78 @@ canvas { display:block; }
 [data-mode="class"] .evt-opt .eo-cost { font-size:28px; }
 [data-mode="class"] .evt-card { max-width:820px; }
 
+/* ── Expert consultants: compact panel in the right column, commission dialog
+   over the command screen (not a screen of its own, so the plan stays put). ── */
+.cs-open { width:100%; background:var(--surf2); border:1px solid var(--bord2); color:var(--text); padding:8px 10px;
+  cursor:pointer; text-align:left; font-size:12px; font-weight:600; transition:all .12s; display:flex; justify-content:space-between; align-items:center; }
+.cs-open:hover { border-color:var(--amber); }
+.cs-open .cs-fee { font-family:'DM Mono', ui-monospace, monospace; font-size:9px; color:var(--text3); font-weight:400; }
+.cs-line { font-size:11px; color:var(--text2); line-height:1.45; margin-top:6px; }
+.cs-line .cs-v { font-weight:700; }
+.cs-yes { color:var(--amber); } .cs-no { color:var(--teal); }
+.cs-warn { color:var(--amber); font-size:10px; }
+.cs-rec { font-family:'DM Mono', ui-monospace, monospace; font-size:9px; color:var(--text3); margin-top:7px; letter-spacing:.5px; }
+#consult-modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,.88); z-index:130; align-items:center; justify-content:center; padding:20px; }
+#consult-modal.open { display:flex; }
+.cm-card { background:var(--surf); border:1px solid var(--bord); border-top:3px solid var(--amber); max-width:900px; width:100%; max-height:100%; overflow-y:auto; }
+.cm-hdr { padding:16px 22px 12px; border-bottom:1px solid var(--bord); display:flex; gap:14px; align-items:flex-start; }
+.cm-ico { font-size:40px; line-height:1; }
+.cm-kicker { font-family:'DM Mono', ui-monospace, 'SF Mono', Consolas, monospace; font-size:10px; letter-spacing:2px; color:var(--amber); text-transform:uppercase; margin-bottom:5px; }
+.cm-title { font-family:'Bebas Neue', 'Arial Narrow', Impact, sans-serif; font-size:30px; letter-spacing:1px; line-height:1; }
+[data-mode="class"] .cm-kicker { font-size:15px; }
+[data-mode="class"] .cm-title { font-size:42px; }
+.cm-intro { font-size:12px; color:var(--text2); line-height:1.55; margin-top:6px; }
+.cm-close { margin-left:auto; background:none; border:1px solid var(--bord2); color:var(--text2); font-size:13px; padding:4px 10px; cursor:pointer; }
+.cm-close:hover { border-color:var(--amber); color:var(--text); }
+.cm-grid { display:grid; grid-template-columns:1.25fr 1fr 1fr 1fr; gap:6px; padding:14px 22px; }
+.cm-firm { background:var(--surf2); border:1px solid var(--bord); padding:8px 10px; }
+.cm-firm .cf-name { font-size:13px; font-weight:700; }
+.cm-firm .cf-fee { font-family:'Bebas Neue', 'Arial Narrow', Impact, sans-serif; font-size:20px; color:var(--amber); line-height:1.1; }
+.cm-firm .cf-tag { font-size:10.5px; color:var(--text3); line-height:1.4; }
+.cm-firm .cf-rec { font-family:'DM Mono', ui-monospace, monospace; font-size:9px; color:var(--text2); margin-top:5px; }
+.cm-q { font-size:12px; color:var(--text); line-height:1.4; padding:6px 4px; align-self:center; }
+.cm-q .cq-sub { display:block; font-family:'DM Mono', ui-monospace, monospace; font-size:9px; color:var(--text3); margin-top:2px; }
+.cm-cell { background:var(--surf2); border:1px solid var(--bord); color:var(--text2); padding:8px 6px; cursor:pointer;
+  font-family:'DM Mono', ui-monospace, monospace; font-size:11px; text-align:center; transition:all .12s; }
+.cm-cell:hover:not(:disabled) { border-color:var(--amber); color:var(--text); background:rgba(245,160,0,.06); }
+.cm-cell:disabled { cursor:default; opacity:.4; }
+.cm-cell.bought { opacity:1; border-color:var(--bord2); background:#08131f; color:var(--text); cursor:pointer; }
+.cm-cell.sel { border-color:var(--amber); }
+.cm-detail { margin:0 22px 14px; padding:10px 12px; border:1px solid var(--bord); background:rgba(245,160,0,.04); font-size:12.5px; color:var(--text2); line-height:1.55; min-height:44px; }
+.cm-ftr { padding:10px 22px 16px; display:flex; justify-content:space-between; align-items:center; font-family:'DM Mono', ui-monospace, monospace; font-size:11px; color:var(--text3); }
+[data-mode="class"] .cs-open { font-size:17px; padding:9px 12px; }
+[data-mode="class"] .cs-open .cs-fee { font-size:12px; }
+[data-mode="class"] .cs-line { font-size:15px; margin-top:5px; }
+[data-mode="class"] .cs-warn { font-size:13px; }
+[data-mode="class"] .cs-rec { font-size:12px; }
+[data-mode="class"] .cm-card { max-width:1240px; }
+[data-mode="class"] .cm-intro { font-size:17px; }
+[data-mode="class"] .cm-firm .cf-name { font-size:18px; }
+[data-mode="class"] .cm-firm .cf-fee { font-size:28px; }
+[data-mode="class"] .cm-firm .cf-tag { font-size:14px; }
+[data-mode="class"] .cm-firm .cf-rec { font-size:13px; }
+[data-mode="class"] .cm-q { font-size:17px; }
+[data-mode="class"] .cm-q .cq-sub { font-size:12px; }
+[data-mode="class"] .cm-cell { font-size:16px; padding:10px 6px; }
+[data-mode="class"] .cm-detail { font-size:18px; }
+[data-mode="class"] .cm-ftr { font-size:15px; }
+@media (max-height: 950px) {
+  [data-mode="class"] .cm-hdr { padding:10px 18px 8px; }
+  [data-mode="class"] .cm-ico { display:none; }
+  [data-mode="class"] .cm-title { font-size:30px; }
+  [data-mode="class"] .cm-intro { font-size:14px; line-height:1.4; margin-top:3px; }
+  [data-mode="class"] .cm-grid { padding:8px 18px; gap:4px; }
+  [data-mode="class"] .cm-firm { padding:5px 8px; }
+  [data-mode="class"] .cm-firm .cf-fee { font-size:22px; }
+  [data-mode="class"] .cm-firm .cf-tag { font-size:12px; }
+  [data-mode="class"] .cm-firm .cf-rec { font-size:11px; margin-top:2px; }
+  [data-mode="class"] .cm-q { font-size:14.5px; padding:2px 4px; }
+  [data-mode="class"] .cm-q .cq-sub { font-size:10.5px; }
+  [data-mode="class"] .cm-cell { font-size:14px; padding:6px 4px; }
+  [data-mode="class"] .cm-detail { font-size:15px; margin:0 18px 8px; padding:7px 10px; min-height:0; }
+  [data-mode="class"] .cm-ftr { font-size:13px; padding:4px 18px 10px; }
+}
+
 [data-mode="class"] .rpt-card { max-width:900px; }
 [data-mode="class"] .rpt-title { font-size:36px; }
 [data-mode="class"] .rpt-sub { font-size:16px; }
@@ -539,6 +611,8 @@ canvas { display:block; }
 [data-mode="class"] .db-sec { padding:16px 20px; }
 [data-mode="class"] .db-sec h3 { margin-bottom:10px; }
 [data-mode="class"] .cmp-wrap { height:clamp(200px, 30vh, 330px); }
+/* The Expert Advice block (shown only when reports were bought) takes its room from the chart. */
+[data-mode="class"] .db-col.has-consult .cmp-wrap { height:clamp(160px, 24vh, 260px); }
 [data-mode="class"] .cmp-legend { gap:6px 16px; }
 [data-mode="class"] .db-outcomes { line-height:1.6; }
 [data-mode="class"] .rq { margin-bottom:12px; padding-bottom:12px; }
@@ -907,6 +981,7 @@ canvas { display:block; }
         <div class="bd-row"><span>Resources</span><span id="bd-res">–$0</span></div>
         <div class="bd-row"><span>Policies</span><span id="bd-pol">–$0</span></div>
         <div class="bd-row" id="bd-evt-row" style="display:none"><span>Event response</span><span id="bd-evt">–$0</span></div>
+        <div class="bd-row" id="bd-con-row" style="display:none"><span>Consultants</span><span id="bd-con">–$0</span></div>
         <div class="bd-sep" id="bd-sep"><span>Remaining</span><span id="bd-rem">$10.0M</span></div>
       </div>
     </div>
@@ -1021,6 +1096,12 @@ canvas { display:block; }
         </div>
       </div>
 
+      <div class="psec" id="consult-sec">
+        <div class="psec-title">Expert Consultants <span id="cs-spend"></span></div>
+        <button class="cs-open" onclick="openConsult()"><span>📋 Commission a report…</span><span class="cs-fee">$0.15M–$0.8M</span></button>
+        <div id="cs-list"></div>
+      </div>
+
       <div class="psec" id="advisors-sec">
         <div class="psec-title">Consult Advisors</div>
         <div id="advisors"></div>
@@ -1050,6 +1131,24 @@ canvas { display:block; }
   <div class="cmd-ftr">
     <div class="ftr-info" id="ftr-info">Set resources and policies, then run the week.</div>
     <button class="btn-advance" id="btn-adv" onclick="advanceWeek()">RUN WEEK →</button>
+  </div>
+</div>
+
+<!-- CONSULTANCY DIALOG (over the command screen) -->
+<div id="consult-modal" onclick="if(event.target===this) closeConsult()">
+  <div class="cm-card">
+    <div class="cm-hdr">
+      <div class="cm-ico">📋</div>
+      <div class="evt-htext">
+        <div class="cm-kicker">EXPERT ADVICE</div>
+        <div class="cm-title">Commission a Report</div>
+        <div class="cm-intro">Each report answers one question with a verdict and the firm's stated confidence. Fees come out of this week's budget at once and are not refunded. <b>Advice can be wrong</b>, and a firm's confidence is its own claim: each call is checked against what happens, and the firm's record builds up as the game goes on.</div>
+      </div>
+      <button class="cm-close" onclick="closeConsult()">✕ Close</button>
+    </div>
+    <div class="cm-grid" id="cm-grid"></div>
+    <div class="cm-detail" id="cm-detail">Choose a question and a firm. Questions about the plan are answered for the plan as it stands now: set your levers first.</div>
+    <div class="cm-ftr"><span id="cm-budget"></span><span>Esc to close</span></div>
   </div>
 </div>
 
@@ -1114,6 +1213,7 @@ canvas { display:block; }
           <div class="cmp-legend" id="cmp-legend"></div>
         </div>
         <div class="db-sec"><h3>Final Outcomes</h3><div class="db-outcomes" id="db-outcomes"></div></div>
+        <div class="db-sec" id="db-consult" style="display:none"><h3>Expert Advice</h3><div class="db-outcomes" id="db-consult-body"></div></div>
       </div>
       <div class="db-col">
         <div class="db-sec"><h3>Class Reflection Questions</h3><div id="db-reflect"></div></div>
@@ -1658,6 +1758,7 @@ function newGame(seed){
     totalVaccinated:0,
     eventSchedule: buildEventSchedule(sc, df, rng),
     eventMods: baseMods(), eventCost:0, activeEvent:null,
+    consults:[], consultCost:0,   // expert reports bought, and this week's fees
     totalSpent:0,
     forecast:null,
     history:[{ week:0, S:t.S, E:t.E, I:t.I, R:t.R, V:0, D:0, vaxGiven:0, r0Variant:0,
@@ -1800,13 +1901,15 @@ function decisionCost(d){
             + d.vax*RES_COST.vax + d.epi*RES_COST.epi + d.poe*RES_COST.poe + d.comms*RES_COST.comms;
   d.polCost = LOCK_COST[d.lock] + SHIELD_COST[d.shield] + FIN_COST[d.finance]
             + (d.masks?0.5e6:0) + (d.schools?1e6:0) + (d.travel?0.5e6:0);
-  d.total = d.resCost + d.polCost + G.eventCost;
+  d.consultCost = G.consultCost||0;
+  d.total = d.resCost + d.polCost + G.eventCost + d.consultCost;
   return d;
 }
 
 // Start-of-week bookkeeping. Returns the event to show this week, or null.
 function beginWeek(){
   G.eventMods = baseMods(); G.eventCost=0; G.activeEvent=null; G.eventChoice=null;
+  G.consultCost = 0;
   if (G.week >= G.sc.vaxWeek && G.vaxBank > 0){
     G.eventMods.bonusVax += G.vaxBank; G.vaxReleased = G.vaxBank; G.vaxBank = 0;
   }
@@ -1857,7 +1960,8 @@ function stepGame(d){
     economy:res.economy, satisfaction:res.satisfaction, compliance:res.compliance,
     dec:{ perm:d.perm, surge:d.surge, staff:d.staff, test:d.test, vax:d.vax, epi:d.epi, poe:d.poe, comms:d.comms,
           lock:d.lock, shield:d.shield, finance:d.finance,
-          masks:d.masks, schools:d.schools, travel:d.travel, vaxPriority:d.vaxPriority, spend:d.total },
+          masks:d.masks, schools:d.schools, travel:d.travel, vaxPriority:d.vaxPriority,
+          consult:d.consultCost||0, spend:d.total },
     event: G.activeEvent ? { icon:EVENTS[G.activeEvent].icon, title:EVENTS[G.activeEvent].title,
                              choice:G.eventChoice?G.eventChoice.name:null,
                              unionPenalty:G.eventChoice?G.eventChoice.unionPenalty:0 } : null,
@@ -1867,7 +1971,133 @@ function stepGame(d){
   G.r0Variant = res.r0Variant;
   G.comp=res.comp; G.economy=res.economy; G.satisfaction=res.satisfaction;
   G.econX=res.economyX; G.satX=res.satisfactionX;
+  // After the state is committed, so event questions see this week as having run.
+  G.consultChecked = resolveConsults(d, res);
   return { prev, res };
+}
+
+// ══ CONSULTANCY (pure) ═════════════════════════════════════
+// Paid, one-off expert reports on closed questions. They change nothing in the
+// model: their only effects are the fee (charged to this week's budget) and
+// whatever the player does with the advice. Each firm's error is drawn from an
+// RNG seeded by (seed, week, firm, question), so a verdict is fixed once bought
+// and G.rng (the event schedule) is never touched.
+//   Plan questions: the firm estimates the quantity with a log-normal error of
+//   SD `sd` and states the confidence it would have if its SD were `claimSd`.
+//   Event questions: the verdict is right with probability `eventAcc`, and the
+//   stated confidence is drawn from `claimAcc`. Honest firms claim what they
+//   achieve; Quickline claims far more.
+const CONSULT_HORIZON = 3;   // weeks ahead covered by the event questions
+const FIRMS = [
+  { key:'varrow',    name:'Varrow & Teal',      ico:'🎓', fee:0.8e6,
+    tag:'Senior epidemiologists. Slow, careful, expensive.',
+    sd:0.06, claimSd:0.06, eventAcc:0.88, claimAcc:[0.84,0.92] },
+  { key:'kestrand',  name:'Kestrand Analytics', ico:'📊', fee:0.4e6,
+    tag:'Data-science boutique. Good models, thin field knowledge.',
+    sd:0.14, claimSd:0.14, eventAcc:0.72, claimAcc:[0.66,0.78] },
+  { key:'quickline', name:'Quickline Strategy', ico:'⚡', fee:0.15e6,
+    tag:'Generalist management consultants. Fast, confident answers.',
+    sd:0.35, claimSd:0.07, eventAcc:0.58, claimAcc:[0.88,0.96] },
+];
+const CONSULT_QS = [
+  { key:'reff', kind:'plan', short:'Rₑ below 1 this week?',
+    text:'Will the plan as it stands bring Rₑ below 1 this week?',
+    value:r=>r.Reff, yes:v=>v<1, show:v=>'Rₑ '+v.toFixed(2) },
+  { key:'overflow', kind:'plan', short:'Hospitals overflow this week?',
+    text:'Will hospitals overflow this week under the plan as it stands?',
+    value:r=>r.hospLoad/r.hospCap, yes:v=>v>1, show:v=>'peak bed demand '+Math.round(v*100)+'% of capacity' },
+  { key:'variant', kind:'event', types:['variant'], short:'Variant by week {to}?',
+    text:'Will a new variant emerge in the next three weeks?' },
+  { key:'shock', kind:'event', types:['fatigue','misinfo','erosion'], short:'Crisis by week {to}?',
+    text:'Will a health-worker burnout, misinformation or lockdown-fatigue crisis hit in the next three weeks?' },
+  { key:'help', kind:'event', types:['aid','vaxboost'], short:'Outside help by week {to}?',
+    text:'Will outside help (an aid grant or extra vaccine supply) arrive in the next three weeks?' },
+];
+const firmOf = k => FIRMS.find(f=>f.key===k);
+const qOf    = k => CONSULT_QS.find(q=>q.key===k);
+function normCdf(x){ // Abramowitz & Stegun 7.1.26
+  const t = 1/(1 + 0.3275911*Math.abs(x)/Math.SQRT2);
+  const y = 1 - ((((1.061405429*t - 1.453152027)*t + 1.421413741)*t - 0.284496736)*t + 0.254829592)*t*Math.exp(-x*x/2);
+  return x>=0 ? (1+y)/2 : (1-y)/2;
+}
+// The decisions that define a plan, for telling whether it changed after a review.
+const PLAN_KEYS = ['perm','surge','staff','test','vax','epi','poe','comms','lock','shield','finance','masks','schools','travel','vaxPriority'];
+function planSig(d){ return PLAN_KEYS.map(k=>d[k]).join('|'); }
+// Weeks covered by an event question asked now: the next CONSULT_HORIZON weeks, within the game.
+function consultWindow(week){ return [week+1, Math.min(WEEKS, week+CONSULT_HORIZON)]; }
+function consultShort(q, week){ return q.short.replace('{to}', consultWindow(week)[1]); }
+function consultAvailable(qk, week){ return qOf(qk).kind==='plan' || consultWindow(week)[0] <= WEEKS; }
+function consultBought(fk, qk){ return (G.consults||[]).find(c=>c.week===G.week && c.firm===fk && c.q===qk); }
+
+// Buys a report on decisions `d`. The caller has checked the budget.
+function commissionConsult(fk, qk, d){
+  const f = firmOf(fk), q = qOf(qk);
+  const rng = makeRng(G.seedStr + '|consult|' + G.week + '|' + fk + '|' + qk);
+  const z = Math.max(-2.5, Math.min(2.5, (rng()+rng()+rng()-1.5)*2));   // ≈ N(0,1), as the forecast
+  const u = rng(), u2 = rng();
+  const c = { week:G.week, firm:fk, q:qk, fee:f.fee, resolved:false, correct:null };
+  if (q.kind==='plan'){
+    const r = computeStep(G.comp, G.econX, G.satX, G.week, d, G.sc, G.eventMods);
+    c.truthVal = q.value(r); c.truth = q.yes(c.truthVal);
+    c.est = c.truthVal * Math.exp(f.sd*z);
+    c.verdict = q.yes(c.est);
+    const thr = 1;   // both plan questions are judged against 1
+    c.conf = Math.max(0.51, Math.min(0.98, normCdf(Math.abs(Math.log(c.est/thr))/f.claimSd)));
+    c.plan = planSig(d);
+  } else {
+    const [a,b] = consultWindow(G.week);
+    c.from = a; c.to = b; c.eventWeek = null;
+    for (let w=a; w<=b; w++) if (q.types.includes(G.eventSchedule[w])){ c.eventWeek = w; break; }
+    c.truth = c.eventWeek!==null;
+    c.verdict = u < f.eventAcc ? c.truth : !c.truth;
+    c.conf = f.claimAcc[0] + (f.claimAcc[1]-f.claimAcc[0])*u2;
+  }
+  G.consults.push(c);
+  G.consultCost += f.fee;
+  return c;
+}
+
+// Checks reports against what happened, after week `G.week` has run on `d`.
+// Plan questions resolve the same week, against the plan the firm reviewed (the
+// model is deterministic, so that is exact even if the plan was then changed).
+// Event questions resolve when the event arrives or the window closes.
+function resolveConsults(d, res){
+  const out = [];
+  (G.consults||[]).forEach(c=>{
+    if (c.resolved) return;
+    const q = qOf(c.q);
+    if (q.kind==='plan'){
+      if (c.week !== G.week) return;
+      c.planChanged = planSig(d) !== c.plan;
+      c.actualVal = q.value(res);
+    } else {
+      const hit = c.truth && G.week >= c.eventWeek;
+      if (!hit && G.week < c.to) return;
+    }
+    c.resolved = true; c.resolvedWeek = G.week; c.correct = c.verdict === c.truth;
+    out.push(c);
+  });
+  return out;
+}
+
+// The debrief's Expert Advice section, or '' if no report was bought.
+function consultSummary(){
+  if (!(G.consults||[]).length) return '';
+  const fees = G.consults.reduce((s,c)=>s+c.fee,0);
+  const parts = consultRecord().filter(r=>r.bought).map(r=>
+    `${r.firm.ico} ${r.firm.name} <strong>${r.right}/${r.checked}</strong> right (claimed ${Math.round(r.claimed*100)}%)`);
+  return `<strong>${G.consults.length}</strong> report${G.consults.length>1?'s':''}, <strong>${fmt(fees)}</strong> · ${parts.join(' · ')}. `
+    + `Which firm ${CLASSMODE?'did the room':'did you'} trust, and was that trust earned by its record or by its confidence?`;
+}
+// Per-firm track record from the reports checked so far.
+function consultRecord(){
+  return FIRMS.map(f=>{
+    const all = (G.consults||[]).filter(c=>c.firm===f.key), done = all.filter(c=>c.resolved);
+    const right = done.filter(c=>c.correct).length;
+    const claimed = done.length ? done.reduce((s,c)=>s+c.conf,0)/done.length : null;
+    return { firm:f, bought:all.length, checked:done.length, right, claimed,
+             fees:all.reduce((s,c)=>s+c.fee,0) };
+  });
 }
 
 // ══ DECISIONS FROM DOM ═════════════════════════════════════
@@ -1907,6 +2137,9 @@ function onSlide(){
   const evtRow = document.getElementById('bd-evt-row');
   if (G.eventCost>0){ evtRow.style.display='flex'; document.getElementById('bd-evt').textContent='–'+fmt(G.eventCost); }
   else evtRow.style.display='none';
+  const conRow = document.getElementById('bd-con-row');
+  if (d.consultCost>0){ conRow.style.display='flex'; document.getElementById('bd-con').textContent='–'+fmt(d.consultCost); }
+  else conRow.style.display='none';
   document.getElementById('bd-rem').textContent = fmt(Math.abs(rem));
   const sep=document.getElementById('bd-sep'), budNum=document.getElementById('hdr-bud'), btn=document.getElementById('btn-adv');
   if (rem < 0){
@@ -1923,6 +2156,7 @@ function onSlide(){
   // After the forecast so the hospital bar can show next week's projected load.
   updateStatsPanel();
   updateAdvisors();
+  updateConsultPanel(d);
   updateProposalBar();
   saveState();
 }
@@ -2036,6 +2270,7 @@ function setVaxPriority(p){ G.vaxPriority=p; ['elderly','balanced','workers'].fo
 
 // ══ ADVANCE WEEK ═══════════════════════════════════════════
 function advanceWeek(){
+  closeConsult();
   const d = getDecisions();
   const budget = G.budget + (G.eventMods.bonusBudget||0);
   if (d.total > budget) return;
@@ -2043,7 +2278,7 @@ function advanceWeek(){
   // Permanent capacity is a one-off purchase: the beds stay, the order does not repeat.
   document.getElementById('r-perm').value = 0;
   // Kept so the report can be rebuilt after a page reload.
-  G.lastReport = { week:G.week, prev, res, d, vaxReleased:G.vaxReleased };
+  G.lastReport = { week:G.week, prev, res, d, vaxReleased:G.vaxReleased };   // G.consultChecked persists with G
   buildReport(G.week, prev, res, d);
   G.vaxReleased = 0;
   G.week++;
@@ -2088,6 +2323,11 @@ function buildReport(week, prev, res, d){
   const vDead = Math.round(G.comp.Dv), gDead = Math.round(G.comp.Dg);
   items.push({ico:'👵',txt:`Deaths by group: vulnerable ${fmtN(vDead)} · general ${fmtN(gDead)}. ${d.shield>0?'Shielding is active.':'The vulnerable group is unshielded.'}`});
   if (G.activeEvent) { const e=EVENTS[G.activeEvent]; items.push({ico:e.icon, txt:`SITUATION — ${e.title.replace(/&amp;/g,'&')}: your response is reflected in this week's figures.`}); }
+  const checked = G.consultChecked||[];
+  if (checked.length <= 2) checked.forEach(c=>items.push({ico:'📋', txt:'CONSULTANCY CHECK — '+consultVerdictText(c)}));
+  else items.push({ico:'📋', txt:`CONSULTANCY CHECKS — ${checked.length} calls checked: ` + checked.map(c=>
+    `${firmOf(c.firm).ico} ${consultShort(qOf(c.q), c.week)} ${c.verdict?'YES':'NO'} ${cPct(c.conf)} → `
+    + `<b style="color:${c.correct?'var(--green)':'var(--red)'}">${c.correct?'right':'wrong'}</b>`).join(' · ')});
   if (res.r0Variant > 0.005){
     const full = variantRaw(G.comp.variants, week+12), now = variantRaw(G.comp.variants, week);
     items.push({ico:'🧬', txt:`Variant pressure: R₀ is ${res.R0now.toFixed(2)} (+${res.r0Variant.toFixed(2)} from variants, permanent)`
@@ -2259,6 +2499,118 @@ function updateAdvisors(){
   if (!G) return;
   const d=getDecisions(), last=G.history[G.history.length-1];
   ADVISORS.forEach(a=>{ const el=document.getElementById('adv-'+a.key); if(el&&el.classList.contains('open')) el.textContent=a.advice(G,d,last); });
+}
+
+// ══ CONSULTANTS (panel + dialog) ═══════════════════════════
+const cPct = x => Math.round(x*100)+'%';
+const cYn = v => `<span class="cs-v ${v?'cs-yes':'cs-no'}">${v?'YES':'NO'}</span>`;
+let CM_SEL = null;   // the report shown in the dialog's detail box
+// The question as asked in week `week`, with the event window spelt out.
+function consultQText(q, week){
+  if (q.kind==='plan') return q.text;
+  const [a,b] = consultWindow(week);
+  return q.text.replace('in the next three weeks', a===b ? `in week ${a}` : `in weeks ${a}–${b}`);
+}
+// The firm's answer, as delivered.
+function consultAnswer(c){
+  const f = firmOf(c.firm), q = qOf(c.q);
+  let t = `${f.ico} <b>${f.name}</b> · week ${c.week}: “${consultQText(q, c.week)}” — ${cYn(c.verdict)}, ${cPct(c.conf)} confident.`;
+  if (q.kind==='plan') t += ` Their estimate: ${q.show(c.est)}.`;
+  else t += c.verdict ? ` They expect one by the end of week ${c.to}.` : ` They expect none by the end of week ${c.to}.`;
+  return t;
+}
+// How the call turned out, once checked.
+function consultVerdictText(c){
+  const f = firmOf(c.firm), q = qOf(c.q);
+  let t = `${f.ico} ${f.name} answered ${c.verdict?'YES':'NO'} to “${consultShort(q, c.week)}” in week ${c.week} (${cPct(c.conf)} confident). `;
+  if (q.kind==='plan'){
+    t += c.planChanged
+      ? `Under the plan they reviewed it would have been ${q.show(c.truthVal)}; you then changed the plan, which gave ${q.show(c.actualVal)}. `
+      : `Outcome: ${q.show(c.actualVal)}. `;
+  } else {
+    t += c.truth ? `One arrived in week ${c.eventWeek}. ` : `None arrived by the end of week ${c.to}. `;
+  }
+  return t + `<b style="color:${c.correct?'var(--green)':'var(--red)'}">${c.correct?'Right':'Wrong'}.</b>`;
+}
+function recordText(r){
+  return r.checked ? `${r.right} of ${r.checked} right · claimed ${cPct(r.claimed)} on average` : (r.bought ? 'no calls checked yet' : 'no record yet');
+}
+function consultRemaining(){
+  const d = getDecisions();
+  return G.budget + (G.eventMods.bonusBudget||0) - d.total;
+}
+
+function updateConsultPanel(d){
+  if (!G) return;
+  d = d || getDecisions();
+  const mine = G.consults.filter(c=>c.week===G.week);
+  const open = G.consults.filter(c=>c.week<G.week && !c.resolved);
+  document.getElementById('cs-spend').textContent = G.consultCost ? fmt(G.consultCost) : '';
+  const line = (c, extra) => {
+    const f = firmOf(c.firm), q = qOf(c.q);
+    return `<div class="cs-line">${f.ico} ${consultShort(q, c.week)} ${cYn(c.verdict)} ${cPct(c.conf)}${extra||''}</div>`;
+  };
+  const btn = document.querySelector('#consult-sec .cs-open span');
+  btn.textContent = CLASSMODE && mine.length ? `📋 Consultants · ${mine.length} report${mine.length>1?'s':''}` : '📋 Commission a report…';
+  let h = CLASSMODE ? '' : mine.map(c => line(c, qOf(c.q).kind==='plan' && planSig(d)!==c.plan
+                               ? ` <span class="cs-warn">· plan changed since review</span>` : '')).join('');
+  if (!CLASSMODE) h += open.map(c => line(c, ` <span style="color:var(--text3)">· open to wk ${c.to}</span>`)).join('');
+  const rec = consultRecord().filter(r=>r.checked);
+  if (rec.length) h += `<div class="cs-rec">Record: ${rec.map(r=>`${r.firm.ico} ${r.right}/${r.checked}`).join(' · ')}</div>`;
+  document.getElementById('cs-list').innerHTML = h;
+  if (document.getElementById('consult-modal').classList.contains('open')) renderConsultGrid();
+}
+
+function openConsult(){
+  CM_SEL = null;
+  document.getElementById('cm-detail').innerHTML = 'Choose a question and a firm. Questions about the plan are answered for the plan as it stands now: set your levers first.';
+  renderConsultGrid();
+  document.getElementById('consult-modal').classList.add('open');
+}
+function closeConsult(){ document.getElementById('consult-modal').classList.remove('open'); }
+function consultOpen(){ return document.getElementById('consult-modal').classList.contains('open'); }
+
+function renderConsultGrid(){
+  const rem = consultRemaining();
+  const rec = consultRecord();
+  let h = '<div class="cm-q" style="align-self:end"><span class="cq-sub">QUESTION ↓ · FIRM →</span></div>';
+  rec.forEach(r=>{ const f=r.firm;
+    h += `<div class="cm-firm"><div class="cf-name">${f.ico} ${f.name}</div><div class="cf-fee">${fmt(f.fee)}</div>`
+       + `<div class="cf-tag">${f.tag}</div><div class="cf-rec">Record: ${recordText(r)}</div></div>`; });
+  CONSULT_QS.forEach(q=>{
+    const avail = consultAvailable(q.key, G.week);
+    h += `<div class="cm-q">${consultQText(q, G.week)}<span class="cq-sub">${q.kind==='plan'?'checked when this week runs':'checked when the window closes'}</span></div>`;
+    FIRMS.forEach(f=>{
+      const c = consultBought(f.key, q.key);
+      if (c){
+        const sel = CM_SEL===c ? ' sel' : '';
+        h += `<button class="cm-cell bought${sel}" onclick="showConsult('${f.key}','${q.key}')">${cYn(c.verdict)} · ${cPct(c.conf)}</button>`;
+      } else if (!avail){
+        h += `<button class="cm-cell" disabled title="The game ends before this window">—</button>`;
+      } else {
+        const over = f.fee > rem;
+        h += `<button class="cm-cell" ${over?'disabled title="Not enough budget left this week"':''} onclick="buyConsult('${f.key}','${q.key}')">Commission · ${fmt(f.fee)}</button>`;
+      }
+    });
+  });
+  document.getElementById('cm-grid').innerHTML = h;
+  document.getElementById('cm-budget').innerHTML = `Budget remaining this week: <b style="color:${rem<0?'var(--red)':'var(--green)'}">${rem<0?'–':''}${fmt(Math.abs(rem))}</b>`
+    + (G.consultCost ? ` · consultants ${fmt(G.consultCost)}` : '');
+}
+function buyConsult(fk, qk){
+  if (consultBought(fk, qk) || !consultAvailable(qk, G.week)) return;
+  if (firmOf(fk).fee > consultRemaining()) return;
+  const c = commissionConsult(fk, qk, getDecisions());
+  CM_SEL = c;
+  document.getElementById('cm-detail').innerHTML = consultAnswer(c);
+  onSlide();   // budget, proposal bar, panel and grid
+}
+function showConsult(fk, qk){
+  const c = consultBought(fk, qk); if (!c) return;
+  CM_SEL = c;
+  document.getElementById('cm-detail').innerHTML = consultAnswer(c)
+    + (qOf(qk).kind==='plan' && planSig(getDecisions())!==c.plan ? ` <span class="cs-warn">The plan has changed since this review.</span>` : '');
+  renderConsultGrid();
 }
 
 // ══ CHART STYLE (scales + lifts contrast in classroom mode) ═
@@ -2611,6 +2963,10 @@ function buildDebrief(){
     ${G.totalVaccinated>0?`<strong>${fmtN(G.totalVaccinated)}</strong> people were vaccinated; <strong>${fmtN(t.V)}</strong> were still vaccine-protected at the end.`:'No one was vaccinated.'}
     ${G.r0Variant>0.005?`Variants left R₀ permanently <strong>+${G.r0Variant.toFixed(2)}</strong> higher.`:''}
     Total expenditure: <strong>${fmt(G.totalSpent)}</strong>.`;
+  const cs = document.getElementById('db-consult');
+  cs.style.display = G.consults.length ? '' : 'none';
+  cs.parentElement.classList.toggle('has-consult', G.consults.length>0);
+  document.getElementById('db-consult-body').innerHTML = consultSummary();
 
   // Comparison chart
   drawCompareChart();
@@ -2769,7 +3125,12 @@ function runRecord(){
            vulnerableDeaths:Math.round(s.vDeaths), generalDeaths:Math.round(G.comp.Dg),
            payCoveredPct:+s.cover.toFixed(1), strikePenalty:s.strikePenalty, youthBurden:+s.burden.toFixed(3), schoolClosedWeeks:s.schoolWks,
            peakHospitalUtilPct:+s.peakUtil.toFixed(1),
-           totalSpent:Math.round(s.spent), budgetAvailable:Math.round(s.maxBudget) },
+           totalSpent:Math.round(s.spent), budgetAvailable:Math.round(s.maxBudget),
+           consultancyFees:Math.round(G.consults.reduce((t,c)=>t+c.fee,0)) },
+    consultancy: G.consults.map(c=>({ week:c.week, firm:firmOf(c.firm).name, question:consultQText(qOf(c.q), c.week),
+      fee:c.fee, verdict:c.verdict?'yes':'no', statedConfidence:+c.conf.toFixed(2),
+      estimate:c.est!=null?+c.est.toFixed(3):null, truth:c.truth?'yes':'no',
+      checkedWeek:c.resolvedWeek, correct:c.correct, planChangedAfterReview:c.planChanged==null?null:c.planChanged })),
     weeks_detail: G.history.filter(h=>h.week>0).map(h=>({
       week:h.week, event:h.event?h.event.title.replace(/&amp;/g,'&'):null,
       eventChoice:h.event?h.event.choice:null,
@@ -2811,10 +3172,17 @@ function exportCSV(){
   Object.entries(r.raw).forEach(([k,v])=>lines.push([k,v].map(esc).join(',')));
   lines.push('');
   lines.push('WEEK BY WEEK');
-  const dk = ['lock','shield','finance','masks','schools','travel','perm','surge','staff','test','vax','vaxPriority','epi','poe','comms','spend'];
+  const dk = ['lock','shield','finance','masks','schools','travel','perm','surge','staff','test','vax','vaxPriority','epi','poe','comms','consult','spend'];
   lines.push(['week','event','eventChoice',...dk,'economy','satisfaction','newCases','newDeaths','cumulativeDeaths','infectious','recovered','vaccinated','newlyVaccinated','variantR0','Reff','hospitalUtilPct'].join(','));
   r.weeks_detail.forEach(w=>lines.push([w.week,w.event,w.eventChoice,...dk.map(k=>(w.decisions||{})[k]),
     w.economy,w.satisfaction,w.newCases,w.newDeaths,w.cumulativeDeaths,w.infectious,w.recovered,w.vaccinated,w.newlyVaccinated,w.variantR0,w.Reff,w.hospitalUtilPct].map(esc).join(',')));
+  if (r.consultancy.length){
+    lines.push('');
+    lines.push('CONSULTANCY');
+    const ck = ['week','firm','question','fee','verdict','statedConfidence','estimate','truth','checkedWeek','correct','planChangedAfterReview'];
+    lines.push(ck.join(','));
+    r.consultancy.forEach(c=>lines.push(ck.map(k=>esc(c[k])).join(',')));
+  }
   download(runSlug()+'.csv', lines.join('\n'), 'text/csv');
 }
 function copyScorecard(){
@@ -3152,8 +3520,12 @@ function setMode(m){
   document.querySelectorAll('.mode-btn').forEach(b=>b.classList.toggle('on', b.dataset.m===m));
   if (!CLASSMODE) setDebate(false);   // debate view is a classroom-only layout
   applyViewState();
+  if (G) updateConsultPanel();
   if (document.getElementById('screen-command').classList.contains('active')) requestAnimationFrame(drawAllCharts);
-  if (document.getElementById('screen-debrief').classList.contains('active')) requestAnimationFrame(drawCompareChart);
+  if (document.getElementById('screen-debrief').classList.contains('active')){
+    document.getElementById('db-consult-body').innerHTML = consultSummary();
+    requestAnimationFrame(drawCompareChart);
+  }
 }
 function setDebate(on){
   DEBATEVIEW = !!on && CLASSMODE;
@@ -3196,6 +3568,13 @@ function updateProposalBar(){
   if (G.week >= G.sc.vaxWeek) html += cell('Vaccine', 'L'+d.vax+' · '+G.vaxPriority, d.vax?'hot':'off');
   html += `<span class="pb-cost ${rem<0?'over':''}">${rem<0?'OVER '+fmt(-rem):fmt(d.total)+' committed'}</span>`;
   html += '</div>';
+  const advice = (G.consults||[]).filter(c=>c.week===G.week);
+  if (advice.length){
+    html += '<div class="pb-row" style="margin-top:7px">';
+    advice.forEach(c=>{ const v = (c.verdict?'YES':'NO')+' '+cPct(c.conf);
+      html += cell(firmOf(c.firm).ico+' '+consultShort(qOf(c.q), c.week), v, c.verdict?'hot':''); });
+    html += '</div>';
+  }
   bar.innerHTML = html;
   bar.classList.add('on');
 }
@@ -3280,6 +3659,7 @@ window.addEventListener('keydown', e=>{
     e.preventDefault(); setMode(CLASSMODE ? 'solo' : 'class'); return;
   }
   if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (consultOpen()){ if (e.key==='Escape'){ e.preventDefault(); closeConsult(); } return; }
   const t = e.target, tag = t && t.tagName;
   if (tag==='INPUT' && t.type!=='range' && t.type!=='checkbox') return;
   if (tag==='TEXTAREA' || tag==='SELECT' || (t && t.isContentEditable)) return;
@@ -3330,6 +3710,7 @@ function restoreState(){
     if (!snap.G) return;
     G = snap.G;
     G.rng = makeRng(G.seedStr); G.forecast = null;
+    if (!G.consults){ G.consults = []; G.consultCost = 0; }
     // Rebuild the command screen exactly as the controls stood.
     SLIDERS.forEach((id,i)=>{ document.getElementById(id).value = (snap.sliders||[])[i]||0; });
     TOGGLES.forEach((id,i)=>{ document.getElementById(id).checked = !!(snap.toggles||[])[i]; });
