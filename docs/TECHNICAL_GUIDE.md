@@ -45,10 +45,11 @@ This document specifies the simulation engine, every mechanic and constant, the 
 | EVENT LIBRARY | `baseMods`, `EVENTS` |
 | STATE | `scenarioParams`, `freshComp`, `totals`, `buildEventSchedule`, `init`, `newGame` |
 | CORE MODEL | `computeStep` |
-| GAME LOOP (pure) | `decisionCost`, `beginWeek`, `pickEvent`, `openEvent`, `applyEventOption`, `stepGame` |
+| GAME LOOP (pure) | `decisionCost`, `borrowThisWeek`, `loanInterest`, `availableBudget`, `beginWeek`, `pickEvent`, `openEvent`, `applyEventOption`, `stepGame` |
 | CONSULTANCY (pure) | `FIRMS`, `CONSULT_QS`, `consultWindow`, `planSig`, `commissionConsult`, `resolveConsults`, `consultRecord` |
 | DECISIONS | `getDecisions` |
 | BUDGET + FORECAST | `onSlide`, `updateForecast` |
+| POLICY SETTERS | `setLock`, `setShield`, `setFinance`, `setBorrow`, `renderBorrow`, `setVaxPriority` |
 | ADVANCE WEEK / REPORT / EVENTS | `advanceWeek`, `buildReport`, `afterReport`, `enterWeek`, `showEventModal`, `chooseEventOption` |
 | PANELS | `showCommand`, `updateStatsPanel`, `updateTicker`, `ADVISORS` |
 | CONSULTANTS (panel + dialog) | `updateConsultPanel`, `openConsult`, `renderConsultGrid`, `buyConsult`, `showConsult`, `consultAnswer`, `consultVerdictText`, `consultSummary` |
@@ -79,6 +80,8 @@ This document specifies the simulation engine, every mechanic and constant, the 
 | `FC_ERR_BASE`, `FC_ERR_W` | 0.30; r0 0.5, comply 0.5, ifr 1.0 | Forecast input error: relative SD = 0.30 / level × weight (§6) |
 | `FC_ENSEMBLE` | 9 | Projections whose range forms the forecast band (§6) |
 | `BASE_BUDGET` | $10M | Weekly budget before the difficulty [multiplier](#g-multiplier) |
+| `BORROW_LEVELS` | 0, $1M, $2M, $3M | Emergency borrowing tiers (§5.1) |
+| `BORROW_RATE` | 1.2 | [Repayment](#g-repayment) per dollar borrowed, taken from the next week's budget: 20% [interest](#g-interest) (§5.1) |
 
 ### Resource unit costs (`RES_COST`, per level per week)
 
@@ -174,7 +177,9 @@ These are **continuous** values (floats). Displays round them.
 | `eventMods`, `eventCost`, `activeEvent`, `eventChoice` | `baseMods()`, 0, null, null | This week's event effects and the response chosen |
 | `consults`, `consultCost` | [], 0 | Every consultant's report bought (§6), and this week's fees |
 | `consultChecked` | — | Reports checked in the week just run (for the weekly report) |
-| `totalSpent` | 0 | Sum of weekly `d.total` |
+| `borrow`, `debtDue` | 0, 0 | This week's emergency borrowing tier (index into `BORROW_LEVELS`), and the [repayment](#g-repayment) due from this week's budget (§5.1) |
+| `interestPaid` | 0 | [Interest](#g-interest) paid on emergency loans so far (also included in `totalSpent`) |
+| `totalSpent` | 0 | Sum of weekly `d.total`, plus [interest](#g-interest) paid on emergency loans |
 | `forecast` | null | Array of projected points, or null |
 | `history` | `[week 0 record]` | One record per completed week |
 | `lastReport`, `eventPanel` | — | Kept so the week report and event panel can be rebuilt after a reload |
@@ -186,9 +191,11 @@ One record is pushed per week by `stepGame` (week 0 is a synthetic baseline):
 { week, S, E, I, R, V, D, newCases, newDeaths, vaxGiven, r0Variant,
   hospLoad, hospCap, Reff, Rpolicy, economy, satisfaction, compliance,
   dec: { perm, surge, staff, test, vax, epi, poe, comms, lock, shield, finance,
-         masks, schools, travel, vaxPriority, consult, spend },
+         masks, schools, travel, vaxPriority, consult, spend, borrow, repay, interest },
   event: { icon, title, choice, unionPenalty } | null }
 ```
+
+`dec.spend` is `d.total`, the money spent that week. `dec.borrow` is the amount borrowed that week, `dec.repay` the [repayment](#g-repayment) taken from that week's budget, and `dec.interest` the [interest](#g-interest) part of that [repayment](#g-repayment) (§5.1).
 
 The week-0 record sets `newCases = seed0`, `hospLoad = round(I × 0.1)`, `Reff = R0`, and `dec = null`. Because almost everyone is [susceptible](#g-susceptible) at the start, [R0](#g-r0) is also the correct immunity-adjusted value for week 0.
 
@@ -363,9 +370,38 @@ polCost = LOCK_COST[lock] + SHIELD_COST[shield] + FIN_COST[finance]
 total   = resCost + polCost + G.eventCost + G.consultCost
 ```
 
-`G.consultCost` is the sum of the consultants' fees bought this week (§6); `beginWeek` resets it to 0.
+`G.consultCost` is the sum of the consultants' fees bought this week (§6); `beginWeek` resets it to 0. `d.total` is the money **spent** this week. `decisionCost` also sets `d.borrow = borrowThisWeek()`, `d.repay = G.debtDue` and `d.interest = loanInterest(d.repay)`, which change what is available but are not spending.
 
-Available budget = `G.budget + G.eventMods.bonusBudget`. After a week runs, the Permanent Capacity slider is reset to 0, so the order is not repeated by accident. The lever's label shows the number of beds already built (`G.comp.permBeds`). `advanceWeek` returns early if `total > budget`, and `onSlide` disables the button in that case. Budget does not roll over: `G.budget` is constant for the whole game.
+The available budget has one source, `availableBudget()`:
+
+```
+availableBudget() = G.budget + G.eventMods.bonusBudget + borrowThisWeek() − G.debtDue
+```
+
+`onSlide` (budget box, header, amber warning and over-budget state), `advanceWeek`, `updateProposalBar`, `consultRemaining` (the consultants' dialog) and `tools/calibrate.js` all use it. After a week runs, the Permanent Capacity slider is reset to 0, so the order is not repeated by accident. The lever's label shows the number of beds already built (`G.comp.permBeds`). `advanceWeek` returns early if `total > availableBudget()`, and `onSlide` disables the button in that case. Budget does not roll over: `G.budget` is constant for the whole game, and unspent money is lost.
+
+### 5.1 Emergency borrowing
+
+The Weekly Budget box has a four-button control, **Emergency borrowing**: None / $1M / $2M / $3M (`BORROW_LEVELS`). It is a decision about trading the future for the present. It does not touch `computeStep`: its only effects are on the money available in each week, on recorded spending, and therefore on the Treasury [index](#g-index) (§10).
+
+```
+borrowThisWeek() = G.week < WEEKS ? BORROW_LEVELS[G.borrow] : 0
+loanInterest(r)  = round(r · (BORROW_RATE − 1) / BORROW_RATE)
+
+week w   (stepGame):  available += borrowThisWeek();  dec.borrow = that amount
+                      G.debtDue ← round(dec.borrow · BORROW_RATE);  G.borrow ← 0
+week w+1 (beginWeek): totalSpent += loanInterest(G.debtDue);  interestPaid += the same
+                      available −= G.debtDue                 (inside availableBudget)
+```
+
+- **The [repayment](#g-repayment) is compulsory** and comes off the top of the next week's budget, before anything else is spent.
+- **Rolling debt** is allowed: a government can borrow again in the week it repays, paying 20% [interest](#g-interest) each time. Borrowing $3M every week from 1 to 11 costs $6.6M in [interest](#g-interest) and leaves week 12 with $3.6M less to spend. This debt spiral is the point of the mechanic and is not blocked.
+- **Week 12** offers no borrowing, because there is no week 13 to repay it from. `borrowThisWeek()` returns 0, and `renderBorrow` shows the control disabled with a note saying why.
+- **The choice resets** to None after each week (`stepGame` sets `G.borrow ← 0`), so a loan is never repeated by accident. The [repayment](#g-repayment) due is shown from the start of the next week.
+- **Accounting.** The principal is counted once, when it is spent, through `d.total`; repaying it only reduces what can be spent the next week. The [interest](#g-interest) is new spending: `beginWeek` adds it to `G.totalSpent`, so it lowers Treasury's Value for Money exactly as wasted spending would. Borrowing has no economy or satisfaction effect.
+- **Where it shows.** The budget box adds **Borrowed** (+) and **[Repayment](#g-repayment)** (−) rows, each only when non-zero. The weekly report adds a line when money was borrowed and when a [repayment](#g-repayment) was made (noting when the debt was rolled forward). The Current Proposal bar (Debate view) shows the loan and any [repayment](#g-repayment) due. The debrief's Final Outcomes paragraph gives the total borrowed and the [interest](#g-interest) paid, if any money was borrowed.
+- **State.** `G.borrow` and `G.debtDue` are set only by the pure game loop, so `tools/calibrate.js` plays the same rules. The harness never borrows, so its output is unchanged (checked byte for byte at `--n 4000 --seeds 8`, as is `tools/consult_check.js`). `restoreState` defaults `borrow`, `debtDue` and `interestPaid` to 0 for snapshots saved before this change.
+- **The weekly report's spending note.** An earlier version of the report noted when less than half of `G.budget` was spent. It was removed before this change (commit a8fdd70), so there is no such comparison to update.
 
 `onSlide()` is the single re-render entry point for any control change. It runs: cost labels → budget box → header colour (amber below 20% remaining) → `updateForecast` → `updateStatsPanel` → `updateAdvisors` → `updateProposalBar`.
 
@@ -524,6 +560,7 @@ startGame()
 
 enterWeek() → beginWeek()
   eventMods ← baseMods(); eventCost ← 0; activeEvent ← null; consultCost ← 0
+  totalSpent += loanInterest(debtDue); interestPaid += the same      (last week's loan, §5.1)
   if week ≥ vaxWeek and vaxBank > 0: eventMods.bonusVax += vaxBank; vaxBank ← 0
   if week ≥ vaxWeek: enable the vaccine slider
   ev ← pickEvent()
@@ -537,13 +574,14 @@ buyConsult(firm, q)                             (any number of times, before RUN
   commissionConsult(firm, q, getDecisions()); consultCost += fee; onSlide()
 
 advanceWeek()                                   (RUN WEEK)
-  d ← getDecisions(); abort if over budget
+  d ← getDecisions(); abort if d.total > availableBudget()
   stepGame(d):
   res ← computeStep(G.comp, G.econX, G.satX, G.week, d, G.sc, G.eventMods)
   if week < vaxWeek: vaxBank += eventMods.bonusVax
   poeCum += d.poe; lastEpi ← d.epi
   lockStreak ← (d.lock ≥ 2) ? lockStreak+1 : 0
   push the history record; totalSpent += d.total; commit comp, economy/satisfaction and econX/satX
+  debtDue ← round(d.borrow · BORROW_RATE); borrow ← 0
   consultChecked ← resolveConsults(d, res)
   reset the Permanent Capacity slider to 0
   buildReport(); week++
@@ -652,6 +690,8 @@ Before week 1, the means fall back to the current values, and [peak](#g-peak) ut
 
 `T` always uses the three core [lobbies](#g-lobby), even in 5- and 7-lobby mode. A zero in any active [index](#g-index) makes `gov` 0.
 
+`totalSpent` includes the [interest](#g-interest) on emergency loans (§5.1), so borrowing lowers `T` through `frac` and through nothing else; no other [index](#g-index) changes for the same plan, which was checked in the [headless](#g-headless) browser. The effect is small. Before rounding and the advice penalty, `T` falls by `core · effK · interest / (BASE_BUDGET · budgetMult · 12)` while `frac` < 1: $1M of [interest](#g-interest) costs about 0.2 points when `core` is 30 and 0.5 when it is 70 (Standard). The most a game can pay, $6.6M from borrowing $3M in every week from 1 to 11, costs up to about 4 points (Hard, `core` 70). In a scripted Standard game (`core` ≈ 30), $0.6M of [interest](#g-interest) left `T` unchanged after rounding. When [interest](#g-interest) has been paid, the Treasury metric text adds `· $X interest`.
+
 Each entry in [`LOBBIES`](#g-lobby) has a `tier` (3, 5 or 7): the smallest setup [lobby](#g-lobby) count that includes it. `activeLobbies()` returns the entries with `tier ≤ SETUP.lobbies`.
 
 `cover` weights each week by the economic damage its restrictions do, which is the quantity financial support relieves in `computeStep`. It measures how much of the pay lost to restrictions was replaced: full support in every restricted week gives 100, none gives 0. With no restrictions at all, nothing is lost and `cover` is 100. The whole union [index](#g-index) is scaled by `W`, so pay cover earns credit only in proportion to how many workers survived. Before this change (2026-12-02) the [index](#g-index) was `0.6·W + 0.4·cover`, which gave doing nothing a free 40 points from the vacuous `cover` of 100 (median U 36–44 on Standard, more than the balanced strategy). It now scores 0–6.
@@ -727,7 +767,7 @@ if finance > 0: served += '+Public'
          totalDeaths, totalVaccinated, vaccineProtectedFinal, variantR0Final,
          vulnerableDeaths, generalDeaths, payCoveredPct, strikePenalty, youthBurden,
          schoolClosedWeeks, peakHospitalUtilPct, totalSpent, budgetAvailable, consultancyFees,
-         wrongAdvice, treasuryAdvicePenalty },
+         wrongAdvice, treasuryAdvicePenalty, totalBorrowed, totalInterest },
   consultancy: [ { week, firm, question, fee, verdict, statedConfidence, estimate, truth,
                    checkedWeek, correct, planChangedAfterReview } ],
   weeks_detail: [ { week, event, eventChoice, decisions, economy, satisfaction, newCases,
@@ -735,7 +775,7 @@ if finance > 0: served += '+Public'
 ```
 
 - **[JSON](#g-json)** — `JSON.stringify(runRecord(), null, 2)`.
-- **[CSV](#g-csv)** — four blocks separated by blank lines: `SUMMARY`, `LOBBY SCORES` (with a Government row), `RAW OUTCOMES` (key,value) and `WEEK BY WEEK`, plus a fifth, `CONSULTANCY`, if any report was bought (columns as in `consultancy` above). The week-by-week columns are: `week,event,eventChoice,lock,shield,finance,masks,schools,travel,perm,surge,staff,test,vax,vaxPriority,epi,poe,comms,consult,spend,economy,satisfaction,newCases,newDeaths,cumulativeDeaths,infectious,recovered,vaccinated,newlyVaccinated,variantR0,Reff,hospitalUtilPct`, where `consult` is that week's consultants' fees. Fields containing a quote, comma or newline are quoted.
+- **[CSV](#g-csv)** — four blocks separated by blank lines: `SUMMARY`, `LOBBY SCORES` (with a Government row), `RAW OUTCOMES` (key,value) and `WEEK BY WEEK`, plus a fifth, `CONSULTANCY`, if any report was bought (columns as in `consultancy` above). The week-by-week columns are: `week,event,eventChoice,lock,shield,finance,masks,schools,travel,perm,surge,staff,test,vax,vaxPriority,epi,poe,comms,consult,spend,borrow,repay,interest,economy,satisfaction,newCases,newDeaths,cumulativeDeaths,infectious,recovered,vaccinated,newlyVaccinated,variantR0,Reff,hospitalUtilPct`, where `consult` is that week's consultants' fees and `borrow, repay, interest` are that week's emergency loan, [repayment](#g-repayment) and [interest](#g-interest) (§5.1). `weeks_detail[].decisions` carries the same three fields. `totalSpent` includes [interest](#g-interest). Fields containing a quote, comma or newline are quoted.
 - **Filename** — `outbreak-<scenario key>-<difficulty key>-<seed with non-alphanumerics removed>.{json,csv}`.
 - **Copy** — a fixed-width text summary through `navigator.clipboard`, falling back to `execCommand('copy')` and then `window.prompt`.
 - **Print** — the `@media print` rules hide every screen except the scorecard and use a light, single-column layout.
@@ -759,6 +799,7 @@ All charts are drawn with the [Canvas 2D API](#g-canvas) without a library. `set
 `setMode('class')` sets `html[data-mode="class"]`. The [CSS](#g-html) overrides:
 - enlarge type and controls;
 - hide `.res-fx`, `#advisors-sec` and `#model-notes`, and also `.pol-note` at heights of 950px or less;
+- at heights of 950px or less, tighten the resource and budget rows and put the emergency borrowing label on the same line as its four buttons (the [repayment](#g-repayment) hint is hidden; the Borrowed and [Repayment](#g-repayment) rows carry the figures). With every budget row shown, the left column fits without scrolling at 1920×1080 and 1280×800 (`.p-left` `scrollHeight` = `clientHeight`);
 - narrow the side panels on screens 1500px or 1150px wide or less.
 
 The chart helpers `CFS` (font ×1.8), `CLW` (line ×1.9), `CDOT` (dot ×1.7), `CPAD` (padding) and `CC` (a high-contrast palette) scale the [canvas](#g-canvas) output.
@@ -886,6 +927,8 @@ The terms below appear in this guide or in the code, and are not plain English. 
 
 | Term | Definition |
 |---|---|
+| <a id="g-interest"></a>**Interest** | The extra amount paid back on top of a loan. Here 20% of an emergency loan, taken from the next week's budget and counted as spending. |
+| <a id="g-repayment"></a>**Repayment** | Paying back a loan. Here the amount borrowed × 1.2, taken from the next week's budget before anything else is spent. |
 | <a id="g-unrounded-value"></a>**Unrounded (exact) value** | A number kept with its decimal places instead of being rounded to a whole number. |
 | <a id="g-explicit-euler-method"></a>**Explicit Euler method** | A simple way to step equations forward in time: the change over a short step is the current rate multiplied by the step length. |
 | <a id="g-sub-step"></a>**Sub-step / dt** | One of the 7 short (daily) steps inside each simulated week. `dt` is the step length, 1/7 of a week. Smaller steps reduce numerical error. |

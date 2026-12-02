@@ -51,7 +51,7 @@ const section = (from, to) => {
 };
 const code = section('// ══ CONSTANTS', '// ══ DECISIONS FROM DOM')
            + section('// ══ FORMATTERS', '// ══ BUDGET')
-           + `;globalThis.API = { newGame, beginWeek, openEvent, applyEventOption, decisionCost, stepGame,
+           + `;globalThis.API = { newGame, beginWeek, openEvent, applyEventOption, decisionCost, stepGame, availableBudget,
                 computeLobbyScores, activeLobbies, gradeOf, makeRng, LOBBIES, LOBBY_CAL, SCENARIOS, DIFFICULTIES,
                 HOSP_G, HOSP_V, CAP_BASE, BASE_BUDGET, WEEKS,
                 get G(){ return G; }, setup(x){ SETUP = x; } };`;
@@ -120,7 +120,7 @@ const BAD  = ['nothing','strict'];
 // Drops levers in a random order until the week's spend fits the budget.
 function fitBudget(d, G, rng){
   if (G.week < G.sc.vaxWeek) d.vax = 0;
-  const budget = () => G.budget + (G.eventMods.bonusBudget||0);
+  const budget = () => A.availableBudget();
   A.decisionCost(d);
   let guard = 0;
   while (d.total > budget() && guard++ < 200){
@@ -147,7 +147,7 @@ function play(scenario, difficulty, seed, policy, evMode, rng){
       A.applyEventOption(pick);
     }
     const d = fitBudget(policy(G), G, rng);
-    if (d.total > G.budget + (G.eventMods.bonusBudget||0)) { // event cost alone exceeds budget: spend nothing else
+    if (d.total > A.availableBudget()) { // event cost alone exceeds budget: spend nothing else
       Object.assign(d, blank()); A.decisionCost(d);
     }
     A.stepGame(d);

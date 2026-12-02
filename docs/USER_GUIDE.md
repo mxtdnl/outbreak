@@ -170,6 +170,12 @@ Public messaging: adverts, briefings and announcements. This raises **[complianc
 ### Weekly Budget box
 Shows your income for the week, your spending on resources, policies, any event response and any [consultants](#g-consultant)' fees, and what remains. If the remaining figure is red, you cannot run the week until you cut something.
 
+**[Emergency borrowing](#g-emergency-borrowing).** Under the totals are four buttons: None, $1M, $2M and $3M. Borrowing adds that money to this week's [budget](#g-budget). Next week you must pay back **1.2 times** what you borrowed (20% [interest](#g-interest)) before you can spend anything else: borrow $2M now and $2.4M comes off next week's [budget](#g-budget). The box shows a **Borrowed** line this week and a **[Repayment](#g-repayment)** line next week. The choice goes back to None after each week. You can borrow again while you are paying back, but you pay the extra 20% each time. You cannot borrow in week 12, because there is no week 13 to pay it back. The [interest](#g-interest) counts as money spent.
+
+![The weekly budget box with a loan and a repayment](images/budget-borrow.png)
+
+*Borrowing $1M while repaying last week's $2M loan.*
+
 ![The weekly budget box](images/budget.png)
 
 *Within [budget](#g-budget).*
@@ -428,6 +434,9 @@ You can **copy**, **download** (as a spreadsheet file or a data file) or **print
 | Term | Plain-English meaning |
 |---|---|
 | <a id="g-budget"></a>**Budget** | The money you can spend each week. Unspent money is lost |
+| <a id="g-emergency-borrowing"></a>**Emergency borrowing** | Extra money added to this week's [budget](#g-budget), paid back next week with 20% [interest](#g-interest). Not available in week 12 |
+| <a id="g-interest"></a>**Interest** | The extra 20% paid back on top of an emergency loan. It counts as money spent |
+| <a id="g-repayment"></a>**Repayment** | Paying back a loan: 1.2 times the amount borrowed, taken from next week's [budget](#g-budget) before anything else |
 | <a id="g-capture"></a>**Capture / captured** | When a government ends up serving one interest group at the expense of others |
 | <a id="g-capture-spread"></a>**Capture spread** | The gap between the best- and worst-scoring interest groups |
 | <a id="g-clinically-vulnerable"></a>**Clinically vulnerable** | People much more likely to become seriously ill or die if infected, such as the elderly |
