@@ -117,7 +117,7 @@ Press **ASSUME COMMAND** to begin.
 | **News ticker** | Scrolling headlines about the current situation |
 | **Left side** | Your **resources**: sliders, plus a breakdown of your weekly [budget](#g-budget) |
 | **Middle** | Population figures, hospital use, the economy and [satisfaction](#g-satisfaction) scores, the [forecast](#g-forecast), and four charts |
-| **Right side** | Your **policies**, plus advisors who give you advice (in Solo mode) |
+| **Right side** | Your **policies**, **expert [consultants](#g-consultant)** you can pay for advice, and advisors who give free advice (in Solo mode) |
 | **Bottom** | The **RUN WEEK →** button. It is greyed out while you are over [budget](#g-budget) |
 
 If your facilitator is projecting the game in **Classroom mode**, the screen uses larger text and hides the descriptions. They may also switch to **Debate view**, which hides the controls and shows a summary of the plan on the table while the room argues:
@@ -150,7 +150,7 @@ More doctors and nurses. This lowers the **[fatality rate](#g-fatality-rate)**, 
 Finding infected people quickly and tracing their contacts (the people they have been near) so they can isolate. Each level cuts the spread of the disease by 5.5%. This works whether or not the public is following the rules.
 
 ### Vaccination: $1.0M per level
-Available from **week 4** (week 5 in Fast & Deadly). Each level vaccinates about **10,000 people a week**. Vaccinated people become **[immune](#g-immune)**, meaning protected against catching it.
+Available from **week 4** (week 5 in Fast & Deadly). Each level vaccinates about **10,000 people a week**. [Vaccinated](#g-vaccinated) people become **[immune](#g-immune)**, meaning protected against catching it.
 > [Immunity](#g-immune) **wears off over time** ("[waning immunity](#g-waning-immunity)"). In this game, vaccine [immunity](#g-immune) wears off at the same speed as [immunity](#g-immune) from having had the disease. In Slow Burn it wears off quickly.
 
 Below the slider, choose who goes first:
@@ -159,7 +159,7 @@ Below the slider, choose who goes first:
 - **Balanced:** both groups at once.
 
 ### Epidemic Modelling: $0.5M per level
-Pays for experts to **[forecast](#g-forecast)**, or predict, what will happen next. **Paying this week gives you [forecasts](#g-forecast) from next week onwards.** A higher level lets you see further ahead, with a narrower range shown around the prediction. At level 3 or above, your experts also give you early warning of a more contagious [variant](#g-variant), which makes it less damaging when it arrives. See [§9](#9-forecasts).
+Pays for experts to **[forecast](#g-forecast)**, or predict, what will happen next. **Paying this week gives you [forecasts](#g-forecast) from next week onwards.** A higher level lets you see further ahead and makes the prediction **more accurate**, with a narrower range shown around it. At level 3 or above, your experts also give you early warning of a more contagious [variant](#g-variant), which makes it less damaging when it arrives. See [§9](#9-forecasts).
 
 ### Port-of-Entry Screening: $0.5M per level
 Checking people arriving at the city's borders: airports, stations and ports. It slightly slows the spread every week. Its main value is that **it builds up over time**. When a new, more contagious version of the disease (a **[variant](#g-variant)**) arrives, every level-week of screening you have already paid for makes it weaker, up to 75% weaker. The first [variant](#g-variant) always arrives in week 3, 4 or 5, so screening needs to start early. It costs the economy a little.
@@ -168,7 +168,7 @@ Checking people arriving at the city's borders: airports, stations and ports. It
 Public messaging: adverts, briefings and announcements. This raises **[compliance](#g-compliance)**, the share of people who actually follow your rules. With no communications, only 55% of people comply, so your rules only work about half as well as they could. At level 5, everyone complies. It also improves [public satisfaction](#g-satisfaction) slightly while any restrictions are in place.
 
 ### Weekly Budget box
-Shows your income for the week, your spending on resources, policies and any event response, and what remains. If the remaining figure is red, you cannot run the week until you cut something.
+Shows your income for the week, your spending on resources, policies, any event response and any [consultants](#g-consultant)' fees, and what remains. If the remaining figure is red, you cannot run the week until you cut something.
 
 ![The weekly budget box](images/budget.png)
 
@@ -281,16 +281,50 @@ Both scores run from 0 to 100. Green or purple is good (70+), amber is weak (40�
 ### Advisors (Solo mode)
 Three advisors give advice based on the current situation: an **[epidemiologist](#g-epidemiologist)** (a disease expert), a **treasurer** (in charge of the city's finances) and a **communications chief**. Each sees only their own side of the problem, so they may disagree.
 
+### Expert consultants (paid advice)
+Under the policies, **Commission a report…** opens a table of five questions and three consulting firms. Click a cell to buy that firm's answer to that question. The fee comes out of **this week's** [budget](#g-budget) straight away and is not refunded.
+
+![The consultants' dialog](images/consultants.png)
+
+*The [consultants](#g-consultant)' dialog in week 5. Bought reports show the verdict and the firm's [stated confidence](#g-confidence); each firm's record so far is under its name.*
+
+| Question | When it is checked |
+|---|---|
+| Will the plan as it stands bring [Rₑ](#g-re) below 1 this week? | When you run the week |
+| Will hospitals [overflow](#g-overflow) this week under the plan as it stands? | When you run the week |
+| Will a new [variant](#g-variant) emerge in the next three weeks? | When one arrives, or when the three weeks are up |
+| Will a burnout, misinformation or lockdown-fatigue crisis hit in the next three weeks? | The same |
+| Will outside help (an aid grant or extra vaccine supply) arrive in the next three weeks? | The same |
+
+| Firm | Fee per report | Description |
+|---|---|---|
+| Varrow & Teal | $0.8M | Senior [epidemiologists](#g-epidemiologist). Slow, careful, expensive |
+| Kestrand Analytics | $0.4M | Data-science boutique. Good models, thin field knowledge |
+| Quickline Strategy | $0.15M | Generalist management [consultants](#g-consultant). Fast, confident answers |
+
+Each report gives a **YES or NO** and how confident the firm says it is. The two questions about your plan also give the firm's estimate, for example "[Rₑ](#g-re) 0.94".
+
+- **Advice can be wrong.** The firms differ in how often they are right, and a firm's confidence is its own claim: a firm can sound very sure and still be wrong often. The game does not tell you which firm is best. You find out from their **record**, which builds up as their calls are checked.
+- The plan questions are answered for **the plan as it stands when you buy the report**, so set your levers first. If you change the plan afterwards, the panel says "plan changed since review", and the check is made against the plan the firm reviewed.
+- You can buy each firm's answer to each question once per week. Asking two or three firms the same question is allowed, and is one way to judge an answer.
+- The panel under **Commission a report…** lists this week's answers, earlier answers still waiting to be checked, and each firm's record (for example "2/3": two of three calls right). In Classroom mode it shows the number of reports and the record only; the answers are in the dialog and, in Debate view, in the Current Proposal bar.
+- The [consultants](#g-consultant) change nothing in the [epidemic](#g-epidemic) itself. They cost money, and they can change what you decide.
+- **Wrong advice costs the Treasury.** If the Treasury is one of the [lobbies](#g-lobby) scoring you, every call that turns out wrong takes 2 points off its score (up to 20). The dialog reminds you, and the weekly report says when it happens.
+
+![The consultants' panel](images/consult-panel.png)
+
+*The [consultants](#g-consultant)' panel during week 5.*
+
 ---
 
 ## 9. Forecasts
 
-If you paid for **[Epidemic Modelling](#g-epidemic-modelling) last week**, the strip above the [epidemic curve](#g-epidemic-curve) shows what will happen **next week if you commit to your current plan**: new cases, deaths, economy, [satisfaction](#g-satisfaction), hospital use and [Rₑ](#g-re). It also shows how things will stand a few weeks ahead.
+If you paid for **[Epidemic Modelling](#g-epidemic-modelling) last week**, the strip above the [epidemic curve](#g-epidemic-curve) shows your modellers' **estimate** of what will happen **next week if you commit to your current plan**: new cases, deaths, economy, [satisfaction](#g-satisfaction), hospital use and [Rₑ](#g-re). It also shows how things will stand a few weeks ahead.
 
 - The [forecast](#g-forecast) **updates as you move the sliders**, so you can try out different plans before you commit.
-- **Next week's figures are exact** if you don't change your plan. They already include any event you are dealing with this week.
-- Weeks after that assume you keep the same plan and that **no new events happen**, so they can turn out differently.
-- The shaded band around the [forecast](#g-forecast) line is an **[indicative range](#g-indicative-range)**: a rough guide to how far things might move, not a precise prediction. More modelling gives a narrower range and a longer view (3 to 6 weeks).
+- **The [forecast](#g-forecast) is an estimate, and can be wrong.** Your modellers can misjudge how fast the disease spreads, how many people follow the rules, and how deadly it is. The less you pay for modelling, the bigger their mistakes; the strip shows how big. It already includes any event you are dealing with this week.
+- Weeks after that also assume you keep the same plan and that **no new events happen**, so they can turn out further from the estimate.
+- The shaded band around the [forecast](#g-forecast) line is the **range** of outcomes your modellers think likely. The real result lands inside it about 8 times in 10. More modelling gives a narrower range, a more accurate estimate and a longer view (3 to 6 weeks).
 - If you set modelling to 0, the [forecast](#g-forecast) stops next week.
 
 You have to pay for modelling **before** you need it.
@@ -303,7 +337,7 @@ You have to pay for modelling **before** you need it.
 
 *An event card. The teal text shows how earlier choices have softened the blow.*
 
-Events appear as a card at the start of a week. At most one happens per week. You **must** choose a response. Any cost comes out of this week's [budget](#g-budget), and **the effects last for this week only**.
+Events appear as a card at the start of a week. At most one happens per week. You **must** choose a response. Any cost comes out of this week's [budget](#g-budget), and **the effects last for this week only**, except for a [variant](#g-variant), which lasts for the rest of the game.
 
 **Some events are planned in advance** (fixed by the [seed](#g-seed)). A more contagious [variant](#g-variant) always appears in week 3, 4 or 5.
 
@@ -321,15 +355,15 @@ These only happen in weeks without a planned event, and never two weeks running.
 
 | Event | What it does | Options (cheapest last) |
 |---|---|---|
-| **More Transmissible [Variant](#g-variant)** | A one-week surge in how easily the disease spreads. Earlier border screening, and modelling at level 3+, make it weaker | Close borders ($1.5M) · targeted containment ($0.7M) · monitor only (free) |
-| **Healthcare Worker Burnout** | Exhausted staff mean more deaths this week. Only your response changes how bad it is | Retention bonuses ($1.2M) · redeploy reserves ($0.5M) · push through (free, and [satisfaction](#g-satisfaction) falls) |
-| **Misinformation Surge** | False information spreads, so fewer people follow the rules this week. Only your response changes how bad it is | Counter-messaging ($1.0M) · trusted local voices ($0.4M) · ignore it (free, and [satisfaction](#g-satisfaction) falls) |
+| **More Transmissible [Variant](#g-variant)** | The disease spreads more easily **for the rest of the game**. Earlier border screening, and modelling at level 3+, make the rise smaller. Your response decides how quickly it takes hold. A second [variant](#g-variant) adds to the first, up to a limit | Close borders ($1.5M) · targeted containment ($0.7M) · monitor only (free) |
+| **Healthcare Worker Burnout** | Exhausted staff mean more deaths this week. Medical Staff funded **last week** softens it before you choose | Retention bonuses ($1.2M) · redeploy reserves ($0.5M) · push through (free, and [satisfaction](#g-satisfaction) falls) |
+| **Misinformation Surge** | False information spreads, so fewer people follow the rules this week. Public Communications funded **last week** softens it before you choose | Counter-messaging ($1.0M) · trusted local voices ($0.4M) · ignore it (free, and [satisfaction](#g-satisfaction) falls) |
 | **[Lockdown](#g-lockdown) Fatigue** | People are tired of restrictions, so [lockdown](#g-lockdown) works less well | Support package ($1.0M) · renewed messaging ($0.5M) · do nothing (free, and [satisfaction](#g-satisfaction) falls) |
 | **International Aid Grant** (good news) | Extra money this week | $4M extra · or $3M extra plus 8,000 vaccine doses |
 | **Vaccine Supply Windfall** (good news) | Extra vaccine doses this week | Fast-track ($0.4M, 22,000 doses) · standard (free, 13,000 doses) |
-| **Anti-Restriction Protests** | [Satisfaction](#g-satisfaction) and [compliance](#g-compliance) hit | Ease restrictions (free, [lockdown](#g-lockdown) weaker) · hold firm (free, big [satisfaction](#g-satisfaction) loss) · dialogue and support ($1.0M) |
+| **Anti-Restriction Protests** | [Satisfaction](#g-satisfaction) and [compliance](#g-compliance) hit, harder on higher difficulties | Ease restrictions (free, [lockdown](#g-lockdown) weaker) · hold firm (free, big [satisfaction](#g-satisfaction) loss) · dialogue and support ($1.0M) |
 | **[Super-Spreader](#g-super-spreader) Cluster** | A sudden jump of about 9,000 or more infections | Mass testing ($1.2M) · local [lockdown](#g-lockdown) ($0.5M) · [contact tracing](#g-contact-tracing) only (free) |
-| **Hospital Staff Walkout** | Fewer working hospital beds this week | Meet demands ($1.2M) · agency and military staff ($0.5M) · refuse (free, big capacity loss). When Trade Unions score you, agency staff costs 4 of their points and refusing costs 8 |
+| **Hospital Staff Walkout** | Fewer working hospital beds this week, more on higher difficulties | Meet demands ($1.2M) · agency and military staff ($0.5M) · refuse (free, big capacity loss). When Trade Unions score you, agency staff costs 4 of their points and refusing costs 8 |
 
 The card tells you, in teal text, when an earlier investment has softened the blow.
 
@@ -340,7 +374,7 @@ The card tells you, in teal text, when an earlier investment has softened the bl
 ## 11. After the game
 
 ### Weekly report (after every week)
-Shows new cases, deaths, hospital use, [Rₑ](#g-re), the economy and [satisfaction](#g-satisfaction), with the change from last week, a short **intelligence report** (a summary of what happened and any warnings), and a **reflection question** to think or talk about.
+Shows new cases, deaths, hospital use, [Rₑ](#g-re), the economy and [satisfaction](#g-satisfaction), with the change from last week, a short **intelligence report** (a summary of what happened and any warnings), and a **reflection question** to think or talk about. If any [consultant](#g-consultant)'s call was checked that week, the intelligence report says what they said, what happened, and whether they were right.
 
 ![A weekly report](images/report.png)
 
@@ -355,6 +389,7 @@ Shows new cases, deaths, hospital use, [Rₑ](#g-re), the economy and [satisfact
 - A **letter grade** from A+ to F, based on a **[composite score](#g-composite-score)**, a single number made by combining several. It is 40% deaths, 30% final economy and 30% final [satisfaction](#g-satisfaction). The deaths part drops to 0 at 10,000 deaths.
 - A chart comparing your outbreak with three example strategies, each played without any events: **do nothing**, **strict [lockdown](#g-lockdown) only**, and a **balanced** approach. The balanced example is labelled "no [budget](#g-budget) limit": it costs more than any weekly [budget](#g-budget), so you could not actually afford it.
 - A summary of your results and some discussion questions.
+- If you bought any expert reports, an **Expert Advice** box: how many you bought, what they cost, and each firm's record against the confidence it claimed.
 
 ### Class Scorecard
 
@@ -399,6 +434,8 @@ You can **copy**, **download** (as a spreadsheet file or a data file) or **print
 | <a id="g-compartment"></a>**Compartment** | One of the groups people are sorted into: [susceptible](#g-susceptible), [exposed](#g-exposed), [infectious](#g-infectious), [recovered](#g-recovered) or dead |
 | <a id="g-compliance"></a>**Compliance** | The share of people who actually follow your rules |
 | <a id="g-composite-score"></a>**Composite score** | One score made by combining several others |
+| <a id="g-confidence"></a>**Confidence (stated)** | How sure a [consultant](#g-consultant) says they are about an answer, as a percentage. It is their claim, not a guarantee: a well-calibrated firm that says 80% is right about 80% of the time |
+| <a id="g-consultant"></a>**Consultant** | An outside expert you pay for advice on one question. Consultants can be wrong |
 | <a id="g-contact-tracing"></a>**Contact tracing** | Finding the people an infected person has been near, so they can isolate |
 | <a id="g-cumulative"></a>**Cumulative (cum.)** | A running total |
 | <a id="g-economy-index"></a>**Economy Index** | A score from 0 to 100 for the health of the city's economy |
@@ -410,11 +447,11 @@ You can **copy**, **download** (as a spreadsheet file or a data file) or **print
 | <a id="g-exposed"></a>**Exposed** | Has caught the disease but cannot pass it on yet |
 | <a id="g-fatality-rate"></a>**Fatality rate** | The share of infected people who die |
 | <a id="g-forecast"></a>**Forecast** | A prediction of what will happen in the coming weeks |
+| <a id="g-forecast-range"></a>**Forecast range** | The shaded band around a [forecast](#g-forecast): the outcomes the modellers think likely. The real result lands inside it about 8 times in 10 |
 | <a id="g-geometric-mean"></a>**Geometric mean** | A kind of average where one very low score pulls the total down a lot, and a zero makes it zero |
 | <a id="g-horizon"></a>**Horizon** | How many weeks ahead a [forecast](#g-forecast) can see |
 | <a id="g-hospital-load"></a>**Hospital load** | How full the hospitals are, as a percentage of available beds |
 | <a id="g-immune"></a>**Immune / immunity** | Protected from catching the disease, for now |
-| <a id="g-indicative-range"></a>**Indicative range** | A rough guide to how far a [forecast](#g-forecast) might be off, not a precise prediction |
 | <a id="g-index"></a>**Index** | A score on a fixed scale, here 0 to 100 |
 | <a id="g-infectious"></a>**Infectious** | Can pass the disease on to others |
 | <a id="g-lobby"></a>**Lobby** | An interest group that pushes the government to serve its interests |
@@ -439,6 +476,6 @@ You can **copy**, **download** (as a spreadsheet file or a data file) or **print
 | <a id="g-threshold"></a>**Threshold** | A level that, once crossed, changes what happens. For R, the threshold is 1 |
 | <a id="g-transmission"></a>**Transmission** | The spread of the disease from person to person |
 | <a id="g-vaccinated"></a>**Vaccinated** | Protected by a vaccine and currently [immune](#g-immune). Tracked separately from [recovered](#g-recovered), because vaccine protection wears off more slowly |
-| <a id="g-vaccination-priority"></a>**Vaccination priority** | Which group gets vaccinated first |
+| <a id="g-vaccination-priority"></a>**Vaccination priority** | Which group gets [vaccinated](#g-vaccinated) first |
 | <a id="g-variant"></a>**Variant** | A new version of the disease, here one that spreads more easily |
 | <a id="g-waning-immunity"></a>**Waning immunity** | Protection from the disease wearing off over time |

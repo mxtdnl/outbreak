@@ -33,7 +33,7 @@ Before the session, read [§19](#19-model-behaviours-to-pre-empt). It lists the 
 8. [The weekly budget](#8-the-weekly-budget)
 9. [Reading the centre panel](#9-reading-the-centre-panel)
 10. [Forecasting](#10-forecasting)
-11. [Advisors, situation panel and model notes](#11-advisors-situation-panel-and-model-notes)
+11. [Advisors, consultants, situation panel and model notes](#11-advisors-consultants-situation-panel-and-model-notes)
 12. [Screen 3 — Events](#12-screen-3--events)
 13. [Screen 4 — Weekly report](#13-screen-4--weekly-report)
 14. [Screen 5 — Debrief](#14-screen-5--debrief)
@@ -214,10 +214,10 @@ Resources are charged **every week they are set above zero**. The exception is P
 ### Vaccination — $1.0M per level per week
 - **Locked** (greyed out) until the [scenario](#g-scenario)'s vaccine week (week 4, or week 5 for Fast & Deadly).
 - Each level immunises about **10,000 [susceptible](#g-susceptible) people per week**, so 50,000 per week at level 5.
-- Vaccinated people become [immune](#g-immune), but that [immunity](#g-immune) **wears off more slowly than natural [immunity](#g-immune)** (about half the rate: for example 1% per week against 2% in Novel Respiratory). The lever's description states both figures for the [scenario](#g-scenario). In Slow Burn, vaccine protection still fades at 4% per week (natural 9%), so vaccination needs to be sustained.
+- [Vaccinated](#g-vaccinated) people become [immune](#g-immune), but that [immunity](#g-immune) **wears off more slowly than natural [immunity](#g-immune)** (about half the rate: for example 1% per week against 2% in Novel Respiratory). The lever's description states both figures for the [scenario](#g-scenario). In Slow Burn, vaccine protection still fades at 4% per week (natural 9%), so vaccination needs to be sustained.
 - **Prioritisation** (three buttons below the slider) decides who gets doses first:
 
-| Option | Who is vaccinated first | Effect |
+| Option | Who is [vaccinated](#g-vaccinated) first | Effect |
 |---|---|---|
 | **Elderly first** (default) | All [susceptible](#g-susceptible) vulnerable people, then the general group | Cuts deaths fastest |
 | **Balanced** | Both groups in proportion to how many are still [susceptible](#g-susceptible) | A middle course |
@@ -227,8 +227,8 @@ Bonus doses from events also follow this setting. Doses received **before** the 
 
 ### Epidemic Modelling — $0.5M per level per week
 - Funds the **[forecast](#g-forecast)**. Modelling is **bought a week in advance**: what you fund this week produces projections **next** week. See [§10](#10-forecasting).
-- Higher levels give a longer [forecast](#g-forecast) [horizon](#g-horizon) and a narrower [indicative range](#g-indicative-range).
-- At **level 3 or higher**, your modelling team spots [variants](#g-variant) early, which makes a [variant](#g-variant) event less severe (see [§12](#12-screen-3--events)).
+- Higher levels give a longer [forecast](#g-forecast) [horizon](#g-horizon), a narrower band **and a more accurate [forecast](#g-forecast)**: low levels misjudge [R₀](#g-r0), [compliance](#g-compliance) and fatality by more.
+- At **level 3 or higher**, your modelling team spots [variants](#g-variant) early, which reduces a [variant](#g-variant)'s lasting [R₀](#g-r0) rise (see [§12](#12-screen-3--events)).
 - If you defund it, the [forecast](#g-forecast) stops the following week.
 
 ### Port-of-Entry Screening — $0.5M per level per week
@@ -318,6 +318,7 @@ The **Weekly [Budget](#g-budget)** box under the sliders shows:
 | Resources | Total of all slider costs |
 | Policies | Total of all policy costs |
 | Event response | The cost of the option you chose for this week's event (shown only if it is above zero) |
+| [Consultants](#g-consultant) | Fees for expert reports bought this week (shown only if any were bought; [§11](#expert-consultants)) |
 | Remaining | What is left; turns red if negative |
 
 Rules:
@@ -419,21 +420,23 @@ A stacked area chart of the whole population as percentages: [Susceptible](#g-su
 |---|---|
 | Not funded last week, not funded now | "[Forecast](#g-forecast) — locked" |
 | Not funded last week, funded now | "[Forecast](#g-forecast) — active next week" |
-| Funded last week | A projection of next week if you commit to the current plan: new cases, deaths, economy (with change), [satisfaction](#g-satisfaction) (with change), [hospital load](#g-hospital-load) and [Rₑ](#g-re), then the position at the end of the [horizon](#g-horizon), the [horizon](#g-horizon) length and the [indicative range](#g-indicative-range) |
+| Funded last week | An **estimated** projection of next week if you commit to the current plan: new cases, deaths, economy (with change), [satisfaction](#g-satisfaction) (with change), [hospital load](#g-hospital-load) and [Rₑ](#g-re), then the position at the end of the [horizon](#g-horizon), the [horizon](#g-horizon) length, the size of the modellers' error and the band |
 
 The projection **updates live** as you move sliders and change policies, so you can compare plans before you commit to one.
 
-### Horizon and band by level funded last week
+### Horizon, error and band by level funded last week
 
-| Level | [Horizon](#g-horizon) | [Indicative range](#g-indicative-range) (± per week ahead) |
-|---|---|---|
-| 1 | 3 weeks | ±30% |
-| 2 | 4 weeks | ±15% |
-| 3 | 5 weeks | ±10% |
-| 4 | 6 weeks | ±7.5% |
-| 5 | 6 weeks | ±6% |
+The modellers estimate [R₀](#g-r0), [compliance](#g-compliance) and fatality with an error that shrinks as the level rises. The error is fixed for the week, so the projection does not flicker as sliders move.
 
-The range widens with each week further ahead. Below level 3, the strip adds "raise modelling to see further". The range is indicative: it is a visual guide to how far the projection might move, not a statistical interval.
+| Level | [Horizon](#g-horizon) | Error in [R₀](#g-r0) and [compliance](#g-compliance) (1 SD) | Error in fatality (1 SD) |
+|---|---|---|---|
+| 1 | 3 weeks | ±15% | ±30% |
+| 2 | 4 weeks | ±7.5% | ±15% |
+| 3 | 5 weeks | ±5% | ±10% |
+| 4 | 6 weeks | ±3.75% | ±7.5% |
+| 5 | 6 weeks | ±3% | ±6% |
+
+The shaded band is the range of nine projections made with different errors of the same size. The true outcome falls inside it about 80% of the time, and the strip says so. Below level 3, the strip adds "raise modelling to see further".
 
 ### What the forecast assumes
 - You keep **exactly the current plan** for every future week, except that a one-off Permanent Capacity order is not repeated.
@@ -441,7 +444,7 @@ The range widens with each week further ahead. Below level 3, the strip adds "ra
 - **No further events occur** after this week.
 - Vaccination counts only if it is already available this week.
 
-If your plan does not change, the next-week projection matches what actually happens, including in event weeks, and the strip says so. Differences further ahead come from later events and from your own later changes. Higher modelling buys a longer view and a narrower range, not a more accurate next week. See the Technical Guide, §6.
+Even with an unchanged plan, the next-week projection is an **estimate**: at level 1 it can be noticeably off, at level 5 it is close. Further ahead, later events and your own later changes add to the difference. Higher modelling buys a longer view, a narrower band and a more accurate central line. See the Technical Guide, §6.
 
 Warnings in the strip:
 - **"modelling unfunded this week — [forecast](#g-forecast) stops next week"** when the slider is at 0.
@@ -449,7 +452,7 @@ Warnings in the strip:
 
 ---
 
-## 11. Advisors, situation panel and model notes
+## 11. Advisors, consultants, situation panel and model notes
 
 ### Consult Advisors (Solo mode only)
 Click an advisor to open or close their advice. Advice updates as you change your plan.
@@ -460,7 +463,45 @@ Click an advisor to open or close their advice. Advice updates as you change you
 | Okonkwo | City Treasurer | Economy below 40, the cost of strict [lockdown](#g-lockdown), the value of permanent capacity |
 | Vance | Communications Chief | [Satisfaction](#g-satisfaction) below 40, restrictions with communications below level 2 |
 
-Advisors each see one side of the problem and can contradict each other.
+Advisors each see one side of the problem and can contradict each other. They are free and are never checked against what happens.
+
+### Expert Consultants
+Below the policy levers, **Commission a report…** opens a dialog of five closed questions and three fictional firms. Each cell buys one firm's answer to one question for this week: a YES or NO verdict, the firm's [stated confidence](#g-confidence), and, for the two plan questions, its estimate. The fee is charged to this week's [budget](#g-budget) at once and is not refunded.
+
+![The consultants' dialog](images/consultants.png)
+
+*The dialog in week 5. Each firm's record so far is shown under its name.*
+
+| Question | Truth | Checked |
+|---|---|---|
+| Will the plan as it stands bring [Rₑ](#g-re) below 1 this week? | The week run on the plan the firm reviewed | When the week runs |
+| Will hospitals [overflow](#g-overflow) this week under the plan as it stands? | The same ([peak](#g-peak) bed demand above capacity) | When the week runs |
+| Will a new [variant](#g-variant) emerge in the next three weeks? | The [scheduled events](#g-scheduled-event) | When one arrives, or when the window closes |
+| Will a burnout, misinformation or lockdown-fatigue crisis hit in the next three weeks? | The same | The same |
+| Will outside help (aid or extra vaccine) arrive in the next three weeks? | The same | The same |
+
+The three-week window never runs past week 12, so in week 11 it covers week 12 only, and in week 12 the three event questions cannot be bought. Every call is therefore checked by the end of the game.
+
+| Firm | Fee | Right on event questions (claims) | Right on plan questions (claims) | Plan questions near the threshold |
+|---|---|---|---|---|
+| Varrow & Teal | $0.8M | about 77% (73–81%, honest) | about 78% (77%) | about 61% |
+| Kestrand Analytics | $0.4M | about 64% (58–70%, honest) | about 68% (66%) | about 48% |
+| Quickline Strategy | $0.15M | about 44% (88–96%, **overconfident**) | about 57% (96%) | about 39% |
+
+**Participants are not shown this table.** They see only the fee, a one-line description and each firm's record, which builds up as calls are checked: in the weekly report ("CONSULTANCY CHECK"), in the panel, and in the dialog. No firm is right more than about 80% of the time. On plan questions each firm has a blunder rate (20%, 28% and 35%) in which it misreads the situation and gives a plausible estimate on the wrong side of 1, and its ordinary estimates are less reliable still when the true value is close to 1 ("near the threshold": within 25% of it). The figures come from 1,500 simulated games with random plans (`node tools/consult_check.js`).
+
+Points to know:
+- **The [consultants](#g-consultant) change nothing in the epidemic model.** Their effects are the fee, the Treasury penalty and whatever the room decides because of the advice. Fees count as spending, so they lower the Treasury's Value for Money score.
+- **Wrong advice costs the Treasury.** With 5 or 7 [lobbies](#g-lobby), each call that turns out wrong deducts **2 points** from the Treasury score, up to 20, once it has been checked. The dialog says so, and the weekly report, the debrief and the scorecard show the deduction. Buying many cheap reports therefore carries a cost beyond the fees.
+- A firm's answer to a given question is fixed for the week: buying it again is not possible, and reloading the page does not change it. Asking several firms the same question is allowed.
+- Plan questions are judged against **the plan the firm reviewed**. If the room changes the plan afterwards, the panel warns "plan changed since review", and the weekly report gives both the reviewed plan's result and the actual one.
+- In Classroom mode the panel shows the number of reports this week and each firm's record; the verdicts are in the dialog and, in Debate view, in a third row of the Current Proposal bar.
+
+Teaching uses:
+- **Confidence is not [calibration](#g-calibration).** Quickline sounds surest and is least accurate: on event questions it is wrong more often than right, so its answer is weak evidence for the opposite, which only its record can reveal. Ask the room which firm it trusted by week 6, and why: the record, the price, or the tone?
+- **The value of information depends on whether it changes a decision.** A YES on "[variant](#g-variant) in the next three weeks" can justify border screening and modelling now; a YES on "outside help" changes almost nothing, because the money arrives with the event and unspent [budget](#g-budget) does not carry forward.
+- **Second opinions and base rates.** Agreement between weak sources is weaker than it looks: on event questions, when Kestrand and Quickline agree they are right only about 58% of the time (their errors are independent), against about 77% for Varrow & Teal alone, for $0.55M against $0.8M. A plan question with [Rₑ](#g-re) at 2.3 hardly needs a [consultant](#g-consultant): the [forecast](#g-forecast) or the trend already answers it.
+- **Paying for reassurance.** Rooms often buy reports that confirm what they already intend. The debrief's Expert Advice box shows the total fees, which can be compared with what the same money would have bought in testing or staffing.
 
 ### Active Situation
 After you respond to an event, a red-edged panel restates the event and your choice. It lasts for the current week only.
@@ -472,7 +513,7 @@ A short summary of the model's assumptions: two groups, [waning immunity](#g-wan
 
 ## 12. Screen 3 — Events
 
-At the start of a week, an event card may appear **before** the Command Centre. At most one event occurs per week. You **must** pick one response; there is no option to close the card without choosing. The response's cost is taken from this week's [budget](#g-budget), and its effects last **this week only**.
+At the start of a week, an event card may appear **before** the Command Centre. At most one event occurs per week. You **must** pick one response; there is no option to close the card without choosing. The response's cost is taken from this week's [budget](#g-budget). Its effects last **this week only**, except for a [variant](#g-variant), which raises [R₀](#g-r0) for the rest of the game.
 
 The card has a red top edge for a crisis and a green one for good news. Text in teal tells you when an earlier investment you made has reduced the impact.
 
@@ -490,31 +531,31 @@ The card has a red top edge for a crisis and a green one for good news. Text in 
 "[Severity](#g-severity)" below is the difficulty's event [severity](#g-severity) (×1.0, ×1.25 or ×1.5).
 
 ### More Transmissible Variant (scheduled)
-A **one-week surge** in [R₀](#g-r0) of **1.4 × [severity](#g-severity)**, or **1.1 × [severity](#g-severity)** if you funded modelling at level 3+ last week. Accumulated [port-of-entry](#g-port-of-entry) screening then cuts this by 6% per level-week (maximum 75%). The card states that the surge lasts one week.
+A **lasting** rise in [R₀](#g-r0) of up to **0.7 × [severity](#g-severity)**, or **0.55 × [severity](#g-severity)** if you funded modelling at level 3+ last week. Accumulated [port-of-entry](#g-port-of-entry) screening then cuts this by 6% per level-week (maximum 75%). The rise stays for the rest of the game. A second [variant](#g-variant) (likely in [Variant](#g-variant) Storm) stacks on the first, but total [R₀](#g-r0) cannot exceed 1.45 × the starting [R₀](#g-r0). The response decides how quickly the [variant](#g-variant) becomes established and how much of the rise it keeps.
 
 | Response | Cost | Effect |
 |---|---|---|
-| Close borders & sequence aggressively | $1.5M | 40% of the surge applies; −2 [satisfaction](#g-satisfaction) |
-| Targeted containment of clusters | $0.7M | 70% of the surge applies |
-| Monitor only | Free | The full surge applies |
+| Close borders & sequence aggressively | $1.5M | Builds up over 5 weeks to 85% of the rise; −2 [satisfaction](#g-satisfaction) |
+| Targeted containment of clusters | $0.7M | Builds up over 3 weeks to the full rise |
+| Monitor only | Free | The full rise from this week |
 
 ### Healthcare Worker Burnout (scheduled)
-Raises fatality this week by 25% × [severity](#g-severity). The Medical Staff level does not change this event; only the response does.
+Raises fatality this week by up to 25% × [severity](#g-severity). **Last week's** Medical Staff level absorbs 12% of the spike per level (up to 60% at level 5) before you choose; the response then decides how much of what remains applies.
 
 | Response | Cost | Effect |
 |---|---|---|
 | Emergency retention bonuses | $1.2M | No fatality increase |
-| Redeploy trained reserves | $0.5M | Half the increase |
-| Ask staff to push through | Free | The full increase; −3 [satisfaction](#g-satisfaction) |
+| Redeploy trained reserves | $0.5M | Half the remaining increase |
+| Ask staff to push through | Free | The full remaining increase; −3 [satisfaction](#g-satisfaction) |
 
 ### Misinformation Surge (scheduled)
-Cuts [compliance](#g-compliance) this week by 28% × [severity](#g-severity). The Communications level does not change this event; only the response does.
+Cuts [compliance](#g-compliance) this week by up to 28% × [severity](#g-severity). **Last week's** Public Communications level absorbs 12% of the loss per level (up to 60%) before you choose; the response then decides how much of what remains applies.
 
 | Response | Cost | Effect |
 |---|---|---|
-| Rapid counter-messaging campaign | $1.0M | 15% of the loss applies; −1 [satisfaction](#g-satisfaction) |
-| Partner with trusted local voices | $0.4M | Half the loss; −2 [satisfaction](#g-satisfaction) |
-| Ignore it | Free | The full loss; −6 [satisfaction](#g-satisfaction) |
+| Rapid counter-messaging campaign | $1.0M | 15% of the remaining loss applies; −1 [satisfaction](#g-satisfaction) |
+| Partner with trusted local voices | $0.4M | Half the remaining loss; −2 [satisfaction](#g-satisfaction) |
+| Ignore it | Free | The full remaining loss; −6 [satisfaction](#g-satisfaction) |
 
 ### Lockdown Fatigue (scheduled)
 Cuts [lockdown](#g-lockdown) effectiveness by 26% × [severity](#g-severity).
@@ -542,11 +583,12 @@ Cuts [lockdown](#g-lockdown) effectiveness by 26% × [severity](#g-severity).
 If the windfall arrives before vaccination opens, the doses are held and administered in the first vaccine week.
 
 ### Anti-Restriction Protests (triggered)
+Every effect below is multiplied by [severity](#g-severity), so protests are worse on Hard and Nightmare. The figures are for Standard.
 
-| Response | Cost | Effect |
+| Response | Cost | Effect (Standard) |
 |---|---|---|
 | Ease restrictions to relieve pressure | Free | [Lockdown](#g-lockdown) is 32% less effective this week; −1 [satisfaction](#g-satisfaction) |
-| Hold firm | Free | −8 [satisfaction](#g-satisfaction); [compliance](#g-compliance) ×0.75 |
+| Hold firm | Free | −8 [satisfaction](#g-satisfaction); [compliance](#g-compliance) −25% this week |
 | Open dialogue + financial support | $1.0M | −2 [satisfaction](#g-satisfaction) |
 
 ### Super-Spreader Cluster (triggered)
@@ -559,12 +601,13 @@ About 9,000 × [severity](#g-severity) extra people are infected at once at the 
 | Manual [contact tracing](#g-contact-tracing) only | Free | The full cluster |
 
 ### Hospital Staff Walkout (triggered)
+The capacity cuts are multiplied by [severity](#g-severity). The figures are for Standard.
 
-| Response | Cost | Effect |
+| Response | Cost | Effect (Standard) |
 |---|---|---|
-| Meet staffing demands | $1.2M | Capacity ×0.95 |
-| Bring in agency & military reserves | $0.5M | Capacity ×0.85 |
-| Refuse to negotiate | Free | Capacity ×0.68; −4 [satisfaction](#g-satisfaction) |
+| Meet staffing demands | $1.2M | Capacity −5% this week |
+| Bring in agency & military reserves | $0.5M | Capacity −15% this week |
+| Refuse to negotiate | Free | Capacity −32% this week; −4 [satisfaction](#g-satisfaction) |
 
 In 7-group mode the card also warns that the Trade Unions are watching. Bringing in agency staff and military reserves breaks the strike and costs **4 points** on the Trade Unions score; refusing to negotiate costs **8**. Meeting the demands costs nothing with the unions. The deduction lasts for the rest of the game and applies again at each walkout. In 3- and 5-group mode the card is unchanged and nothing is deducted.
 
@@ -595,6 +638,7 @@ Automatic notes on what happened. These cover:
 - Hospital status: [overflowing](#g-overflow), approaching [overflow](#g-overflow) (above 75%), or managing.
 - Deaths by group, and whether [shielding](#g-shielding) is active.
 - Whether an event shaped this week's figures.
+- Each [consultant](#g-consultant)'s call checked this week: what they said, what happened, and whether they were right. Three or more checks are grouped into one line.
 - Vaccine availability, in the week vaccines unlock; donated doses in storage, and when they are administered.
 - Permanent beds commissioned this week, with the new total.
 - A warning if you spent less than half the [budget](#g-budget).
@@ -643,6 +687,9 @@ The legend shows each strategy's total deaths. The Balanced reference ignores th
 ### Final Outcomes
 A paragraph covering total and per-group deaths, final indices, [peak](#g-peak) infections and the week it occurred, the number of weeks hospitals [overflowed](#g-overflow), the [composite score](#g-composite-score), your weakest dimension, and total spending.
 
+### Expert Advice
+Shown only if any [consultant](#g-consultant)'s report was bought: the number of reports, the total fees, and each firm's record against the average confidence it claimed, followed by a question on which firm the room trusted and why. In Classroom mode the comparison chart is made slightly shorter to keep the debrief on one screen.
+
 ### Class Reflection Questions
 Five discussion questions on how the score is weighted, [shielding](#g-shielding) versus suppression, vaccine priority, investing in advance, and who bears the costs. Some include figures from your run.
 
@@ -669,7 +716,7 @@ The scorecard scores the same run from the point of view of each interest group,
 | **General Public** | [Satisfaction](#g-satisfaction) [Index](#g-index) | Half the final [satisfaction](#g-satisfaction) plus half the 12-week average |
 | **Vulnerable** | Protection [Index](#g-index) | Vulnerable-group deaths, on a [log scale](#g-log-scale) (fewer is better) |
 | **Healthcare** (5-group mode) | Capacity [Index](#g-index) | [Peak](#g-peak) [hospital load](#g-hospital-load) as a percentage of capacity, on a [log scale](#g-log-scale) |
-| **Treasury** (5-group mode) | Value for Money | How well Business, Public and Vulnerable did, with a bonus for spending less of the total [budget](#g-budget). Spending nothing and achieving nothing scores 0 |
+| **Treasury** (5-group mode) | Value for Money | How well Business, Public and Vulnerable did, with a bonus for spending less of the total [budget](#g-budget), minus 2 points for each [consultant](#g-consultant)'s call that proved wrong (up to 20). Spending nothing and achieving nothing scores 0 |
 | **Trade Unions** (7-group mode) | Worker Protection | 60% working-age (general-group) deaths, on a [log scale](#g-log-scale) (fewer is better), plus 40% the share of pay lost to restrictions that financial support replaced. The whole score is then scaled by the deaths part, so replacing pay earns little if many workers died, and doing nothing scores close to 0. Points are then deducted for breaking or refusing a hospital staff walkout (−4 or −8 each time) |
 | **Young People** (7-group mode) | Education & Freedom | 70% how lightly restrictions fell on the young over the 12 weeks (school closures count most, then [lockdown](#g-lockdown) level, travel restrictions and masks), plus 30% total deaths on a [log scale](#g-log-scale). Doing nothing scores about 70, not 100 |
 
@@ -710,8 +757,8 @@ A table with one row per week: [lockdown](#g-lockdown), [shielding](#g-shielding
 | Button | Output |
 |---|---|
 | Copy scorecard | A plain-text summary copied to the clipboard, ready to paste into a chat or document |
-| Download [CSV](#g-csv) | Summary, [lobby](#g-lobby) scores, raw outcomes and a week-by-week table: `outbreak-<scenario>-<difficulty>-<seed>.csv` |
-| Download [JSON](#g-json) | The full record of the run, for collating a class's results: `outbreak-<scenario>-<difficulty>-<seed>.json` |
+| Download [CSV](#g-csv) | Summary, [lobby](#g-lobby) scores, raw outcomes, a week-by-week table (including [consultants](#g-consultant)' fees) and, if any reports were bought, a consultancy table: `outbreak-<scenario>-<difficulty>-<seed>.csv` |
+| Download [JSON](#g-json) | The full record of the run, including every [consultant](#g-consultant)'s report and whether it was right, for collating a class's results: `outbreak-<scenario>-<difficulty>-<seed>.json` |
 | Print / PDF | Prints the scorecard only, on a light background, ready to save as PDF |
 | ← Back to debrief | Returns to the debrief |
 | Team debrief · 60 min → | Classroom mode with Debrief set to Detailed: opens the optional Team Debrief ([§20](#team-debrief-optional-60-minutes)) |
@@ -734,7 +781,7 @@ Select **Classroom** on the briefing screen, or press **Ctrl+Alt+C** (Cmd+Alt+C 
 *Classroom mode at 1920×1080: every control fits on screen without scrolling.*
 
 ### Debate view (D)
-Hides both control panels so the charts fill the screen. A **Current Proposal** bar shows the plan on the table in read-only form: every policy, every resource level, the vaccine setting, and the total committed (or **OVER** by how much). Use it while the room argues, then press D again to return to the controls.
+Hides both control panels so the charts fill the screen. A **Current Proposal** bar shows the plan on the table in read-only form: every policy, every resource level, the vaccine setting, and the total committed (or **OVER** by how much). If [consultants](#g-consultant)' reports were bought this week, a third row shows each verdict and its [stated confidence](#g-confidence). Use it while the room argues, then press D again to return to the controls.
 
 ![Debate view](images/debate.jpg)
 
@@ -756,6 +803,7 @@ Shows a live **[lobby](#g-lobby) scoreboard** under the ticker: each [lobby](#g-
 | Key | Where | Action |
 |---|---|---|
 | Ctrl+Alt+C / Cmd+Alt+C | Anywhere | Toggle Solo / Classroom mode |
+| Esc | [Consultants](#g-consultant)' dialog | Close the dialog (D and S are ignored while it is open) |
 | D | Command Centre, Classroom mode | Toggle Debate view |
 | S | Command Centre, Classroom mode | Toggle the [lobby](#g-lobby) scoreboard |
 | → / Page Down | Team Debrief | Next stage |
@@ -791,12 +839,12 @@ The simulation is a simplified teaching model. The behaviours below are delibera
 
 | Behaviour | What to tell the room |
 |---|---|
-| The [forecast](#g-forecast) was exactly right | The model has no randomness. With an unchanged plan, next week's projection is exact, and the strip says so. Higher modelling buys a longer view and a narrower range, not a more accurate next week |
-| The [forecast](#g-forecast) for later weeks was wrong | It assumes no further events and that you keep the same plan |
-| A [variant](#g-variant)'s effect disappeared the next week | A [variant](#g-variant) is a one-week surge, as the card states. Real [variants](#g-variant) usually persist; this is a simplification worth discussing |
-| Vaccinated people became [susceptible](#g-susceptible) again | Vaccine [immunity](#g-immune) wears off, though more slowly than natural [immunity](#g-immune); the lever states both rates |
-| Medical staff did not help with the burnout event, and communications did not help with misinformation | Only the response chosen changes those events. Staffing and communications still help in general |
-| Hospital strikes and protests were no worse on Hard | Those two events do not scale with difficulty |
+| The [forecast](#g-forecast) was wrong even though we kept the plan | The [forecast](#g-forecast) is an estimate: the modellers misjudge [R₀](#g-r0), [compliance](#g-compliance) and fatality by an amount that shrinks as modelling rises. At level 1 the error is large; the strip states its size. The truth falls inside the band about 80% of the time, so it will sometimes fall outside |
+| The [forecast](#g-forecast) for later weeks was further off | As well as the modellers' error, it assumes no further events and that you keep the same plan |
+| The [variant](#g-variant) keeps getting worse, or never went away | A [variant](#g-variant) raises [R₀](#g-r0) for the rest of the game, building up over one to five weeks depending on the response. Border screening and modelling at level 3+ beforehand reduce the rise; a second [variant](#g-variant) stacks, up to 1.45 × the starting [R₀](#g-r0). The model has no strain competition or [immune](#g-immune) escape |
+| [Vaccinated](#g-vaccinated) people became [susceptible](#g-susceptible) again | Vaccine [immunity](#g-immune) wears off, though more slowly than natural [immunity](#g-immune); the lever states both rates |
+| Raising medical staff or communications during the burnout or misinformation event did not help | Those events are softened by **last week's** levels (12% per level, up to 60%), not this week's: standing investment pays off, last-minute spending does not. The response then works on what remains |
+| A [consultant](#g-consultant) was confidently wrong | [Consultants](#g-consultant) can be wrong, and a firm's confidence is its own claim. Quickline is overconfident by design; the record is the only evidence of who to trust. On a 5- or 7-lobby setup, each wrong call costs the Treasury 2 points |
 | The Balanced reference did far better than we could | It is labelled "no [budget](#g-budget) limit": it costs about $14M in week 1. It is a benchmark, not an achievable plan |
 | Strict-only did worst on economy | Strict-only drives the economy and [satisfaction](#g-satisfaction) to 0 in every [scenario](#g-scenario) |
 | [Rₑ](#g-re) is above 1 but the curve is flattening | [Rₑ](#g-re) includes [immunity](#g-immune), but there is a short [lag](#g-lag) while infected people incubate, and waning adds people back to the [susceptible](#g-susceptible) group. [Rₑ](#g-re) is a guide, not an exact growth rate |
@@ -831,7 +879,7 @@ The simulation is a simplified teaching model. The behaviours below are delibera
 | **Individual** | Solo mode. Useful as homework or preparation; the advisors panel and model notes are visible in Solo mode only |
 
 ### Assigning teams
-The **Government** is always its own team: it hears the [lobbies](#g-lobby), decides and enters each week's plan, and is scored on the government composite. Every other team is a [lobby](#g-lobby). In 3-lobby mode, use Business, General Public and Vulnerable. In 5-lobby mode, add Healthcare and Treasury. In 7-lobby mode, add Trade Unions and Young People. Give each [lobby](#g-lobby) its [index](#g-index) from the Class Scorecard ([§15](#15-screen-6--class-scorecard)), so that each knows exactly what it is arguing for. Each team has a briefing in [`briefings/`](briefings/README.md) giving its context: who it represents, its situation, what it is judged on and what success means to it. The briefings deliberately do not explain events, mechanics or tactics; hand them out at the start. Because the government is scored on a [geometric mean](#g-geometric-mean), a Government team that gives in to one [lobby](#g-lobby) on every argument will still score badly; this tension is the core of the exercise.
+The **Government** is always its own team: it hears the [lobbies](#g-lobby), decides and enters each week's plan, and is scored on the government [composite](#g-composite-score). Every other team is a [lobby](#g-lobby). In 3-lobby mode, use Business, General Public and Vulnerable. In 5-lobby mode, add Healthcare and Treasury. In 7-lobby mode, add Trade Unions and Young People. Give each [lobby](#g-lobby) its [index](#g-index) from the Class Scorecard ([§15](#15-screen-6--class-scorecard)), so that each knows exactly what it is arguing for. Each team has a briefing in [`briefings/`](briefings/README.md) giving its context: who it represents, its situation, what it is judged on and what success means to it. The briefings deliberately do not explain events, mechanics or tactics; hand them out at the start. Because the government is scored on a [geometric mean](#g-geometric-mean), a Government team that gives in to one [lobby](#g-lobby) on every argument will still score badly; this tension is the core of the exercise.
 
 ### Weekly rhythm
 A suggested pattern for each week (adjust the time to your session length):
@@ -853,15 +901,15 @@ Twelve weeks at five minutes each is about an hour of play, plus the debrief. Fo
 ### Team debrief (optional, 60 minutes)
 The closing discussion above is about the epidemic. The **Team Debrief** is about the people: how the room made decisions, worked together, performed, negotiated and influenced one another, both **inside each team** and **between groups**. It is available in Classroom mode from the Debrief and Scorecard screens when **Debrief** on the setup screen is set to **Detailed** (the default); **Plain** shows only the results and Class Scorecard; open it before the scorecard so the first stage can reveal the scores.
 
-Each of the four stages has one short activity followed by open discussion. The screen shows an opening question, the activity in two steps, and optional follow-ups in two columns, **In your team** and **Across the room**; click one to put it on the big screen, and click it again to return to the opening question. Every team, the Government included, takes part in every activity; a few follow-ups are addressed to the Government or to the lobbies by name. A notes box on each stage captures points worth keeping, and **Copy summary** or **Download summary** gives a plain-text record of the activities and notes.
+Each of the four stages has one short activity followed by open discussion. The screen shows an opening question, the activity in two steps, and optional follow-ups in two columns, **In your team** and **Across the room**; click one to put it on the big screen, and click it again to return to the opening question. Every team, the Government included, takes part in every activity; a few follow-ups are addressed to the Government or to the [lobbies](#g-lobby) by name. A notes box on each stage [captures](#g-capture) points worth keeping, and **Copy summary** or **Download summary** gives a plain-text record of the activities and notes.
 
 **Materials:** paper and pens for each team.
 
 | # | Stage | Time | Activity | Focus |
 |---|---|---|---|---|
-| 1 | Sealed Forecast | 12′ | Each team, the Government included, agrees one guess of the government score and the [lobby](#g-lobby) it served best. Enter the guesses, then **Reveal the scores**; the screen shows the closest guess, which teams named the best-served lobby, and the Government's own guess against the lobbies' average | Team performance |
+| 1 | Sealed [Forecast](#g-forecast) | 12′ | Each team, the Government included, agrees one guess of the government score and the [lobby](#g-lobby) it served best. Enter the guesses, then **Reveal the scores**; the screen shows the closest guess, which teams named the best-served [lobby](#g-lobby), and the Government's own guess against the [lobbies](#g-lobby)' average | Team performance |
 | 2 | Decision Fingerprint | 15′ | Three turning-point weeks from the run. For each, a show of hands on how the room decided: **A Agreed · B Voted · C Pushed · D Defaulted**. Click the option most people chose, or **Split** | Decision-making |
-| 3 | Scouting Report | 18′ | Each team is assigned another team (never itself; the Government is in the rotation) and writes two points about it: **what worked** and **what to change**. Lobbies are judged on how they tried to move the Government, the Government on how it weighed what it heard. Each team reads its report aloud in about a minute; the team described replies briefly | Negotiation, influencing |
+| 3 | Scouting Report | 18′ | Each team is assigned another team (never itself; the Government is in the rotation) and writes two points about it: **what worked** and **what to change**. [Lobbies](#g-lobby) are judged on how they tried to move the Government, the Government on how it weighed what it heard. Each team reads its report aloud in about a minute; the team described replies briefly | Negotiation, influencing |
 | 4 | Cabinet Charter | 15′ | Each team writes one rule of 15 words or fewer beginning "Before we…" or "When…". Read them out, take a show of hands for each (not for your own rule) and enter the votes. The top three form the charter | Collaboration, team performance |
 
 Facilitation notes:
@@ -900,6 +948,8 @@ Definitions of the terms used in this guide. Most are the plain-English definiti
 | <a id="g-compartment"></a>**Compartment** | One of the groups people are sorted into: [susceptible](#g-susceptible), [exposed](#g-exposed), [infectious](#g-infectious), [recovered](#g-recovered), [vaccinated](#g-vaccinated) or dead |
 | <a id="g-compliance"></a>**Compliance** | The share of people who actually follow your rules |
 | <a id="g-composite-score"></a>**Composite score** | One score made by combining several others |
+| <a id="g-confidence"></a>**Confidence (stated)** | How sure a [consultant](#g-consultant) says it is about a verdict. Varrow & Teal and Kestrand state roughly what they achieve; Quickline claims far more |
+| <a id="g-consultant"></a>**Consultant** | One of the three fictional firms that sell one-off reports on closed questions ([§11](#expert-consultants)) |
 | <a id="g-contact-tracing"></a>**Contact tracing** | Finding the people an infected person has been near, so they can isolate |
 | <a id="g-csv"></a>**CSV** | Comma-separated values: a plain-text table format that spreadsheets can open. |
 | <a id="g-cumulative"></a>**Cumulative (cum.)** | A running total |
@@ -913,12 +963,12 @@ Definitions of the terms used in this guide. Most are the plain-English definiti
 | <a id="g-exposed"></a>**Exposed** | Has caught the disease but cannot pass it on yet |
 | <a id="g-fatality-rate"></a>**Fatality rate** | The share of infected people who die |
 | <a id="g-forecast"></a>**Forecast** | A prediction of what will happen in the coming weeks |
+| <a id="g-forecast-range"></a>**Forecast range** | The shaded band around a [forecast](#g-forecast): the outcomes the modellers think likely. The real result lands inside it about 8 times in 10 |
 | <a id="g-geometric-mean"></a>**Geometric mean** | A kind of average where one very low score pulls the total down a lot, and a zero makes it zero |
 | <a id="g-horizon"></a>**Horizon** | How many weeks ahead a [forecast](#g-forecast) can see |
 | <a id="g-hospital-load"></a>**Hospital load** | How full the hospitals are, as a percentage of available beds |
 | <a id="g-immune"></a>**Immune / immunity** | Protected from catching the disease, for now |
 | <a id="g-index"></a>**Index** | A score on a fixed scale, here 0 to 100 |
-| <a id="g-indicative-range"></a>**Indicative range** | A rough guide to how far a [forecast](#g-forecast) might be off, not a precise prediction |
 | <a id="g-infectious"></a>**Infectious** | Can pass the disease on to others |
 | <a id="g-json"></a>**JSON** | JavaScript Object Notation: a structured text format for data, readable by most programming languages. |
 | <a id="g-lag"></a>**Lag / in arrears** | Taking effect later than when paid for. Modelling funded this week produces a [forecast](#g-forecast) next week. |
