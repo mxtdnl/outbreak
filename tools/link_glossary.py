@@ -56,8 +56,11 @@ NO_PLURAL={'R₀','R0','Rₑ','Reff','R-nought','R-effective','λ','β','σ','γ
            'immune','infectious','susceptible','exposed','recovered','removed','pseudo-random','non-substitutable','clinically vulnerable',
            'index','indices','effective R','Public Satisfaction','Hosp. Load','mulberry32','localStorage','devicePixelRatio','execCommand','logIndex','cbrt'}
 # per-file contexts that must not be linked (regex on the matched text's surrounding line)
-SKIP_CTX = {'TECHNICAL_GUIDE.md':[r'index of peak', r'seeds the city', r'decision log', r'decision-log'],
-            'FACILITATOR_GUIDE.md':[r'decision log', r'Decision Log', r'seeds the city'], 'USER_GUIDE.md':[r'decision log']}
+# "interest group" is a lobby, not the Interest paid on a loan.
+INTEREST_GROUP = [r'[Ii]nterest groups?', r'interests\b']
+SKIP_CTX = {'TECHNICAL_GUIDE.md':[r'index of peak', r'seeds the city', r'decision log', r'decision-log', r'index into'] + INTEREST_GROUP,
+            'FACILITATOR_GUIDE.md':[r'decision log', r'Decision Log', r'seeds the city'] + INTEREST_GROUP,
+            'USER_GUIDE.md':[r'decision log'] + INTEREST_GROUP}
 
 GREEK={'β':'beta','σ':'sigma','γ':'gamma','λ':'lambda','Σ':'sum','Π':'product'}
 def slug(t):

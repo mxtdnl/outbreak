@@ -312,6 +312,10 @@ The **Weekly [Budget](#g-budget)** box under the sliders shows:
 
 *Over [budget](#g-budget): Remaining turns red, the header shows a negative figure, and RUN WEEK is disabled.*
 
+![The weekly budget box with a loan and a repayment](images/budget-borrow.png)
+
+*Borrowing $1M while repaying last week's $2M loan ($2.4M).*
+
 | Line | Meaning |
 |---|---|
 | Income | This week's [budget](#g-budget), including any grant from an event |
@@ -319,12 +323,25 @@ The **Weekly [Budget](#g-budget)** box under the sliders shows:
 | Policies | Total of all policy costs |
 | Event response | The cost of the option you chose for this week's event (shown only if it is above zero) |
 | [Consultants](#g-consultant) | Fees for expert reports bought this week (shown only if any were bought; [§11](#expert-consultants)) |
+| Borrowed | [Emergency borrowing](#g-emergency-borrowing) taken this week (shown only if any) |
+| [Repayment](#g-repayment) | Last week's loan plus 20% [interest](#g-interest), taken from this week's [budget](#g-budget) (shown only if any) |
 | Remaining | What is left; turns red if negative |
+| [Emergency borrowing](#g-emergency-borrowing) | Four buttons: None / $1M / $2M / $3M. Not available in week 12 |
 
 Rules:
-- **Unspent money does not carry over** to the next week. If you spend less than half the [budget](#g-budget), the weekly report says so.
+- **Unspent money does not carry over** to the next week.
 - You **cannot** run the week while over [budget](#g-budget).
 - The cost of an event response is taken from **this week's** [budget](#g-budget). Choosing an expensive response leaves less for everything else.
+
+### Emergency borrowing
+The government can spend more than its [budget](#g-budget) this week by borrowing $1M, $2M or $3M. The loan is added to this week's money. Next week, **1.2 times the amount borrowed** is taken from the [budget](#g-budget) before anything else is spent: borrowing $2M now costs $2.4M next week.
+
+- The choice resets to None after each week, so a loan is never repeated by accident. The [repayment](#g-repayment) due is shown in the [budget](#g-budget) box from the start of the next week.
+- The government can borrow again in a week it is repaying. Debt can be rolled forward week after week, paying 20% each time. This is allowed on purpose.
+- Week 12 offers no borrowing: there is no week 13 to repay it from. The control is greyed out with a note saying so.
+- Borrowing has no direct effect on the economy, [satisfaction](#g-satisfaction) or the epidemic. Its only effects are on the money available and on Treasury: the 20% [interest](#g-interest) counts as spending, so it lowers Value for Money exactly as wasted spending would. The effect on the Treasury score is small (under a point per $1M of [interest](#g-interest), a few points at most); the larger cost is the money the next week cannot spend.
+
+**Teaching uses.** Borrowing makes three ideas concrete. **Present against future:** money spent now is money the next week cannot spend, plus [interest](#g-interest). **Debt spirals:** a group that borrows to cover a [repayment](#g-repayment) pays [interest](#g-interest) again, and the [repayment](#g-repayment) it cannot escape keeps shrinking its room for manoeuvre; in week 12 the last [repayment](#g-repayment) arrives with no loan to cover it. **Timing of costs against benefits:** [interest](#g-interest) is paid the week after the loan, but what the loan buys may pay off much later (beds ordered in week 1 serve all 12 weeks) or not at all. A useful question is whether the group borrowed for something that compounds, such as early beds, screening or modelling, or to postpone a hard choice.
 
 ---
 
@@ -641,7 +658,7 @@ Automatic notes on what happened. These cover:
 - Each [consultant](#g-consultant)'s call checked this week: what they said, what happened, and whether they were right. Three or more checks are grouped into one line.
 - Vaccine availability, in the week vaccines unlock; donated doses in storage, and when they are administered.
 - Permanent beds commissioned this week, with the new total.
-- A warning if you spent less than half the [budget](#g-budget).
+- [Emergency borrowing](#g-emergency-borrowing): the amount borrowed and what will be repaid next week; a [repayment](#g-repayment) made this week, and how much of it was [interest](#g-interest); and a note when the debt has been rolled forward.
 - Warnings if the economy falls below 40 or [satisfaction](#g-satisfaction) below 35.
 
 ### Reflection Prompt
@@ -685,7 +702,7 @@ Your infection curve against three [reference strategies](#g-reference-strategy)
 The legend shows each strategy's total deaths. The Balanced reference ignores the [budget](#g-budget) limit (it costs about $14M in week 1), and its label says so. It is a teaching benchmark, not a plan you can afford. Strict-only typically drives the economy and [satisfaction](#g-satisfaction) to zero.
 
 ### Final Outcomes
-A paragraph covering total and per-group deaths, final indices, [peak](#g-peak) infections and the week it occurred, the number of weeks hospitals [overflowed](#g-overflow), the [composite score](#g-composite-score), your weakest dimension, and total spending.
+A paragraph covering total and per-group deaths, final indices, [peak](#g-peak) infections and the week it occurred, the number of weeks hospitals [overflowed](#g-overflow), the [composite score](#g-composite-score), your weakest dimension, and total spending. If any money was borrowed, it adds the total borrowed and the [interest](#g-interest) paid (which is included in total spending). In Classroom mode the comparison chart is made slightly shorter when both this line and the Expert Advice box appear, to keep the debrief on one screen.
 
 ### Expert Advice
 Shown only if any [consultant](#g-consultant)'s report was bought: the number of reports, the total fees, and each firm's record against the average confidence it claimed, followed by a question on which firm the room trusted and why. In Classroom mode the comparison chart is made slightly shorter to keep the debrief on one screen.
@@ -716,7 +733,7 @@ The scorecard scores the same run from the point of view of each interest group,
 | **General Public** | [Satisfaction](#g-satisfaction) [Index](#g-index) | Half the final [satisfaction](#g-satisfaction) plus half the 12-week average |
 | **Vulnerable** | Protection [Index](#g-index) | Vulnerable-group deaths, on a [log scale](#g-log-scale) (fewer is better) |
 | **Healthcare** (5-group mode) | Capacity [Index](#g-index) | [Peak](#g-peak) [hospital load](#g-hospital-load) as a percentage of capacity, on a [log scale](#g-log-scale) |
-| **Treasury** (5-group mode) | Value for Money | How well Business, Public and Vulnerable did, with a bonus for spending less of the total [budget](#g-budget), minus 2 points for each [consultant](#g-consultant)'s call that proved wrong (up to 20). Spending nothing and achieving nothing scores 0 |
+| **Treasury** (5-group mode) | Value for Money | How well Business, Public and Vulnerable did, with a bonus for spending less of the total [budget](#g-budget), minus 2 points for each [consultant](#g-consultant)'s call that proved wrong (up to 20). [Interest](#g-interest) on [emergency borrowing](#g-emergency-borrowing) counts as spending. Spending nothing and achieving nothing scores 0 |
 | **Trade Unions** (7-group mode) | Worker Protection | 60% working-age (general-group) deaths, on a [log scale](#g-log-scale) (fewer is better), plus 40% the share of pay lost to restrictions that financial support replaced. The whole score is then scaled by the deaths part, so replacing pay earns little if many workers died, and doing nothing scores close to 0. Points are then deducted for breaking or refusing a hospital staff walkout (−4 or −8 each time) |
 | **Young People** (7-group mode) | Education & Freedom | 70% how lightly restrictions fell on the young over the 12 weeks (school closures count most, then [lockdown](#g-lockdown) level, travel restrictions and masks), plus 30% total deaths on a [log scale](#g-log-scale). Doing nothing scores about 70, not 100 |
 
@@ -757,7 +774,7 @@ A table with one row per week: [lockdown](#g-lockdown), [shielding](#g-shielding
 | Button | Output |
 |---|---|
 | Copy scorecard | A plain-text summary copied to the clipboard, ready to paste into a chat or document |
-| Download [CSV](#g-csv) | Summary, [lobby](#g-lobby) scores, raw outcomes, a week-by-week table (including [consultants](#g-consultant)' fees) and, if any reports were bought, a consultancy table: `outbreak-<scenario>-<difficulty>-<seed>.csv` |
+| Download [CSV](#g-csv) | Summary, [lobby](#g-lobby) scores, raw outcomes, a week-by-week table (including [consultants](#g-consultant)' fees and each week's borrowing, [repayment](#g-repayment) and [interest](#g-interest)) and, if any reports were bought, a consultancy table: `outbreak-<scenario>-<difficulty>-<seed>.csv` |
 | Download [JSON](#g-json) | The full record of the run, including every [consultant](#g-consultant)'s report and whether it was right, for collating a class's results: `outbreak-<scenario>-<difficulty>-<seed>.json` |
 | Print / PDF | Prints the scorecard only, on a light background, ready to save as PDF |
 | ← Back to debrief | Returns to the debrief |
@@ -774,6 +791,7 @@ Select **Classroom** on the briefing screen, or press **Ctrl+Alt+C** (Cmd+Alt+C 
 - The [epidemic curve](#g-epidemic-curve) takes the spare vertical space.
 - To fit every control on screen without scrolling, the following are **hidden**: lever descriptions, Advisors and Model Notes. On short screens (950px high or less), policy notes are hidden too.
 - Slider cost readouts show the level, for example `L2 · $1.2M`.
+- On short screens, the [budget](#g-budget) rows are tightened and the [Emergency borrowing](#g-emergency-borrowing) label sits on the same line as its buttons; the [repayment](#g-repayment) hint is dropped, because the Borrowed and [Repayment](#g-repayment) rows show the figures.
 - Two view buttons appear in the header: **DEBATE** and **SCORES**.
 
 ![The Command Centre in Classroom mode](images/command-class.jpg)
@@ -781,7 +799,7 @@ Select **Classroom** on the briefing screen, or press **Ctrl+Alt+C** (Cmd+Alt+C 
 *Classroom mode at 1920×1080: every control fits on screen without scrolling.*
 
 ### Debate view (D)
-Hides both control panels so the charts fill the screen. A **Current Proposal** bar shows the plan on the table in read-only form: every policy, every resource level, the vaccine setting, and the total committed (or **OVER** by how much). If [consultants](#g-consultant)' reports were bought this week, a third row shows each verdict and its [stated confidence](#g-confidence). Use it while the room argues, then press D again to return to the controls.
+Hides both control panels so the charts fill the screen. A **Current Proposal** bar shows the plan on the table in read-only form: every policy, every resource level, the vaccine setting, any [emergency borrowing](#g-emergency-borrowing) (with what it will cost next week) and [repayment](#g-repayment) due, and the total committed (or **OVER** by how much). If [consultants](#g-consultant)' reports were bought this week, a third row shows each verdict and its [stated confidence](#g-confidence). Use it while the room argues, then press D again to return to the controls.
 
 ![Debate view](images/debate.jpg)
 
@@ -848,6 +866,8 @@ The simulation is a simplified teaching model. The behaviours below are delibera
 | The Balanced reference did far better than we could | It is labelled "no [budget](#g-budget) limit": it costs about $14M in week 1. It is a benchmark, not an achievable plan |
 | Strict-only did worst on economy | Strict-only drives the economy and [satisfaction](#g-satisfaction) to 0 in every [scenario](#g-scenario) |
 | [Rₑ](#g-re) is above 1 but the curve is flattening | [Rₑ](#g-re) includes [immunity](#g-immune), but there is a short [lag](#g-lag) while infected people incubate, and waning adds people back to the [susceptible](#g-susceptible) group. [Rₑ](#g-re) is a guide, not an exact growth rate |
+| We borrowed and Treasury barely moved | [Interest](#g-interest) counts against Value for Money, but $1M of [interest](#g-interest) is under 1% of the 12-week [budget](#g-budget), so it costs well under a point. The real cost of a loan is the 1.2 times the amount that next week cannot spend |
+| We cannot borrow in week 12 | There is no week 13 to repay a loan from. The last [repayment](#g-repayment) still arrives in week 12 if the group borrowed in week 11 |
 | Hospitals filled the moment infections rose | Bed use follows the number infected immediately; the model has no length-of-stay delay |
 
 ---
@@ -941,6 +961,9 @@ Definitions of the terms used in this guide. Most are the plain-English definiti
 | Term | Meaning |
 |---|---|
 | <a id="g-budget"></a>**Budget** | The money you can spend each week. Unspent money is lost |
+| <a id="g-emergency-borrowing"></a>**Emergency borrowing** | Extra money added to this week's [budget](#g-budget), paid back next week with 20% [interest](#g-interest). Not available in week 12 |
+| <a id="g-interest"></a>**Interest** | The extra 20% paid back on top of an emergency loan. It counts as money spent |
+| <a id="g-repayment"></a>**Repayment** | Paying back a loan: 1.2 times the amount borrowed, taken from next week's [budget](#g-budget) before anything else |
 | <a id="g-calibration"></a>**Calibration** | Choosing anchors and grade bands so that scores spread sensibly across the range of plausible play. |
 | <a id="g-capture"></a>**Capture / captured** | When a government ends up serving one interest group at the expense of others |
 | <a id="g-capture-spread"></a>**Capture spread** | The gap between the best- and worst-scoring interest groups |

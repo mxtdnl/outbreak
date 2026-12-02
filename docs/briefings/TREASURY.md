@@ -12,7 +12,7 @@ The government has a fixed budget each week, and what is not spent is not saved 
 
 ## How you are assessed
 
-Your score is **Value for Money**: how well the government did for business, the public and the vulnerable, set against how much of its total budget it spent. Good results for less money score best. Spending little and achieving nothing scores 0. Paying for expert advice that turns out to be wrong also counts against you.
+Your score is **Value for Money**: how well the government did for business, the public and the vulnerable, set against how much of its total budget it spent. Good results for less money score best. Spending little and achieving nothing scores 0. Paying for expert advice that turns out to be wrong also counts against you, and so does the interest on any emergency borrowing.
 
 ## What success looks like
 
