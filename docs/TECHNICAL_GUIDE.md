@@ -717,7 +717,7 @@ These are deliberate simplifications of the model. They are described accurately
 | # | Area | Behaviour |
 |---|---|---|
 | 4 | [Variant](#g-variant) | A one-week rise in [R₀](#g-r0), not a permanent change in the [pathogen](#g-pathogen) |
-| 5 | Vaccine immunity | Wanes at the same rate as natural immunity |
+| 5 | Vaccine immunity | Vaccinated people are held in their own compartment and wane at a scenario-specific rate (`sc.vaxWaning`), slower than natural immunity (`sc.waning`). Both rates are fixed fractions per week |
 | 8 | Forecast | The band is a [heuristic](#g-heuristic) width; modelling level does not change how accurate the central projection is |
 | 9 | Events | Staffing and communications do not interact with the burnout and misinformation events |
 | 10 | Strike and protest [severity](#g-severity) | `strike.mult` is fixed at 0.68 and `protests` ignores `sev`, so neither scales with difficulty |
