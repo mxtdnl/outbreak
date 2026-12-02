@@ -1142,7 +1142,7 @@ canvas { display:block; }
       <div class="evt-htext">
         <div class="cm-kicker">EXPERT ADVICE</div>
         <div class="cm-title">Commission a Report</div>
-        <div class="cm-intro">Each report answers one question with a verdict and the firm's stated confidence. Fees come out of this week's budget at once and are not refunded. <b>Advice can be wrong</b>, and a firm's confidence is its own claim: each call is checked against what happens, and the firm's record builds up as the game goes on.</div>
+        <div class="cm-intro">Each report answers one question with a verdict and the firm's stated confidence. Fees come out of this week's budget at once and are not refunded. <b>Advice can be wrong</b>, and a firm's confidence is its own claim: each call is checked against what happens, and the firm's record builds up as the game goes on.<span id="cm-penalty"></span></div>
       </div>
       <button class="cm-close" onclick="closeConsult()">✕ Close</button>
     </div>
@@ -1388,7 +1388,8 @@ const LOBBIES = [
   { key:'H', name:'Healthcare',     metric:'Capacity Index',     ico:'🏥', c:'#1abc9c', core:false,
     raw:s=>`peak load ${Math.round(s.peakUtil)}% of beds` },
   { key:'T', name:'Treasury',       metric:'Value for Money',    ico:'🏛️', c:'#f5a000', core:false,
-    raw:s=>`${fmt(s.spent)} of ${fmt(s.maxBudget)} (${Math.round(s.frac*100)}%)` },
+    raw:s=>`${fmt(s.spent)} of ${fmt(s.maxBudget)} (${Math.round(s.frac*100)}%)`
+          + (s.advicePenalty ? ` · −${s.advicePenalty} for wrong advice` : ``) },
   { key:'U', name:'Trade Unions',   metric:'Worker Protection',  ico:'👷', c:'#e74c3c', tier:7,
     raw:s=>`${fmtN(s.gDeaths)} working-age deaths · ${Math.round(s.cover)}% of lost pay covered`
           + (s.strikePenalty ? ` · −${s.strikePenalty} for strike handling` : ``) },
@@ -1408,6 +1409,9 @@ const UNION_W = { deaths:0.6, cover:0.4 };
 // Trade Unions: points deducted for each Hospital Staff Walkout handled by
 // strike-breaking (agency staff and military reserves) or by refusing to negotiate.
 const STRIKE_PENALTY = { reserves:4, refuse:8 };
+// Treasury: points deducted for each expert report that turned out wrong (paid-for
+// advice that misled), up to a cap. Counted once the call has been checked.
+const ADVICE_PENALTY = { perWrong:2, cap:20 };
 function lobbyCal(){ return LOBBY_CAL[SETUP.difficulty] || LOBBY_CAL[CAL_FALLBACK]; }
 function calIsExact(){ return !!LOBBY_CAL[SETUP.difficulty]; }
 
@@ -1453,7 +1457,9 @@ function computeLobbyScores(){
   const core      = Math.cbrt(Math.max(0,E)*Math.max(0,S)*Math.max(0,P));
   const maxBudget = BASE_BUDGET * G.df.budgetMult * WEEKS;
   const frac      = Math.max(0, Math.min(1, G.totalSpent/maxBudget));
-  const T = Math.max(0, Math.min(100, Math.round(core*(2-frac)*cal.effK)));
+  const wrongCalls    = (G.consults||[]).filter(c=>c.resolved && !c.correct).length;
+  const advicePenalty = Math.min(ADVICE_PENALTY.cap, ADVICE_PENALTY.perWrong*wrongCalls);
+  const T = Math.max(0, Math.min(100, Math.round(core*(2-frac)*cal.effK)) - advicePenalty);
 
   // Trade Unions: working-age (general-group) deaths, plus how much of the pay
   // lost to restrictions financial support replaced. The weight of each week is
@@ -1478,7 +1484,7 @@ function computeLobbyScores(){
 
   const s = { E,S,P,H,T,U,Y, finalE:G.economy, finalS:G.satisfaction, meanE, meanS,
               vDeaths, peakUtil, spent:G.totalSpent, maxBudget, frac,
-              gDeaths, workerIdx:W, cover, strikePenalty, burden, schoolWks, meanLock };
+              gDeaths, workerIdx:W, cover, strikePenalty, wrongCalls, advicePenalty, burden, schoolWks, meanLock };
 
   // Geometric mean across active lobbies — non-substitutable, so a government
   // cannot buy a good score by serving one group and abandoning another.
@@ -1983,7 +1989,9 @@ function stepGame(d){
 // RNG seeded by (seed, week, firm, question), so a verdict is fixed once bought
 // and G.rng (the event schedule) is never touched.
 //   Plan questions: the firm estimates the quantity with a log-normal error of
-//   SD `sd` and states the confidence it would have if its SD were `claimSd`.
+//   SD `sd`, and with probability `blunder` misreads the situation outright,
+//   putting its estimate 4–26% on the wrong side of 1. It states the confidence it would have if its SD were
+//   `claimSd` and its blunder rate `claimBlunder`.
 //   Event questions: the verdict is right with probability `eventAcc`, and the
 //   stated confidence is drawn from `claimAcc`. Honest firms claim what they
 //   achieve; Quickline claims far more.
@@ -1991,13 +1999,13 @@ const CONSULT_HORIZON = 3;   // weeks ahead covered by the event questions
 const FIRMS = [
   { key:'varrow',    name:'Varrow & Teal',      ico:'🎓', fee:0.8e6,
     tag:'Senior epidemiologists. Slow, careful, expensive.',
-    sd:0.06, claimSd:0.06, eventAcc:0.88, claimAcc:[0.84,0.92] },
+    sd:0.10, claimSd:0.10, blunder:0.04, claimBlunder:0.04, eventAcc:0.82, claimAcc:[0.78,0.86] },
   { key:'kestrand',  name:'Kestrand Analytics', ico:'📊', fee:0.4e6,
     tag:'Data-science boutique. Good models, thin field knowledge.',
-    sd:0.14, claimSd:0.14, eventAcc:0.72, claimAcc:[0.66,0.78] },
+    sd:0.20, claimSd:0.20, blunder:0.08, claimBlunder:0.08, eventAcc:0.67, claimAcc:[0.61,0.73] },
   { key:'quickline', name:'Quickline Strategy', ico:'⚡', fee:0.15e6,
     tag:'Generalist management consultants. Fast, confident answers.',
-    sd:0.35, claimSd:0.07, eventAcc:0.58, claimAcc:[0.88,0.96] },
+    sd:0.45, claimSd:0.07, blunder:0.12, claimBlunder:0, eventAcc:0.55, claimAcc:[0.88,0.96] },
 ];
 const CONSULT_QS = [
   { key:'reff', kind:'plan', short:'Rₑ below 1 this week?',
@@ -2034,15 +2042,20 @@ function commissionConsult(fk, qk, d){
   const f = firmOf(fk), q = qOf(qk);
   const rng = makeRng(G.seedStr + '|consult|' + G.week + '|' + fk + '|' + qk);
   const z = Math.max(-2.5, Math.min(2.5, (rng()+rng()+rng()-1.5)*2));   // ≈ N(0,1), as the forecast
-  const u = rng(), u2 = rng();
+  const u = rng(), u2 = rng(), u3 = rng();
   const c = { week:G.week, firm:fk, q:qk, fee:f.fee, resolved:false, correct:null };
   if (q.kind==='plan'){
     const r = computeStep(G.comp, G.econX, G.satX, G.week, d, G.sc, G.eventMods);
     c.truthVal = q.value(r); c.truth = q.yes(c.truthVal);
     c.est = c.truthVal * Math.exp(f.sd*z);
+    // A blunder (wrong data, a misread trend) puts the estimate a plausible
+    // distance on the wrong side of 1, so the verdict and estimate stay consistent.
+    c.blunder = u3 < f.blunder;
+    if (c.blunder) c.est = Math.exp(-Math.sign(Math.log(c.truthVal)||1) * (0.04 + 0.22*u2));
     c.verdict = q.yes(c.est);
     const thr = 1;   // both plan questions are judged against 1
-    c.conf = Math.max(0.51, Math.min(0.98, normCdf(Math.abs(Math.log(c.est/thr))/f.claimSd)));
+    const p = normCdf(Math.abs(Math.log(c.est/thr))/f.claimSd);
+    c.conf = Math.max(0.51, Math.min(0.98, (1-f.claimBlunder)*p + f.claimBlunder*(1-p)));
     c.plan = planSig(d);
   } else {
     const [a,b] = consultWindow(G.week);
@@ -2318,7 +2331,8 @@ function buildReport(week, prev, res, d){
   if (checked.length <= 2) checked.forEach(c=>items.push({ico:'📋', txt:'CONSULTANCY CHECK — '+consultVerdictText(c)}));
   else items.push({ico:'📋', txt:`CONSULTANCY CHECKS — ${checked.length} calls checked: ` + checked.map(c=>
     `${firmOf(c.firm).ico} ${consultShort(qOf(c.q), c.week)} ${c.verdict?'YES':'NO'} ${cPct(c.conf)} → `
-    + `<b style="color:${c.correct?'var(--green)':'var(--red)'}">${c.correct?'right':'wrong'}</b>`).join(' · ')});
+    + `<b style="color:${c.correct?'var(--green)':'var(--red)'}">${c.correct?'right':'wrong'}</b>`).join(' · ')
+    + (treasuryActive() && checked.some(c=>!c.correct) ? `. The Treasury score loses ${ADVICE_PENALTY.perWrong} points for each wrong call.` : ``)});
   if (res.r0Variant > 0.005){
     const full = variantRaw(G.comp.variants, week+12), now = variantRaw(G.comp.variants, week);
     items.push({ico:'🧬', txt:`Variant pressure: R₀ is ${res.R0now.toFixed(2)} (+${res.r0Variant.toFixed(2)} from variants, permanent)`
@@ -2521,8 +2535,10 @@ function consultVerdictText(c){
   } else {
     t += c.truth ? `One arrived in week ${c.eventWeek}. ` : `None arrived by the end of week ${c.to}. `;
   }
-  return t + `<b style="color:${c.correct?'var(--green)':'var(--red)'}">${c.correct?'Right':'Wrong'}.</b>`;
+  return t + `<b style="color:${c.correct?'var(--green)':'var(--red)'}">${c.correct?'Right':'Wrong'}.</b>`
+    + (!c.correct && treasuryActive() ? ` The Treasury score loses ${ADVICE_PENALTY.perWrong} points for advice that misled.` : ``);
 }
+function treasuryActive(){ return activeLobbies().some(l=>l.key==='T'); }
 function recordText(r){
   return r.checked ? `${r.right} of ${r.checked} right · claimed ${cPct(r.claimed)} on average` : (r.bought ? 'no calls checked yet' : 'no record yet');
 }
@@ -2554,6 +2570,8 @@ function updateConsultPanel(d){
 
 function openConsult(){
   CM_SEL = null;
+  document.getElementById('cm-penalty').textContent = treasuryActive()
+    ? ` Each wrong call costs the Treasury ${ADVICE_PENALTY.perWrong} points (up to ${ADVICE_PENALTY.cap}).` : '';
   document.getElementById('cm-detail').innerHTML = 'Choose a question and a firm. Questions about the plan are answered for the plan as it stands now: set your levers first.';
   renderConsultGrid();
   document.getElementById('consult-modal').classList.add('open');
@@ -2610,7 +2628,9 @@ function consultSummary(){
   const fees = G.consults.reduce((s,c)=>s+c.fee,0);
   const parts = consultRecord().filter(r=>r.bought).map(r=>
     `${r.firm.ico} ${r.firm.name} <strong>${r.right}/${r.checked}</strong> right (claimed ${Math.round(r.claimed*100)}%)`);
+  const pen = treasuryActive() ? computeLobbyScores().advicePenalty : 0;
   return `<strong>${G.consults.length}</strong> report${G.consults.length>1?'s':''}, <strong>${fmt(fees)}</strong> · ${parts.join(' · ')}. `
+    + (pen ? `Wrong advice cost the Treasury <strong>${pen}</strong> points. ` : ``)
     + `Which firm ${CLASSMODE?'did the room':'did you'} trust, and was that trust earned by its record or by its confidence?`;
 }
 
@@ -3127,7 +3147,7 @@ function runRecord(){
            payCoveredPct:+s.cover.toFixed(1), strikePenalty:s.strikePenalty, youthBurden:+s.burden.toFixed(3), schoolClosedWeeks:s.schoolWks,
            peakHospitalUtilPct:+s.peakUtil.toFixed(1),
            totalSpent:Math.round(s.spent), budgetAvailable:Math.round(s.maxBudget),
-           consultancyFees:Math.round(G.consults.reduce((t,c)=>t+c.fee,0)) },
+           consultancyFees:Math.round(G.consults.reduce((t,c)=>t+c.fee,0)), wrongAdvice:s.wrongCalls, treasuryAdvicePenalty:s.advicePenalty },
     consultancy: G.consults.map(c=>({ week:c.week, firm:firmOf(c.firm).name, question:consultQText(qOf(c.q), c.week),
       fee:c.fee, verdict:c.verdict?'yes':'no', statedConfidence:+c.conf.toFixed(2),
       estimate:c.est!=null?+c.est.toFixed(3):null, truth:c.truth?'yes':'no',
