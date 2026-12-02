@@ -251,7 +251,7 @@ Tiered policies are a row of buttons; click one to select it. Toggles are on/off
 
 ![The policy levers and advisors](images/panel-policies.png)
 
-*The policy panel: tiered levers, toggles, and the advisors (Solo mode only).*
+*The policy panel: tiered levers, toggles, and the first two advisors open (Solo mode only). The third advisor, the Communications Chief, is further down the panel.*
 
 The "[R₀](#g-r0) ×" figures shown in the panel are what each policy achieves at **100% [compliance](#g-compliance)**. At lower [compliance](#g-compliance) they achieve proportionally less. With no communications and no financial support, [compliance](#g-compliance) is 55%, so a "×0.40" strict [lockdown](#g-lockdown) actually gives about ×0.67.
 
@@ -330,7 +330,7 @@ Rules:
 ## 9. Reading the centre panel
 
 ### Population counters
-Six figures across the top:
+Seven figures across the top:
 
 ![The population counters](images/stats-row.png)
 
@@ -341,7 +341,8 @@ Six figures across the top:
 | **[Susceptible](#g-susceptible)** | Can catch the disease, including people whose [immunity](#g-immune) has worn off |
 | **[Exposed](#g-exposed)** | Infected but not yet [infectious](#g-infectious) (incubating; about 6 days on average) |
 | **[Infectious](#g-infectious)** | Currently able to spread it (about 8 days on average) |
-| **[Recovered](#g-recovered)** | Currently [immune](#g-immune), through recovery or vaccination |
+| **[Recovered](#g-recovered)** | Currently [immune](#g-immune) through having had the disease |
+| **[Vaccinated](#g-vaccinated)** | Currently protected by a vaccine. Tracked separately from [recovered](#g-recovered) because vaccine protection wears off more slowly |
 | **Deaths ([cum.](#g-cumulative))** | Total deaths so far |
 | **[Hosp. Load](#g-hospital-load)** | Last week's [peak](#g-peak) bed demand as a percentage of capacity. Green below 75%, amber 75–99%, red at 100% or above |
 
@@ -400,7 +401,7 @@ The average number of new infections each case caused that week. It combines the
 Both indices over time. Dotted guide lines mark 70 ("good") and 40 ("weak"), and the shaded red zone below 30 is the danger area. [Forecast](#g-forecast) lines and bands appear when modelling is active.
 
 ### Population Compartments chart
-A stacked area chart of the whole population as percentages: [Susceptible](#g-susceptible) (blue), [Recovered](#g-recovered) (green), [Exposed](#g-exposed) (amber), [Infectious](#g-infectious) (red), Deaths (grey). [Cumulative](#g-cumulative) deaths are labelled at the top left.
+A stacked area chart of the whole population as percentages: [Susceptible](#g-susceptible) (blue), [Vaccinated](#g-vaccinated) (teal), [Recovered](#g-recovered) (green), [Exposed](#g-exposed) (amber), [Infectious](#g-infectious) (red), Deaths (grey). [Cumulative](#g-cumulative) deaths are labelled at the top left.
 
 ---
 
@@ -896,7 +897,7 @@ Definitions of the terms used in this guide. Most are the plain-English definiti
 | <a id="g-capture"></a>**Capture / captured** | When a government ends up serving one interest group at the expense of others |
 | <a id="g-capture-spread"></a>**Capture spread** | The gap between the best- and worst-scoring interest groups |
 | <a id="g-clinically-vulnerable"></a>**Clinically vulnerable** | People much more likely to become seriously ill or die if infected, such as the elderly |
-| <a id="g-compartment"></a>**Compartment** | One of the groups people are sorted into: [susceptible](#g-susceptible), [exposed](#g-exposed), [infectious](#g-infectious), [recovered](#g-recovered) or dead |
+| <a id="g-compartment"></a>**Compartment** | One of the groups people are sorted into: [susceptible](#g-susceptible), [exposed](#g-exposed), [infectious](#g-infectious), [recovered](#g-recovered), [vaccinated](#g-vaccinated) or dead |
 | <a id="g-compliance"></a>**Compliance** | The share of people who actually follow your rules |
 | <a id="g-composite-score"></a>**Composite score** | One score made by combining several others |
 | <a id="g-contact-tracing"></a>**Contact tracing** | Finding the people an infected person has been near, so they can isolate |
@@ -931,7 +932,7 @@ Definitions of the terms used in this guide. Most are the plain-English definiti
 | <a id="g-peak"></a>**Peak** | The point when the most people are infected at once |
 | <a id="g-port-of-entry"></a>**Port of entry** | A place where people arrive in the city, such as an airport, station or port |
 | <a id="g-r0"></a>**R₀ (R-nought)** | How many people, on average, one infected person passes the disease to when nobody is [immune](#g-immune) and nothing is being done |
-| <a id="g-recovered"></a>**Recovered** | Had the disease (or was vaccinated) and is currently [immune](#g-immune) |
+| <a id="g-recovered"></a>**Recovered** | Had the disease and is currently [immune](#g-immune) |
 | <a id="g-reference-strategy"></a>**Reference strategy** | An example plan the game plays automatically, for comparison |
 | <a id="g-re"></a>**Rₑ (R-effective)** | How many people, on average, one infected person actually passes the disease to, allowing for your policies and for people who are already [immune](#g-immune) |
 | <a id="g-satisfaction"></a>**Satisfaction (Public Satisfaction)** | A score from 0 to 100 for how happy the public is with your handling of the crisis |
@@ -944,6 +945,7 @@ Definitions of the terms used in this guide. Most are the plain-English definiti
 | <a id="g-susceptible"></a>**Susceptible** | Could catch the disease |
 | <a id="g-transmission"></a>**Transmission** | The spread of the disease from person to person |
 | <a id="g-triggered-event"></a>**Triggered (conditional) event** | An event that fires when the game state meets a condition. |
+| <a id="g-vaccinated"></a>**Vaccinated** | Protected by a vaccine and currently [immune](#g-immune). Tracked separately from [recovered](#g-recovered), because vaccine protection wears off more slowly |
 | <a id="g-variant"></a>**Variant** | A new version of the disease, here one that spreads more easily |
 | <a id="g-waning-immunity"></a>**Waning immunity** | Protection from the disease wearing off over time |
 | <a id="g-weighting"></a>**Weighting** | The relative importance given to each part of a [composite](#g-composite-score). |
