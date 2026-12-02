@@ -24,6 +24,8 @@
 //      deaths that match the percentiles the existing vd anchors occupy in sampled
 //      vulnerable deaths. The union death component is then exactly as strict,
 //      relative to play, as the Vulnerable lobby.
+//   td (total deaths best/worst, the Young People health term): the same
+//      percentile-matching rule as gd, applied to working-age + vulnerable deaths.
 //   yb (youth burden that scores 0): the 95th percentile of the mean weekly
 //      youth burden across Standard sampled play, used for every difficulty.
 //      The burden is a policy quantity: difficulty changes what restrictions
@@ -197,6 +199,7 @@ for (const diff of DIFFS){
   console.log('percentile'.padEnd(22) + P.map(p => ('p'+p).padStart(9)).join(''));
   row('vulnerable deaths', col('vDeaths'), v=>v.toFixed(0));
   row('working-age deaths', col('gDeaths'), v=>v.toFixed(0));
+  row('total deaths', col('tDeaths'), v=>v.toFixed(0));
   row('peak util %', col('peakUtil'), v=>v.toFixed(0));
   row('final economy', col('finalE')); row('mean economy', col('meanE'));
   row('final satisfaction', col('finalS')); row('mean satisfaction', col('meanS'));
@@ -209,11 +212,13 @@ for (const diff of DIFFS){
   // Proposed anchors for the two new lobbies.
   const vdBestPct = rankOf(col('vDeaths'), cal.vd[0]), vdWorstPct = rankOf(col('vDeaths'), cal.vd[1]);
   const gd = [sig2(Math.max(1, pct(col('gDeaths'), vdBestPct))), sig2(pct(col('gDeaths'), vdWorstPct))];
+  const td = [sig2(Math.max(1, pct(col('tDeaths'), vdBestPct))), sig2(pct(col('tDeaths'), vdWorstPct))];
   const yb = Math.round(pct(col('burden'), 95)*100)/100;
-  proposals[diff] = diff === 'standard' ? { gd, yb } : { gd };
+  proposals[diff] = diff === 'standard' ? { gd, td, yb } : { gd, td };
   console.log(`\nvd anchors ${cal.vd.join(' / ')} sit at p${vdBestPct.toFixed(1)} / p${vdWorstPct.toFixed(1)} of sampled vulnerable deaths.`);
-  console.log(`Proposed: gd ${gd.join(' / ')} (same percentiles of working-age deaths) · yb ${yb} (p95 of youth burden${diff==='standard' ? '; shared by all difficulties' : ', reference only: Standard value is used'})`);
-  const live = cal.gd && cal.gd[0]===gd[0] && cal.gd[1]===gd[1] && (diff!=='standard' || cal.yb===yb);
+  console.log(`Proposed: gd ${gd.join(' / ')} · td ${td.join(' / ')} (same percentiles of working-age / total deaths) · yb ${yb} (p95 of youth burden${diff==='standard' ? '; shared by all difficulties' : ', reference only: Standard value is used'})`);
+  const live = cal.gd && cal.gd[0]===gd[0] && cal.gd[1]===gd[1] && cal.td && cal.td[0]===td[0] && cal.td[1]===td[1]
+               && (diff!=='standard' || cal.yb===yb);
   console.log(live ? 'index.html already uses these values; the checks below apply to them.'
                    : 'index.html uses different values; re-run after updating them for the checks to apply.');
 
@@ -239,5 +244,5 @@ for (const diff of DIFFS){
   const capt = runs.filter(r => LKEYS.some(k => r[k] >= 90) && LKEYS.some(k => r[k] <= 0));
   console.log(`Capture: ${capt.length} runs max one lobby (≥90) and zero another; government grade F in ${capt.filter(r => A.gradeOf(r.gov7).g==='F').length}.`);
 }
-console.log('\nProposed LOBBY_CAL additions (gd per difficulty; yb from Standard, shared):');
+console.log('\nProposed LOBBY_CAL additions (gd, td per difficulty; yb from Standard, shared):');
 console.log(JSON.stringify(proposals, null, 2));
