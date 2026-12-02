@@ -45,6 +45,7 @@ OVR = {
  'Canvas / Canvas 2D API':['Canvas 2D API','canvas'], 'HTML / CSS / JavaScript':['HTML','CSS','JavaScript'],
  'SEIR / SEIRD-S':['SEIRD-S','SEIR'], '`logIndex`':['logIndex'], 'Epidemic modelling':['epidemic modelling'],
  'Grade band':['grade band'], 'Scheduled event':['scheduled event'], 'Reference strategy':['reference strategy'],
+ 'Confidence (stated)':['stated confidence'], 'Consultant':['consultant','consultants'],
 }
 CASE_SENSITIVE={'R0','Reff','POE','IFR','RNG','DOM','HTML','CSS','JSON','CSV','SEIR','SEIRD-S','dt','dp','cbrt','logIndex',
                 'execCommand','localStorage','devicePixelRatio','mulberry32','Canvas 2D API','Clipboard API','Node.js','@media','sigma','gamma'}

@@ -2080,15 +2080,6 @@ function resolveConsults(d, res){
   return out;
 }
 
-// The debrief's Expert Advice section, or '' if no report was bought.
-function consultSummary(){
-  if (!(G.consults||[]).length) return '';
-  const fees = G.consults.reduce((s,c)=>s+c.fee,0);
-  const parts = consultRecord().filter(r=>r.bought).map(r=>
-    `${r.firm.ico} ${r.firm.name} <strong>${r.right}/${r.checked}</strong> right (claimed ${Math.round(r.claimed*100)}%)`);
-  return `<strong>${G.consults.length}</strong> report${G.consults.length>1?'s':''}, <strong>${fmt(fees)}</strong> · ${parts.join(' · ')}. `
-    + `Which firm ${CLASSMODE?'did the room':'did you'} trust, and was that trust earned by its record or by its confidence?`;
-}
 // Per-firm track record from the reports checked so far.
 function consultRecord(){
   return FIRMS.map(f=>{
@@ -2611,6 +2602,16 @@ function showConsult(fk, qk){
   document.getElementById('cm-detail').innerHTML = consultAnswer(c)
     + (qOf(qk).kind==='plan' && planSig(getDecisions())!==c.plan ? ` <span class="cs-warn">The plan has changed since this review.</span>` : '');
   renderConsultGrid();
+}
+
+// The debrief's Expert Advice section, or '' if no report was bought.
+function consultSummary(){
+  if (!(G.consults||[]).length) return '';
+  const fees = G.consults.reduce((s,c)=>s+c.fee,0);
+  const parts = consultRecord().filter(r=>r.bought).map(r=>
+    `${r.firm.ico} ${r.firm.name} <strong>${r.right}/${r.checked}</strong> right (claimed ${Math.round(r.claimed*100)}%)`);
+  return `<strong>${G.consults.length}</strong> report${G.consults.length>1?'s':''}, <strong>${fmt(fees)}</strong> · ${parts.join(' · ')}. `
+    + `Which firm ${CLASSMODE?'did the room':'did you'} trust, and was that trust earned by its record or by its confidence?`;
 }
 
 // ══ CHART STYLE (scales + lifts contrast in classroom mode) ═

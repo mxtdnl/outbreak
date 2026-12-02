@@ -117,7 +117,7 @@ Press **ASSUME COMMAND** to begin.
 | **News ticker** | Scrolling headlines about the current situation |
 | **Left side** | Your **resources**: sliders, plus a breakdown of your weekly [budget](#g-budget) |
 | **Middle** | Population figures, hospital use, the economy and [satisfaction](#g-satisfaction) scores, the [forecast](#g-forecast), and four charts |
-| **Right side** | Your **policies**, plus advisors who give you advice (in Solo mode) |
+| **Right side** | Your **policies**, **expert [consultants](#g-consultant)** you can pay for advice, and advisors who give free advice (in Solo mode) |
 | **Bottom** | The **RUN WEEK →** button. It is greyed out while you are over [budget](#g-budget) |
 
 If your facilitator is projecting the game in **Classroom mode**, the screen uses larger text and hides the descriptions. They may also switch to **Debate view**, which hides the controls and shows a summary of the plan on the table while the room argues:
@@ -150,7 +150,7 @@ More doctors and nurses. This lowers the **[fatality rate](#g-fatality-rate)**, 
 Finding infected people quickly and tracing their contacts (the people they have been near) so they can isolate. Each level cuts the spread of the disease by 5.5%. This works whether or not the public is following the rules.
 
 ### Vaccination: $1.0M per level
-Available from **week 4** (week 5 in Fast & Deadly). Each level vaccinates about **10,000 people a week**. Vaccinated people become **[immune](#g-immune)**, meaning protected against catching it.
+Available from **week 4** (week 5 in Fast & Deadly). Each level vaccinates about **10,000 people a week**. [Vaccinated](#g-vaccinated) people become **[immune](#g-immune)**, meaning protected against catching it.
 > [Immunity](#g-immune) **wears off over time** ("[waning immunity](#g-waning-immunity)"). In this game, vaccine [immunity](#g-immune) wears off at the same speed as [immunity](#g-immune) from having had the disease. In Slow Burn it wears off quickly.
 
 Below the slider, choose who goes first:
@@ -168,7 +168,7 @@ Checking people arriving at the city's borders: airports, stations and ports. It
 Public messaging: adverts, briefings and announcements. This raises **[compliance](#g-compliance)**, the share of people who actually follow your rules. With no communications, only 55% of people comply, so your rules only work about half as well as they could. At level 5, everyone complies. It also improves [public satisfaction](#g-satisfaction) slightly while any restrictions are in place.
 
 ### Weekly Budget box
-Shows your income for the week, your spending on resources, policies and any event response, and what remains. If the remaining figure is red, you cannot run the week until you cut something.
+Shows your income for the week, your spending on resources, policies, any event response and any [consultants](#g-consultant)' fees, and what remains. If the remaining figure is red, you cannot run the week until you cut something.
 
 ![The weekly budget box](images/budget.png)
 
@@ -281,6 +281,39 @@ Both scores run from 0 to 100. Green or purple is good (70+), amber is weak (40�
 ### Advisors (Solo mode)
 Three advisors give advice based on the current situation: an **[epidemiologist](#g-epidemiologist)** (a disease expert), a **treasurer** (in charge of the city's finances) and a **communications chief**. Each sees only their own side of the problem, so they may disagree.
 
+### Expert consultants (paid advice)
+Under the policies, **Commission a report…** opens a table of five questions and three consulting firms. Click a cell to buy that firm's answer to that question. The fee comes out of **this week's** [budget](#g-budget) straight away and is not refunded.
+
+![The consultants' dialog](images/consultants.png)
+
+*The [consultants](#g-consultant)' dialog in week 5. Bought reports show the verdict and the firm's [stated confidence](#g-confidence); each firm's record so far is under its name.*
+
+| Question | When it is checked |
+|---|---|
+| Will the plan as it stands bring [Rₑ](#g-re) below 1 this week? | When you run the week |
+| Will hospitals [overflow](#g-overflow) this week under the plan as it stands? | When you run the week |
+| Will a new [variant](#g-variant) emerge in the next three weeks? | When one arrives, or when the three weeks are up |
+| Will a burnout, misinformation or lockdown-fatigue crisis hit in the next three weeks? | The same |
+| Will outside help (an aid grant or extra vaccine supply) arrive in the next three weeks? | The same |
+
+| Firm | Fee per report | Description |
+|---|---|---|
+| 🎓 Varrow & Teal | $0.8M | Senior [epidemiologists](#g-epidemiologist). Slow, careful, expensive |
+| 📊 Kestrand Analytics | $0.4M | Data-science boutique. Good models, thin field knowledge |
+| ⚡ Quickline Strategy | $0.15M | Generalist management [consultants](#g-consultant). Fast, confident answers |
+
+Each report gives a **YES or NO** and how confident the firm says it is. The two questions about your plan also give the firm's estimate, for example "[Rₑ](#g-re) 0.94".
+
+- **Advice can be wrong.** The firms differ in how often they are right, and a firm's confidence is its own claim: a firm can sound very sure and still be wrong often. The game does not tell you which firm is best. You find out from their **record**, which builds up as their calls are checked.
+- The plan questions are answered for **the plan as it stands when you buy the report**, so set your levers first. If you change the plan afterwards, the panel says "plan changed since review", and the check is made against the plan the firm reviewed.
+- You can buy each firm's answer to each question once per week. Asking two or three firms the same question is allowed, and is one way to judge an answer.
+- The panel under **Commission a report…** lists this week's answers, earlier answers still waiting to be checked, and each firm's record (for example "🎓 2/3": two of three calls right). In Classroom mode it shows the number of reports and the record only; the answers are in the dialog and, in Debate view, in the Current Proposal bar.
+- The [consultants](#g-consultant) change nothing in the simulation itself. They cost money, and they can change what you decide.
+
+![The consultants' panel](images/consult-panel.png)
+
+*The [consultants](#g-consultant)' panel during week 5.*
+
 ---
 
 ## 9. Forecasts
@@ -340,7 +373,7 @@ The card tells you, in teal text, when an earlier investment has softened the bl
 ## 11. After the game
 
 ### Weekly report (after every week)
-Shows new cases, deaths, hospital use, [Rₑ](#g-re), the economy and [satisfaction](#g-satisfaction), with the change from last week, a short **intelligence report** (a summary of what happened and any warnings), and a **reflection question** to think or talk about.
+Shows new cases, deaths, hospital use, [Rₑ](#g-re), the economy and [satisfaction](#g-satisfaction), with the change from last week, a short **intelligence report** (a summary of what happened and any warnings), and a **reflection question** to think or talk about. If any [consultant](#g-consultant)'s call was checked that week, the intelligence report says what they said, what happened, and whether they were right.
 
 ![A weekly report](images/report.png)
 
@@ -355,6 +388,7 @@ Shows new cases, deaths, hospital use, [Rₑ](#g-re), the economy and [satisfact
 - A **letter grade** from A+ to F, based on a **[composite score](#g-composite-score)**, a single number made by combining several. It is 40% deaths, 30% final economy and 30% final [satisfaction](#g-satisfaction). The deaths part drops to 0 at 10,000 deaths.
 - A chart comparing your outbreak with three example strategies, each played without any events: **do nothing**, **strict [lockdown](#g-lockdown) only**, and a **balanced** approach. The balanced example is labelled "no [budget](#g-budget) limit": it costs more than any weekly [budget](#g-budget), so you could not actually afford it.
 - A summary of your results and some discussion questions.
+- If you bought any expert reports, an **Expert Advice** box: how many you bought, what they cost, and each firm's record against the confidence it claimed.
 
 ### Class Scorecard
 
@@ -399,6 +433,8 @@ You can **copy**, **download** (as a spreadsheet file or a data file) or **print
 | <a id="g-compartment"></a>**Compartment** | One of the groups people are sorted into: [susceptible](#g-susceptible), [exposed](#g-exposed), [infectious](#g-infectious), [recovered](#g-recovered) or dead |
 | <a id="g-compliance"></a>**Compliance** | The share of people who actually follow your rules |
 | <a id="g-composite-score"></a>**Composite score** | One score made by combining several others |
+| <a id="g-confidence"></a>**Confidence (stated)** | How sure a [consultant](#g-consultant) says they are about an answer, as a percentage. It is their claim, not a guarantee: a well-calibrated firm that says 80% is right about 80% of the time |
+| <a id="g-consultant"></a>**Consultant** | An outside expert you pay for advice on one question. Consultants can be wrong |
 | <a id="g-contact-tracing"></a>**Contact tracing** | Finding the people an infected person has been near, so they can isolate |
 | <a id="g-cumulative"></a>**Cumulative (cum.)** | A running total |
 | <a id="g-economy-index"></a>**Economy Index** | A score from 0 to 100 for the health of the city's economy |
@@ -439,6 +475,6 @@ You can **copy**, **download** (as a spreadsheet file or a data file) or **print
 | <a id="g-threshold"></a>**Threshold** | A level that, once crossed, changes what happens. For R, the threshold is 1 |
 | <a id="g-transmission"></a>**Transmission** | The spread of the disease from person to person |
 | <a id="g-vaccinated"></a>**Vaccinated** | Protected by a vaccine and currently [immune](#g-immune). Tracked separately from [recovered](#g-recovered), because vaccine protection wears off more slowly |
-| <a id="g-vaccination-priority"></a>**Vaccination priority** | Which group gets vaccinated first |
+| <a id="g-vaccination-priority"></a>**Vaccination priority** | Which group gets [vaccinated](#g-vaccinated) first |
 | <a id="g-variant"></a>**Variant** | A new version of the disease, here one that spreads more easily |
 | <a id="g-waning-immunity"></a>**Waning immunity** | Protection from the disease wearing off over time |

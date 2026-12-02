@@ -11,7 +11,7 @@ This document specifies the simulation engine, every mechanic and constant, the 
 3. [State model](#3-state-model)
 4. [The weekly step: `computeStep`](#4-the-weekly-step-computestep)
 5. [Decisions and costing](#5-decisions-and-costing)
-6. [Forecasting engine](#6-forecasting-engine)
+6. [Forecasting engine and expert consultants](#6-forecasting-engine-and-expert-consultants)
 7. [Event system](#7-event-system)
 8. [Week lifecycle](#8-week-lifecycle)
 9. [Debrief scoring and reference strategies](#9-debrief-scoring-and-reference-strategies)
@@ -33,7 +33,7 @@ This document specifies the simulation engine, every mechanic and constant, the 
 - **Pure core**: `computeStep(comp, econ, sat, week, d, sc, mods)` (line 1552) has no [side effects](#g-side-effect) and does not touch the [DOM](#g-dom). Gameplay (`advanceWeek`), forecasting (`updateForecast`) and the [reference strategies](#g-reference-strategy) (`runStrategy`) all call it, so all three use exactly the same dynamics.
 - **Pure game loop**: `newGame`, `beginWeek`, `pickEvent`, `openEvent`, `applyEventOption`, `decisionCost` and `stepGame` hold every state change of a played week without touching the [DOM](#g-dom). The page's handlers (`init`, `enterWeek`, `showEventModal`, `chooseEventOption`, `advanceWeek`, `getDecisions`) wrap them, and `tools/calibrate.js` calls them directly, so the [calibration](#g-calibration) harness plays exactly the game the page plays.
 - **The [DOM](#g-dom) holds the decision state**: slider and toggle values are read back from the [DOM](#g-dom) by `getDecisions()` every time they are needed. Tiered policies and vaccine priority are kept in `G` (`G.lock`, `G.shield`, `G.finance`, `G.vaxPriority`). Neither is reset between weeks, so the plan persists.
-- **Persistence**: `saveState()` writes a snapshot to `localStorage['outbreak-state']` on every screen change, lever change and setup change (and on `pagehide`): `SETUP`, the seed, the active screen, `G` (minus `rng` and `forecast`, which are rebuilt), slider and toggle values, debate/scores view, and the Team Debrief stage timer and focus. `G.lastReport` and `G.eventPanel` let the week report and event panel be rebuilt. `restoreState()` runs once at load, before any write is allowed, and discards a snapshot it cannot rebuild. Display mode (`outbreak-mode`), debrief mode (`outbreak-debrief`) and Team Debrief notes (`outbreak-td4:*`) keep their own keys. `resetAll()` (the ↺ RESET button) removes every `outbreak*` key and reloads.
+- **Persistence**: `saveState()` writes a snapshot to `localStorage['outbreak-state']` on every screen change, lever change and setup change (and on `pagehide`): `SETUP`, the [seed](#g-seed), the active screen, `G` (minus `rng` and `forecast`, which are rebuilt), slider and toggle values, debate/scores view, and the Team Debrief stage timer and focus. `G.lastReport` and `G.eventPanel` let the week report and event panel be rebuilt. `restoreState()` runs once at load, before any write is allowed, and discards a snapshot it cannot rebuild. Display mode (`outbreak-mode`), debrief mode (`outbreak-debrief`) and Team Debrief notes (`outbreak-td4:*`) keep their own keys. `resetAll()` (the ↺ RESET button) removes every `outbreak*` key and reloads.
 
 ### Module map
 
@@ -46,10 +46,12 @@ This document specifies the simulation engine, every mechanic and constant, the 
 | STATE | `scenarioParams`, `freshComp`, `totals`, `buildEventSchedule`, `init`, `newGame` |
 | CORE MODEL | `computeStep` |
 | GAME LOOP (pure) | `decisionCost`, `beginWeek`, `pickEvent`, `openEvent`, `applyEventOption`, `stepGame` |
+| CONSULTANCY (pure) | `FIRMS`, `CONSULT_QS`, `consultWindow`, `planSig`, `commissionConsult`, `resolveConsults`, `consultRecord` |
 | DECISIONS | `getDecisions` |
 | BUDGET + FORECAST | `onSlide`, `updateForecast` |
 | ADVANCE WEEK / REPORT / EVENTS | `advanceWeek`, `buildReport`, `afterReport`, `enterWeek`, `showEventModal`, `chooseEventOption` |
 | PANELS | `showCommand`, `updateStatsPanel`, `updateTicker`, `ADVISORS` |
+| CONSULTANTS (panel + dialog) | `updateConsultPanel`, `openConsult`, `renderConsultGrid`, `buyConsult`, `showConsult`, `consultAnswer`, `consultVerdictText`, `consultSummary` |
 | CHARTS | `setupCanvas`, `drawEpiChart`, `drawReffChart`, `drawEconSatChart`, `drawSeirChart`, `drawCompareChart` |
 | DEBRIEF / SCORECARD / EXPORTS | `runStrategy`, `REF_STRATS`, `buildDebrief`, `buildScorecard`, `runRecord`, `exportCSV`, `exportJSON`, `copyScorecard` |
 | TEAM DEBRIEF | `TD_STAGES`, `TD_ACT`, `openTeamDebrief`, `tdTurningPoints`, `tdPairs`, `tdCharter`, `tdRender`, `tdText`, `tdCopy`, `tdExport` |
@@ -162,6 +164,8 @@ These are **continuous** values (floats). Displays round them.
 | `lastCondWeek` | −3 | Week of the last [triggered event](#g-triggered-event) (for the [cooldown](#g-cooldown)) |
 | `eventSchedule` | from `buildEventSchedule` | `{ week: eventId }` |
 | `eventMods`, `eventCost`, `activeEvent` | `baseMods()`, 0, null | This week's event effects |
+| `consults`, `consultCost` | [], 0 | Every consultant's report bought (§6), and this week's fees |
+| `consultChecked` | — | Reports checked in the week just run (for the weekly report) |
 | `totalSpent` | 0 | Sum of weekly `d.total` |
 | `forecast` | null | Array of projected points, or null |
 | `history` | `[week 0 record]` | One record per completed week |
@@ -173,7 +177,7 @@ One record is pushed per week in `advanceWeek` (week 0 is a synthetic baseline):
 { week, S, E, I, R, D, newCases, newDeaths, hospLoad, hospCap, Reff, Rpolicy,
   economy, satisfaction, compliance,
   dec: { perm, surge, staff, test, vax, epi, poe, comms, lock, shield, finance,
-         masks, schools, travel, vaxPriority, spend },
+         masks, schools, travel, vaxPriority, consult, spend },
   event: { icon, title } | null }
 ```
 
@@ -341,8 +345,10 @@ From these, `decisionCost(d)` computes:
 resCost = Σ level_k · RES_COST[k]
 polCost = LOCK_COST[lock] + SHIELD_COST[shield] + FIN_COST[finance]
         + 0.5M·masks + 1.0M·schools + 0.5M·travel
-total   = resCost + polCost + G.eventCost
+total   = resCost + polCost + G.eventCost + G.consultCost
 ```
+
+`G.consultCost` is the sum of the consultants' fees bought this week (§6); `beginWeek` resets it to 0.
 
 Available budget = `G.budget + G.eventMods.bonusBudget`. After a week runs, the Permanent Capacity slider is reset to 0, so the order is not repeated by accident. The lever's label shows the number of beds already built (`G.comp.permBeds`). `advanceWeek` returns early if `total > budget`, and `onSlide` disables the button in that case. Budget does not roll over: `G.budget` is constant for the whole game.
 
@@ -350,7 +356,7 @@ Available budget = `G.budget + G.eventMods.bonusBudget`. After a week runs, the 
 
 ---
 
-## 6. Forecasting engine
+## 6. Forecasting engine and expert consultants
 
 `updateForecast(d)` (line 1816).
 
@@ -383,6 +389,49 @@ Point 0 is the current state with zero width. The first projected week is the we
 
 ### Side effect: variant forewarning
 `EVENTS.variant.build` checks `G.lastEpi ≥ 3` (§7.3).
+
+### Expert consultants
+The consultants are a second paid information source, separate from the forecast. They live in two code sections: **CONSULTANCY (pure)**, which sits inside the block `tools/calibrate.js` loads, and **CONSULTANTS (panel + dialog)**, which is page-only. They change nothing in `computeStep`. Their only effects on a game are the fee, which enters `d.total` through `decisionCost`, and the player's response to the advice.
+
+**Firms (`FIRMS`).** `fee`, `sd` (the true relative error of plan-question estimates), `claimSd` (the error the firm believes it has, used for its stated confidence), `eventAcc` (the probability an event-question verdict is right) and `claimAcc` (the range its stated event confidence is drawn from).
+
+| Key | Name | Fee | `sd` | `claimSd` | `eventAcc` | `claimAcc` |
+|---|---|---|---|---|---|---|
+| `varrow` | Varrow & Teal | $0.8M | 0.06 | 0.06 | 0.88 | 0.84–0.92 |
+| `kestrand` | Kestrand Analytics | $0.4M | 0.14 | 0.14 | 0.72 | 0.66–0.78 |
+| `quickline` | Quickline Strategy | $0.15M | 0.35 | 0.07 | 0.58 | 0.88–0.96 |
+
+**Questions (`CONSULT_QS`).** Two `plan` questions (`reff`: [Rₑ](#g-re) < 1 this week; `overflow`: peak bed demand / capacity > 1 this week) and three `event` questions ([`variant`](#g-variant); `shock` = `fatigue`, `misinfo` or `erosion`; `help` = `aid` or `vaxboost`) over the window `consultWindow(week)` = [week + 1, min(12, week + 3)]. Event questions are unavailable in week 12. They concern [scheduled event](#g-scheduled-event) types only, so the answer is fixed when the game is created.
+
+**Commission (`commissionConsult(firm, q, d)`).** The draws come from `makeRng(seedStr + '|consult|' + week + '|' + firm + '|' + q)`, which never touches `G.rng`. A report can be bought once per firm, question and week, so it cannot be re-drawn.
+
+```
+plan:   r       = computeStep(G.comp, G.econX, G.satX, G.week, d, G.sc, G.eventMods)
+        truth   = yes(value(r))                     value: r.Reff, or r.hospLoad / r.hospCap
+        est     = value(r) · exp(sd · z)             z ≈ N(0,1), clamped to ±2.5 (as the forecast)
+        verdict = yes(est)
+        conf    = clamp(Φ(|ln est| / claimSd), 0.51, 0.98)
+        plan    = planSig(d)                         the reviewed plan's decisions
+event:  eventWeek = first week in the window whose scheduled event is of the question's types
+        truth   = eventWeek ≠ null
+        verdict = u < eventAcc ? truth : ¬truth
+        conf    = claimAcc[0] + (claimAcc[1] − claimAcc[0]) · u₂
+```
+
+When `claimSd = sd` the stated plan confidence is the posterior probability of the verdict under a flat prior on ln(value), so Varrow & Teal and Kestrand are [calibrated](#g-calibration) and Quickline is overconfident. Because this week's event response is already in `G.eventMods`, the plan truth is exact. A check over 1,500 random-plan games (all firms, all questions, every week) gave:
+
+| Firm | Plan: right / stated | Plan, \|ln truth\| < 0.25: right | Event: right / stated |
+|---|---|---|---|
+| Varrow & Teal | 98.9% / 97.0% | 90.7% | 87.9% / 88.0% |
+| Kestrand Analytics | 97.5% / 95.8% | 79.3% | 72.2% / 72.0% |
+| Quickline Strategy | 93.1% / 96.7% | 64.4% | 58.1% / 92.0% |
+
+**Resolution (`resolveConsults(d, res)`, called at the end of `stepGame`).** Plan reports resolve in the week they were bought, against the reviewed plan's value; `planChanged` and `actualVal` record whether, and how, the committed plan differed. Event reports resolve after the week in which the event arrives (`week ≥ eventWeek`) or after the last week of the window. Since the window never passes week 12, every report has resolved by the debrief. The reports checked in a week are kept in `G.consultChecked` for the weekly report.
+
+**Record (`consultRecord()`).** For each firm: reports bought, checked, right, mean stated confidence of the checked ones, and fees. It is shown in the dialog, the panel, the debrief's Expert Advice box and the exports.
+
+**[Calibration](#g-calibration).** The harness never commissions a report, so `G.consultCost` stays 0 and its output is unchanged (checked byte for byte against the previous version). Fees count towards `G.totalSpent`, so a game that buys reports scores lower on Treasury's Value for Money, as any other spending does.
+
 
 ---
 
@@ -441,7 +490,7 @@ startGame()
   renderAdvisorShell(); enterWeek()
 
 enterWeek()
-  eventMods ← baseMods(); eventCost ← 0; activeEvent ← null
+  eventMods ← baseMods(); eventCost ← 0; activeEvent ← null; consultCost ← 0
   if week ≥ vaxWeek and vaxBank > 0: eventMods.bonusVax += vaxBank; vaxBank ← 0
   if week ≥ vaxWeek: enable the vaccine slider
   ev ← pickEvent()
@@ -450,6 +499,10 @@ enterWeek()
 
 showCommand()  → updateStatsPanel, updateTicker, applyViewState, onSlide, draw charts
 
+buyConsult(firm, q)                             (any number of times, before RUN WEEK)
+  abort if already bought this week, unavailable, or fee > remaining budget
+  commissionConsult(firm, q, getDecisions()); consultCost += fee; onSlide()
+
 advanceWeek()                                   (RUN WEEK)
   d ← getDecisions(); abort if over budget
   res ← computeStep(G.comp, G.econX, G.satX, G.week, d, G.sc, G.eventMods)
@@ -457,6 +510,7 @@ advanceWeek()                                   (RUN WEEK)
   poeCum += d.poe; lastEpi ← d.epi
   lockStreak ← (d.lock ≥ 2) ? lockStreak+1 : 0
   push the history record; totalSpent += d.total; commit comp, economy/satisfaction and econX/satX
+  consultChecked ← resolveConsults(d, res)
   reset the Permanent Capacity slider to 0
   buildReport(); week++
 
@@ -634,13 +688,15 @@ if finance > 0: served += '+Public'
   raw: { finalEconomy, meanEconomy, finalSatisfaction, meanSatisfaction,
          totalDeaths, totalVaccinated, vaccineProtectedFinal, variantR0Final,
          vulnerableDeaths, generalDeaths, payCoveredPct, strikePenalty, youthBurden,
-         schoolClosedWeeks, peakHospitalUtilPct, totalSpent, budgetAvailable },
+         schoolClosedWeeks, peakHospitalUtilPct, totalSpent, budgetAvailable, consultancyFees },
+  consultancy: [ { week, firm, question, fee, verdict, statedConfidence, estimate, truth,
+                   checkedWeek, correct, planChangedAfterReview } ],
   weeks_detail: [ { week, event, eventChoice, decisions, economy, satisfaction, newCases,
                     newDeaths, cumulativeDeaths, infectious, Reff, hospitalUtilPct } ] }
 ```
 
 - **[JSON](#g-json)** — `JSON.stringify(runRecord(), null, 2)`.
-- **[CSV](#g-csv)** — four blocks separated by blank lines: `SUMMARY`, `LOBBY SCORES` (with a Government row), `RAW OUTCOMES` (key,value) and `WEEK BY WEEK`. The week-by-week columns are: `week,event,eventChoice,lock,shield,finance,masks,schools,travel,perm,surge,staff,test,vax,vaxPriority,epi,poe,comms,spend,economy,satisfaction,newCases,newDeaths,cumulativeDeaths,infectious,Reff,hospitalUtilPct`. Fields containing a quote, comma or newline are quoted.
+- **[CSV](#g-csv)** — four blocks separated by blank lines: `SUMMARY`, `LOBBY SCORES` (with a Government row), `RAW OUTCOMES` (key,value) and `WEEK BY WEEK`, plus a fifth, `CONSULTANCY`, if any report was bought (columns as in `consultancy` above). The week-by-week columns are: `week,event,eventChoice,lock,shield,finance,masks,schools,travel,perm,surge,staff,test,vax,vaxPriority,epi,poe,comms,consult,spend,economy,satisfaction,newCases,newDeaths,cumulativeDeaths,infectious,recovered,vaccinated,newlyVaccinated,variantR0,Reff,hospitalUtilPct`, where `consult` is that week's consultants' fees. Fields containing a quote, comma or newline are quoted.
 - **Filename** — `outbreak-<scenario key>-<difficulty key>-<seed with non-alphanumerics removed>.{json,csv}`.
 - **Copy** — a fixed-width text summary through `navigator.clipboard`, falling back to `execCommand('copy')` and then `window.prompt`.
 - **Print** — the `@media print` rules hide every screen except the scorecard and use a light, single-column layout.
@@ -680,7 +736,7 @@ Both are [pure functions](#g-pure-function) of `G`, the current decisions and th
 ## 13. Determinism and reproducibility
 
 - The **disease, economy and satisfaction model is fully [deterministic](#g-deterministic)**. `computeStep` uses no randomness.
-- The [RNG](#g-rng) is **[mulberry32](#g-mulberry32)**, [seeded](#g-seed) from a string [hash](#g-hash) of `"<seed>|<scenario>|<difficulty>"`. It is used **only** by `buildEventSchedule`.
+- The [RNG](#g-rng) is **[mulberry32](#g-mulberry32)**, [seeded](#g-seed) from a string [hash](#g-hash) of `"<seed>|<scenario>|<difficulty>"`. `G.rng` is used **only** by `buildEventSchedule`. The forecast (§6) and the consultants (§6) build their own generators from `seedStr` plus the week and level, or the week, firm and question, so neither consumes the schedule's sequence and each is fixed for its inputs.
 - Given the same [seed](#g-seed), scenario and difficulty, the **scheduled** events are identical. **Triggered** events and all outcomes depend on the player's decisions and event responses.
 - Two runs with identical settings, decisions and event choices produce identical results, including identical exports apart from `exportedAt`.
 
@@ -717,7 +773,7 @@ These are deliberate simplifications of the model. They are described accurately
 | # | Area | Behaviour |
 |---|---|---|
 | 4 | [Variant](#g-variant) | A one-week rise in [R₀](#g-r0), not a permanent change in the [pathogen](#g-pathogen) |
-| 5 | Vaccine immunity | Vaccinated people are held in their own compartment and wane at a scenario-specific rate (`sc.vaxWaning`), slower than natural immunity (`sc.waning`). Both rates are fixed fractions per week |
+| 5 | Vaccine immunity | Vaccinated people are held in their own [compartment](#g-compartment) and wane at a scenario-specific rate (`sc.vaxWaning`), slower than natural immunity (`sc.waning`). Both rates are fixed fractions per week |
 | 8 | Forecast | The band is a [heuristic](#g-heuristic) width; modelling level does not change how accurate the central projection is |
 | 9 | Events | Staffing and communications do not interact with the burnout and misinformation events |
 | 10 | Strike and protest [severity](#g-severity) | `strike.mult` is fixed at 0.68 and `protests` ignores `sev`, so neither scales with difficulty |
