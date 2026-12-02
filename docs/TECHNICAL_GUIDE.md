@@ -419,9 +419,11 @@ The consultants are a second paid information source, separate from the forecast
 
 | Key | Name | Fee | `sd` | `blunder` | `claimSd` | `claimBlunder` | `eventAcc` | `claimAcc` |
 |---|---|---|---|---|---|---|---|---|
-| `varrow` | Varrow & Teal | $0.8M | 0.10 | 0.04 | 0.10 | 0.04 | 0.82 | 0.78–0.86 |
-| `kestrand` | Kestrand Analytics | $0.4M | 0.20 | 0.08 | 0.20 | 0.08 | 0.67 | 0.61–0.73 |
-| `quickline` | Quickline Strategy | $0.15M | 0.45 | 0.12 | 0.07 | 0 | 0.55 | 0.88–0.96 |
+| `varrow` | Varrow & Teal | $0.8M | 0.15 | 0.20 | 0.15 | 0.20 | 0.77 | 0.73–0.81 |
+| `kestrand` | Kestrand Analytics | $0.4M | 0.30 | 0.28 | 0.30 | 0.28 | 0.64 | 0.58–0.70 |
+| `quickline` | Quickline Strategy | $0.15M | 0.60 | 0.35 | 0.07 | 0 | 0.44 | 0.88–0.96 |
+
+The parameters are set so that no firm is right more than 80% of the time on either kind of question, and Quickline is wrong more often than right on event questions and right less than 65% of the time on plan questions.
 
 **Questions (`CONSULT_QS`).** Two `plan` questions (`reff`: [Rₑ](#g-re) < 1 this week; `overflow`: peak bed demand / capacity > 1 this week) and three `event` questions ([`variant`](#g-variant); `shock` = `fatigue`, `misinfo` or `erosion`; `help` = `aid` or `vaxboost`) over the window `consultWindow(week)` = [week + 1, min(12, week + 3)]. Event questions are unavailable in week 12. They concern [scheduled event](#g-scheduled-event) types only, so the answer is fixed when the game is created.
 
@@ -447,9 +449,9 @@ Without blunders, `p` is the posterior probability of the verdict under a flat p
 
 | Firm | Plan: right / stated | Plan, \|ln truth\| < 0.25: right | Event: right / stated |
 |---|---|---|---|
-| Varrow & Teal | 94.3% / 94.1% | 81.0% | 81.8% / 82.0% |
-| Kestrand Analytics | 88.8% / 87.4% | 67.3% | 67.0% / 67.0% |
-| Quickline Strategy | 79.8% / 96.4% | 54.5% | 55.0% / 92.0% |
+| Varrow & Teal | 77.8% / 76.6% | 60.9% | 76.8% / 77.0% |
+| Kestrand Analytics | 67.7% / 66.2% | 48.2% | 64.0% / 64.0% |
+| Quickline Strategy | 57.0% / 95.7% | 38.9% | 44.2% / 92.0% |
 
 **Resolution (`resolveConsults(d, res)`, called at the end of `stepGame`).** Plan reports resolve in the week they were bought, against the reviewed plan's value; `planChanged` and `actualVal` record whether, and how, the committed plan differed. Event reports resolve after the week in which the event arrives (`week ≥ eventWeek`) or after the last week of the window. Since the window never passes week 12, every report has resolved by the debrief. The reports checked in a week are kept in `G.consultChecked` for the weekly report.
 

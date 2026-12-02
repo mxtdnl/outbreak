@@ -484,11 +484,11 @@ The three-week window never runs past week 12, so in week 11 it covers week 12 o
 
 | Firm | Fee | Right on event questions (claims) | Right on plan questions (claims) | Plan questions near the threshold |
 |---|---|---|---|---|
-| 🎓 Varrow & Teal | $0.8M | about 82% (78–86%, honest) | about 94% (94%) | about 81% |
-| 📊 Kestrand Analytics | $0.4M | about 67% (61–73%, honest) | about 89% (87%) | about 67% |
-| ⚡ Quickline Strategy | $0.15M | about 55% (88–96%, **overconfident**) | about 80% (96%) | about 55% |
+| 🎓 Varrow & Teal | $0.8M | about 77% (73–81%, honest) | about 78% (77%) | about 61% |
+| 📊 Kestrand Analytics | $0.4M | about 64% (58–70%, honest) | about 68% (66%) | about 48% |
+| ⚡ Quickline Strategy | $0.15M | about 44% (88–96%, **overconfident**) | about 57% (96%) | about 39% |
 
-**Participants are not shown this table.** They see only the fee, a one-line description and each firm's record, which builds up as calls are checked: in the weekly report ("CONSULTANCY CHECK"), in the panel, and in the dialog. On plan questions the firms are usually right when [Rₑ](#g-re) or bed demand is far from 1, but each has a blunder rate (4%, 8% and 12%) in which it misreads the situation and gives a plausible estimate on the wrong side of 1; the firms differ most when the true value is close to 1. The figures come from 1,500 simulated games with random plans (`node tools/consult_check.js`).
+**Participants are not shown this table.** They see only the fee, a one-line description and each firm's record, which builds up as calls are checked: in the weekly report ("CONSULTANCY CHECK"), in the panel, and in the dialog. No firm is right more than about 80% of the time. On plan questions each firm has a blunder rate (20%, 28% and 35%) in which it misreads the situation and gives a plausible estimate on the wrong side of 1, and its ordinary estimates are less reliable still when the true value is close to 1 ("near the threshold": within 25% of it). The figures come from 1,500 simulated games with random plans (`node tools/consult_check.js`).
 
 Points to know:
 - **The [consultants](#g-consultant) change nothing in the epidemic model.** Their effects are the fee, the Treasury penalty and whatever the room decides because of the advice. Fees count as spending, so they lower the Treasury's Value for Money score.
@@ -498,9 +498,9 @@ Points to know:
 - In Classroom mode the panel shows the number of reports this week and each firm's record; the verdicts are in the dialog and, in Debate view, in a third row of the Current Proposal bar.
 
 Teaching uses:
-- **Confidence is not [calibration](#g-calibration).** Quickline sounds surest and is least accurate. Ask the room which firm it trusted by week 6, and why: the record, the price, or the tone?
+- **Confidence is not [calibration](#g-calibration).** Quickline sounds surest and is least accurate: on event questions it is wrong more often than right, so its answer is weak evidence for the opposite, which only its record can reveal. Ask the room which firm it trusted by week 6, and why: the record, the price, or the tone?
 - **The value of information depends on whether it changes a decision.** A YES on "[variant](#g-variant) in the next three weeks" can justify border screening and modelling now; a YES on "outside help" changes almost nothing, because the money arrives with the event and unspent [budget](#g-budget) does not carry forward.
-- **Second opinions and base rates.** Agreement between weak sources is weaker than it looks: on event questions, when Kestrand and Quickline agree they are right about 71% of the time (their errors are independent), against about 82% for Varrow & Teal alone, for $0.55M against $0.8M. A plan question with [Rₑ](#g-re) at 2.3 hardly needs a [consultant](#g-consultant): the [forecast](#g-forecast) or the trend already answers it.
+- **Second opinions and base rates.** Agreement between weak sources is weaker than it looks: on event questions, when Kestrand and Quickline agree they are right only about 58% of the time (their errors are independent), against about 77% for Varrow & Teal alone, for $0.55M against $0.8M. A plan question with [Rₑ](#g-re) at 2.3 hardly needs a [consultant](#g-consultant): the [forecast](#g-forecast) or the trend already answers it.
 - **Paying for reassurance.** Rooms often buy reports that confirm what they already intend. The debrief's Expert Advice box shows the total fees, which can be compared with what the same money would have bought in testing or staffing.
 
 ### Active Situation
