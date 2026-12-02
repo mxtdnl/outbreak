@@ -6,14 +6,14 @@ Each briefing gives one team its context: who it speaks for, the situation it fa
 
 | Briefing | Judged on | Takes part with |
 |---|---|---|
-| [🧭 Government](GOVERNMENT.md) | How well it served every lobby | Every mode |
-| [💼 Business](BUSINESS.md) | Economy Index | 3, 5 and 7 groups |
-| [🏘️ General Public](GENERAL_PUBLIC.md) | Satisfaction Index | 3, 5 and 7 groups |
-| [🛡️ Vulnerable](VULNERABLE.md) | Protection Index | 3, 5 and 7 groups |
-| [🏥 Healthcare](HEALTHCARE.md) | Capacity Index | 5 and 7 groups |
-| [🏛️ Treasury](TREASURY.md) | Value for Money | 5 and 7 groups |
-| [👷 Trade Unions](TRADE_UNIONS.md) | Worker Protection | 7 groups |
-| [🎓 Young People](YOUNG_PEOPLE.md) | Education & Freedom | 7 groups |
+| [Government](GOVERNMENT.md) | How well it served every lobby | Every mode |
+| [Business](BUSINESS.md) | Economy Index | 3, 5 and 7 groups |
+| [General Public](GENERAL_PUBLIC.md) | Satisfaction Index | 3, 5 and 7 groups |
+| [Vulnerable](VULNERABLE.md) | Protection Index | 3, 5 and 7 groups |
+| [Healthcare](HEALTHCARE.md) | Capacity Index | 5 and 7 groups |
+| [Treasury](TREASURY.md) | Value for Money | 5 and 7 groups |
+| [Trade Unions](TRADE_UNIONS.md) | Worker Protection | 7 groups |
+| [Young People](YOUNG_PEOPLE.md) | Education & Freedom | 7 groups |
 
 ## How scoring works for everyone
 

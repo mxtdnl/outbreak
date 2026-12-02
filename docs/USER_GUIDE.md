@@ -321,15 +321,15 @@ These only happen in weeks without a planned event, and never two weeks running.
 
 | Event | What it does | Options (cheapest last) |
 |---|---|---|
-| 🧬 **More Transmissible [Variant](#g-variant)** | A one-week surge in how easily the disease spreads. Earlier border screening, and modelling at level 3+, make it weaker | Close borders ($1.5M) · targeted containment ($0.7M) · monitor only (free) |
-| 🏥 **Healthcare Worker Burnout** | Exhausted staff mean more deaths this week. Only your response changes how bad it is | Retention bonuses ($1.2M) · redeploy reserves ($0.5M) · push through (free, and [satisfaction](#g-satisfaction) falls) |
-| 📱 **Misinformation Surge** | False information spreads, so fewer people follow the rules this week. Only your response changes how bad it is | Counter-messaging ($1.0M) · trusted local voices ($0.4M) · ignore it (free, and [satisfaction](#g-satisfaction) falls) |
-| 😮‍💨 **[Lockdown](#g-lockdown) Fatigue** | People are tired of restrictions, so [lockdown](#g-lockdown) works less well | Support package ($1.0M) · renewed messaging ($0.5M) · do nothing (free, and [satisfaction](#g-satisfaction) falls) |
-| 🤝 **International Aid Grant** (good news) | Extra money this week | $4M extra · or $3M extra plus 8,000 vaccine doses |
-| 💉 **Vaccine Supply Windfall** (good news) | Extra vaccine doses this week | Fast-track ($0.4M, 22,000 doses) · standard (free, 13,000 doses) |
-| 📢 **Anti-Restriction Protests** | [Satisfaction](#g-satisfaction) and [compliance](#g-compliance) hit | Ease restrictions (free, [lockdown](#g-lockdown) weaker) · hold firm (free, big [satisfaction](#g-satisfaction) loss) · dialogue and support ($1.0M) |
-| 🦠 **[Super-Spreader](#g-super-spreader) Cluster** | A sudden jump of about 9,000 or more infections | Mass testing ($1.2M) · local [lockdown](#g-lockdown) ($0.5M) · [contact tracing](#g-contact-tracing) only (free) |
-| ⛑️ **Hospital Staff Walkout** | Fewer working hospital beds this week | Meet demands ($1.2M) · agency and military staff ($0.5M) · refuse (free, big capacity loss). When Trade Unions score you, agency staff costs 4 of their points and refusing costs 8 |
+| **More Transmissible [Variant](#g-variant)** | A one-week surge in how easily the disease spreads. Earlier border screening, and modelling at level 3+, make it weaker | Close borders ($1.5M) · targeted containment ($0.7M) · monitor only (free) |
+| **Healthcare Worker Burnout** | Exhausted staff mean more deaths this week. Only your response changes how bad it is | Retention bonuses ($1.2M) · redeploy reserves ($0.5M) · push through (free, and [satisfaction](#g-satisfaction) falls) |
+| **Misinformation Surge** | False information spreads, so fewer people follow the rules this week. Only your response changes how bad it is | Counter-messaging ($1.0M) · trusted local voices ($0.4M) · ignore it (free, and [satisfaction](#g-satisfaction) falls) |
+| **[Lockdown](#g-lockdown) Fatigue** | People are tired of restrictions, so [lockdown](#g-lockdown) works less well | Support package ($1.0M) · renewed messaging ($0.5M) · do nothing (free, and [satisfaction](#g-satisfaction) falls) |
+| **International Aid Grant** (good news) | Extra money this week | $4M extra · or $3M extra plus 8,000 vaccine doses |
+| **Vaccine Supply Windfall** (good news) | Extra vaccine doses this week | Fast-track ($0.4M, 22,000 doses) · standard (free, 13,000 doses) |
+| **Anti-Restriction Protests** | [Satisfaction](#g-satisfaction) and [compliance](#g-compliance) hit | Ease restrictions (free, [lockdown](#g-lockdown) weaker) · hold firm (free, big [satisfaction](#g-satisfaction) loss) · dialogue and support ($1.0M) |
+| **[Super-Spreader](#g-super-spreader) Cluster** | A sudden jump of about 9,000 or more infections | Mass testing ($1.2M) · local [lockdown](#g-lockdown) ($0.5M) · [contact tracing](#g-contact-tracing) only (free) |
+| **Hospital Staff Walkout** | Fewer working hospital beds this week | Meet demands ($1.2M) · agency and military staff ($0.5M) · refuse (free, big capacity loss). When Trade Unions score you, agency staff costs 4 of their points and refusing costs 8 |
 
 The card tells you, in teal text, when an earlier investment has softened the blow.
 
@@ -366,13 +366,13 @@ Each **[lobby](#g-lobby)**, an interest group that pushes the government to serv
 
 | [Lobby](#g-lobby) | Cares about |
 |---|---|
-| 💼 Business | The economy, both at the end and on average over the 12 weeks |
-| 🏘️ General Public | [Satisfaction](#g-satisfaction), both at the end and on average |
-| 🛡️ Vulnerable | How few vulnerable people died |
-| 🏥 Healthcare | How full the hospitals got at their worst |
-| 🏛️ Treasury | Good results for the money spent. Spending little and achieving nothing scores 0 |
-| 👷 Trade Unions | How few working-age people died, how much of the pay that workers lost to restrictions you replaced with financial support, and how you treated striking hospital staff |
-| 🎓 Young People | How lightly restrictions fell on young people. Closing schools costs most, then [lockdowns](#g-lockdown), travel restrictions and masks |
+| Business | The economy, both at the end and on average over the 12 weeks |
+| General Public | [Satisfaction](#g-satisfaction), both at the end and on average |
+| Vulnerable | How few vulnerable people died |
+| Healthcare | How full the hospitals got at their worst |
+| Treasury | Good results for the money spent. Spending little and achieving nothing scores 0 |
+| Trade Unions | How few working-age people died, how much of the pay that workers lost to restrictions you replaced with financial support, and how you treated striking hospital staff |
+| Young People | How lightly restrictions fell on young people. Closing schools costs most, then [lockdowns](#g-lockdown), travel restrictions and masks |
 
 Your facilitator chooses whether 3, 5 or 7 groups score you. With 3, only Business, General Public and Vulnerable take part. With 5, Healthcare and Treasury join. With 7, Trade Unions and Young People join as well.
 

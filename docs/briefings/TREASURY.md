@@ -1,4 +1,4 @@
-# 🏛️ Treasury — Briefing
+# Treasury — Briefing
 
 **Judged on: Value for Money · Takes part with 5 and 7 groups**
 

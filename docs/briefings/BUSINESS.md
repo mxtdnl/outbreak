@@ -1,4 +1,4 @@
-# 💼 Business — Briefing
+# Business — Briefing
 
 **Judged on: Economy Index · Takes part with 3, 5 and 7 groups**
 

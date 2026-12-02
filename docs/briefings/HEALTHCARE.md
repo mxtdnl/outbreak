@@ -1,4 +1,4 @@
-# 🏥 Healthcare — Briefing
+# Healthcare — Briefing
 
 **Judged on: Capacity Index · Takes part with 5 and 7 groups**
 

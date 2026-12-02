@@ -1,4 +1,4 @@
-# 🧭 Government — Briefing
+# Government — Briefing
 
 **Team: the Government (the Emergency Public Health Director) · Takes part in every mode**
 
