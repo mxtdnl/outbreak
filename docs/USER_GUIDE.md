@@ -37,7 +37,7 @@ Then you run the week and see what happened.
 
 The population is made up of two groups:
 - the **general** population (82% of people);
-- the **[clinically vulnerable](#g-clinically-vulnerable)** (18%). These are people, such as the elderly or those with serious health conditions, who are far more likely to need hospital care or to die if they catch the disease. They are about four times as likely to need a hospital bed, and roughly twelve to thirteen times as likely to die.
+- the **[clinically vulnerable](#g-clinically-vulnerable)** (18%). These are people, such as the elderly or those with serious health conditions, who are far more likely to need hospital care or to die if they catch the disease.
 
 **Your decisions are final.** Once a week has run, you cannot undo it.
 
@@ -137,20 +137,20 @@ Each resource is a slider from **0 (none) to 5 (maximum)**. The price shown is w
 *The resource sliders.*
 
 ### Permanent Capacity: $1.5M per level
-Builds **250 extra hospital beds per level, which you keep for the rest of the game**. The city starts with 1,000 beds.
-> This is a **[one-off order](#g-one-off-order)**. You pay once, the beds stay, and the slider goes back to 0 after the week runs. The label next to the name shows how many beds you have built so far (for example "500 built"). To build more, order again in a later week.
+Builds **extra hospital beds, which you keep for the rest of the game**. Each level adds more beds.
+> This is a **[one-off order](#g-one-off-order)**. You pay once, the beds stay, and the slider goes back to 0 after the week runs. The label next to the name shows how many beds you have built so far. To build more, order again in a later week.
 
 ### Surge Capacity: $0.6M per level
-**300 extra beds per level, for this week only.** This is [surge capacity](#g-surge-capacity): cheaper per week than permanent beds, but temporary. "Surge" means a short-term boost to deal with a [peak](#g-peak), the busiest point of the outbreak.
+**Extra beds for this week only.** Each level adds more beds. This is [surge capacity](#g-surge-capacity): a temporary addition that ends when the week does. "Surge" means a short-term boost to deal with a [peak](#g-peak), the busiest point of the outbreak.
 
 ### Medical Staff: $1.0M per level
-More doctors and nurses. This lowers the **[fatality rate](#g-fatality-rate)**, the share of infected people who die, by up to 45% for the general group and 35% for the vulnerable group at level 5. The effect is larger when hospitals are full.
+More doctors and nurses. This lowers the **[fatality rate](#g-fatality-rate)**, the share of infected people who die, in both groups. Each level lowers it further.
 
 ### Testing & Tracing: $0.6M per level
-Finding infected people quickly and tracing their contacts (the people they have been near) so they can isolate. This second part is [contact tracing](#g-contact-tracing). Each level cuts the spread of the disease ([transmission](#g-transmission)) by 5.5%. This works whether or not the public is following the rules.
+Finding infected people quickly and tracing their contacts (the people they have been near) so they can isolate. This second part is [contact tracing](#g-contact-tracing). This slows the spread of the disease ([transmission](#g-transmission)), and each level slows it further. This works whether or not the public is following the rules.
 
 ### Vaccination: $1.0M per level
-Available from **week 4** (week 5 in Fast & Deadly). Each level vaccinates about **10,000 people a week**. [Vaccinated](#g-vaccinated) people become **[immune](#g-immune)**, meaning protected against catching it.
+Available from **week 4** (week 5 in Fast & Deadly). Each level vaccinates more people each week. [Vaccinated](#g-vaccinated) people become **[immune](#g-immune)**, meaning protected against catching it.
 > [Immunity](#g-immune) **wears off over time** ("[waning immunity](#g-waning-immunity)"). In this game, vaccine [immunity](#g-immune) wears off more slowly than [immunity](#g-immune) from having had the disease. In Slow Burn both wear off quickly.
 
 Below the slider, choose the [vaccination priority](#g-vaccination-priority), which group is vaccinated first:
@@ -165,7 +165,7 @@ Pays for experts to **[forecast](#g-forecast)**, or predict, what will happen ne
 Checking people arriving at the city's [ports of entry](#g-port-of-entry): airports, stations and ports. It slightly slows the spread every week. Its effect also **builds up over time**: when a new, more contagious version of the disease (a **[variant](#g-variant)**) arrives, the screening already paid for in earlier weeks makes it weaker. It costs the economy a little.
 
 ### Public Communications: $0.5M per level
-Public messaging: adverts, briefings and announcements. This raises **[compliance](#g-compliance)**, the share of people who actually follow your rules. With no communications, 55% of people comply; at level 5, everyone complies. It also improves [public satisfaction](#g-satisfaction) slightly while any restrictions are in place.
+Public messaging: adverts, briefings and announcements. This raises **[compliance](#g-compliance)**, the share of people who actually follow your rules. Each level raises it further. It also improves [public satisfaction](#g-satisfaction) slightly while any restrictions are in place.
 
 ### Weekly Budget box
 Shows your income for the week, your spending on resources, policies, any event response and any [consultants](#g-consultant)' fees, and what remains. If the remaining figure is red, you cannot run the week until you cut something.
@@ -348,7 +348,7 @@ If you paid for **[Epidemic Modelling](#g-epidemic-modelling) last week**, the s
 - The [forecast](#g-forecast) **updates as you move the sliders**, so you can try out different plans before you commit.
 - **The [forecast](#g-forecast) is an estimate, and can be wrong.** Your modellers can misjudge how fast the disease spreads, how many people follow the rules, and how deadly it is. The less you pay for modelling, the bigger their mistakes; the strip shows how big. It already includes any event you are dealing with this week.
 - Weeks after that also assume you keep the same plan and that **no new events happen**, so they can turn out further from the estimate.
-- The shaded band around the [forecast](#g-forecast) line is the **[forecast range](#g-forecast-range)**: the outcomes your modellers think likely. The real result lands inside it about 8 times in 10. More modelling gives a narrower range, a more accurate estimate and a longer [horizon](#g-horizon), or view ahead (3 to 6 weeks).
+- The shaded band around the [forecast](#g-forecast) line is the **[forecast range](#g-forecast-range)**: the outcomes your modellers think likely. The real result lands inside it about 8 times in 10. More modelling gives a narrower range, a more accurate estimate and a longer [horizon](#g-horizon), or view ahead.
 - If you set modelling to 0, the [forecast](#g-forecast) stops next week.
 
 ---
@@ -427,7 +427,7 @@ The Vulnerable and Healthcare scores, and the deaths parts of the Trade Unions a
 
 **The government score** combines all the [lobby](#g-lobby) scores using a **[geometric mean](#g-geometric-mean)**, a kind of average in which one very low score drags the whole result down, and a zero makes it zero.
 
-**[Capture spread](#g-capture-spread)** is the gap between your best- and worst-served [lobbies](#g-lobby). A gap of 45 or more means your government was "**[captured](#g-capture)**", or effectively run for the benefit of one group.
+**[Capture spread](#g-capture-spread)** is the gap between your best- and worst-served [lobbies](#g-lobby). A large gap means your government was "**[captured](#g-capture)**", or effectively run for the benefit of one group.
 
 The **decision log** lists what you did each week and suggests whose interests that week served.
 
