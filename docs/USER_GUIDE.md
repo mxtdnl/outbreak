@@ -2,7 +2,7 @@
 
 **For participants: the people playing the simulation.**
 
-This guide explains how to play OUTBREAK, what every control does, and how to read the results. Every technical word is explained in plain English the first time it appears, and again in the [Glossary](#12-glossary) at the end.
+This guide explains how to play OUTBREAK, what every control does, and how to read the results. Every technical word is explained in plain English the first time it appears, and again in the [Glossary](#11-glossary) at the end.
 
 If you are running a session for others, see the [Facilitator Guide](FACILITATOR_GUIDE.md). For the maths behind the simulation, see the [Technical Guide](TECHNICAL_GUIDE.md).
 
@@ -11,17 +11,16 @@ If you are running a session for others, see the [Facilitator Guide](FACILITATOR
 ## Contents
 
 1. [What you are doing](#1-what-you-are-doing)
-2. [How you are judged](#2-how-you-are-judged)
-3. [How a week works](#3-how-a-week-works)
-4. [Before you start: the setup screen](#4-before-you-start-the-setup-screen)
-5. [The main screen](#5-the-main-screen)
-6. [Your resources (left side)](#6-your-resources-left-side)
-7. [Your policies (right side)](#7-your-policies-right-side)
-8. [Reading the numbers and charts](#8-reading-the-numbers-and-charts)
-9. [Forecasts](#9-forecasts)
-10. [Events](#10-events)
-11. [After the game](#11-after-the-game)
-12. [Glossary](#12-glossary)
+2. [How a week works](#2-how-a-week-works)
+3. [Before you start: the setup screen](#3-before-you-start-the-setup-screen)
+4. [The main screen](#4-the-main-screen)
+5. [Your resources (left side)](#5-your-resources-left-side)
+6. [Your policies (right side)](#6-your-policies-right-side)
+7. [Reading the numbers and charts](#7-reading-the-numbers-and-charts)
+8. [Forecasts](#8-forecasts)
+9. [Events](#9-events)
+10. [After the game](#10-after-the-game)
+11. [Glossary](#11-glossary)
 
 ---
 
@@ -43,27 +42,7 @@ The population is made up of two groups:
 
 ---
 
-## 2. How you are judged
-
-You are trying to balance three things that pull against each other:
-
-| Goal | What it means |
-|---|---|
-| **Fewer deaths** | Keep as many people alive as possible, especially in the vulnerable group |
-| **A healthy economy** | Keep businesses open and people working. Shown as the **[Economy Index](#g-economy-index)**, an [index](#g-index) (a score on a fixed scale) from 0 to 100 |
-| **[Public satisfaction](#g-satisfaction)** | Keep the public on your side. Shown as **[Public Satisfaction](#g-satisfaction)**, a score from 0 to 100 |
-
-Rules that slow the disease, such as a [lockdown](#g-lockdown), usually hurt the economy and annoy the public. Doing nothing protects the economy at first, but deaths then rise and damage both scores anyway. There is rarely one choice that is best for everything.
-
-**One rule to remember:** if the [Economy Index](#g-economy-index) ever reaches **0**, you automatically get an F, however well you did on deaths.
-
-At the end you get two sets of results:
-- a **letter grade** on the Debrief screen;
-- a **Class Scorecard**, where each interest group in the city (business, the public and the vulnerable; possibly also hospitals and the city treasury; and in the largest setting, trade unions and young people) scores you separately. See [§11](#11-after-the-game).
-
----
-
-## 3. How a week works
+## 2. How a week works
 
 1. **An event may happen.** Sometimes a card appears before you see the controls: a crisis or a piece of good news. You must choose how to respond.
 2. **Make your plan.** Move the sliders and select your policies. Watch your remaining [budget](#g-budget).
@@ -76,7 +55,7 @@ At the end you get two sets of results:
 
 ---
 
-## 4. Before you start: the setup screen
+## 3. Before you start: the setup screen
 
 Your facilitator may already have chosen these settings for you.
 
@@ -105,7 +84,7 @@ Press **ASSUME COMMAND** to begin.
 
 ---
 
-## 5. The main screen
+## 4. The main screen
 
 ![The main screen](images/command-solo.jpg)
 
@@ -128,7 +107,7 @@ If your facilitator is projecting the game in **Classroom mode**, the screen use
 
 ---
 
-## 6. Your resources (left side)
+## 5. Your resources (left side)
 
 Each resource is a slider from **0 (none) to 5 (maximum)**. The price shown is what it costs **this week**. For most resources you pay again every week the slider is above 0; Permanent Capacity is the exception.
 
@@ -153,13 +132,13 @@ Finding infected people quickly and tracing their contacts (the people they have
 Available from **week 4** (week 5 in Fast & Deadly). Each level vaccinates more people each week. [Vaccinated](#g-vaccinated) people become **[immune](#g-immune)**, meaning protected against catching it.
 > [Immunity](#g-immune) **wears off over time** ("[waning immunity](#g-waning-immunity)"). In this game, vaccine [immunity](#g-immune) wears off more slowly than [immunity](#g-immune) from having had the disease. In Slow Burn both wear off quickly.
 
-Below the slider, choose the [vaccination priority](#g-vaccination-priority), which group is vaccinated first:
+Below the slider, choose the [vaccination priority](#g-vaccination-priority), which group is [vaccinated](#g-vaccinated) first:
 - **Elderly first:** the vulnerable group first.
 - **Workers first:** the general group first.
 - **Balanced:** both groups at once.
 
 ### Epidemic Modelling: $0.5M per level
-Pays for experts to **[forecast](#g-forecast)**, or predict, what will happen next. **Paying this week gives you [forecasts](#g-forecast) from next week onwards.** A higher level lets you see further ahead and makes the prediction **more accurate**, with a narrower range shown around it. At higher levels, your experts also give early warning of a more contagious [variant](#g-variant), which makes it less damaging when it arrives. See [§9](#9-forecasts).
+Pays for experts to **[forecast](#g-forecast)**, or predict, what will happen next. **Paying this week gives you [forecasts](#g-forecast) from next week onwards.** A higher level lets you see further ahead and makes the prediction **more accurate**, with a narrower range shown around it. At higher levels, your experts also give early warning of a more contagious [variant](#g-variant), which makes it less damaging when it arrives. See [§8](#8-forecasts).
 
 ### Port-of-Entry Screening: $0.5M per level
 Checking people arriving at the city's [ports of entry](#g-port-of-entry): airports, stations and ports. It slightly slows the spread every week. Its effect also **builds up over time**: when a new, more contagious version of the disease (a **[variant](#g-variant)**) arrives, the screening already paid for in earlier weeks makes it weaker. It costs the economy a little.
@@ -186,7 +165,7 @@ Shows your income for the week, your spending on resources, policies, any event 
 
 ---
 
-## 7. Your policies (right side)
+## 6. Your policies (right side)
 
 Click a button to choose a level, or flip a switch to turn a policy on or off. Every policy is paid for **every week** it is active.
 
@@ -242,23 +221,23 @@ Support absorbs part of the economic damage caused by your restrictions; Full ab
 
 ---
 
-## 8. Reading the numbers and charts
+## 7. Reading the numbers and charts
 
 ### How the disease spreads: the SEIR model
-The simulation uses an **[SEIR model](#g-seir)**, a standard way for [epidemiologists](#g-epidemiologist) to describe an outbreak. It sorts everyone into [compartments](#g-compartment), or groups, according to where they are in the course of the disease, and tracks how many people move between them each day:
+The simulation uses an **[SEIR model](#g-seir-model)**, a standard way for [epidemiologists](#g-epidemiologist) to describe an outbreak. It sorts everyone into [compartments](#g-compartment), or groups, according to where they are in the course of the disease, and tracks how many people move between them each day:
 
 - **S, [Susceptible](#g-susceptible):** has not caught the [pathogen](#g-pathogen) (the germ that causes the disease) and could catch it.
 - **E, [Exposed](#g-exposed):** has caught it but cannot yet pass it on.
-- **I, [Infectious](#g-infectious):** can pass it on to susceptible people.
-- **R, [Recovered](#g-recovered):** has had the disease and is no longer infectious. In textbook models R often also includes the dead ("Removed"); this game counts deaths separately.
+- **I, [Infectious](#g-infectious):** can pass it on to [susceptible](#g-susceptible) people.
+- **R, [Recovered](#g-recovered):** has had the disease and is no longer [infectious](#g-infectious). In textbook models R often also includes the dead ("Removed"); this game counts deaths separately.
 
-People move S → E → I → R. Policies that reduce contact slow the move from S to E. This game adds two features: a separate **[Vaccinated](#g-vaccinated)** compartment for people made [immune](#g-immune) by vaccine, and [waning immunity](#g-waning-immunity), which moves people from Recovered and Vaccinated back to Susceptible over time. It also runs the model separately for the general and vulnerable groups.
+People move S → E → I → R. Policies that reduce contact slow the move from S to E. This game adds two features: a separate **[Vaccinated](#g-vaccinated)** [compartment](#g-compartment) for people made [immune](#g-immune) by vaccine, and [waning immunity](#g-waning-immunity), which moves people from [Recovered](#g-recovered) and [Vaccinated](#g-vaccinated) back to [Susceptible](#g-susceptible) over time. It also runs the model separately for the general and vulnerable groups.
 
 ### Latent period
-The **[latent period](#g-latent-period)** is the time between catching the disease and becoming able to pass it on: the time a person spends in the Exposed compartment. It is not the same as the **[incubation period](#g-incubation-period)**, the time between catching the disease and showing symptoms. In many real diseases the latent period is shorter than the incubation period, so people can spread the disease before they feel ill. This game does not model symptoms; it tracks only when people become infectious. The time a person then stays able to pass it on is the **[infectious period](#g-infectious-period)**.
+The **[latent period](#g-latent-period)** is the time between catching the disease and becoming able to pass it on: the time a person spends in the [Exposed](#g-exposed) [compartment](#g-compartment). It is not the same as the **[incubation period](#g-incubation-period)**, the time between catching the disease and showing symptoms. In many real diseases the [latent period](#g-latent-period) is shorter than the [incubation period](#g-incubation-period), so people can spread the disease before they feel ill. This game does not model symptoms; it tracks only when people become [infectious](#g-infectious). The time a person then stays able to pass it on is the **[infectious period](#g-infectious-period)**.
 
 ### Herd immunity
-**[Herd immunity](#g-herd-immunity)** is when enough people are [immune](#g-immune), through infection or vaccination, that an infected person meets too few [susceptible](#g-susceptible) people to pass the disease to more than one other on average. [Rₑ](#g-re) then falls below 1 and the outbreak shrinks, even without restrictions. The more contagious the disease (the higher its [R₀](#g-r0)), the larger the share of people who must be immune. Because immunity wears off, herd immunity is not permanent: as immune people become susceptible again, Rₑ can rise above 1 once more.
+**[Herd immunity](#g-herd-immunity)** is when enough people are [immune](#g-immune), through infection or vaccination, that an infected person meets too few [susceptible](#g-susceptible) people to pass the disease to more than one other on average. [Rₑ](#g-re) then falls below 1 and the outbreak shrinks, even without restrictions. The more contagious the disease (the higher its [R₀](#g-r0)), the larger the share of people who must be [immune](#g-immune). Because [immunity](#g-immune) wears off, [herd immunity](#g-herd-immunity) is not permanent: as [immune](#g-immune) people become [susceptible](#g-susceptible) again, [Rₑ](#g-re) can rise above 1 once more.
 
 ### The seven numbers along the top
 Everyone in the city is in one of these groups:
@@ -341,7 +320,7 @@ Each report gives a **YES or NO** and how confident the firm says it is. The two
 
 ---
 
-## 9. Forecasts
+## 8. Forecasts
 
 If you paid for **[Epidemic Modelling](#g-epidemic-modelling) last week**, the strip above the [epidemic curve](#g-epidemic-curve) shows your modellers' **estimate** of what will happen **next week if you commit to your current plan**: new cases, deaths, economy, [satisfaction](#g-satisfaction), hospital use and [Rₑ](#g-re). It also shows how things will stand a few weeks ahead.
 
@@ -353,7 +332,7 @@ If you paid for **[Epidemic Modelling](#g-epidemic-modelling) last week**, the s
 
 ---
 
-## 10. Events
+## 9. Events
 
 ![An event card](images/event.png)
 
@@ -383,7 +362,7 @@ Each card lists your options and what each one costs. The card tells you, in tea
 
 ---
 
-## 11. After the game
+## 10. After the game
 
 ### Weekly report (after every week)
 Shows new cases, deaths, hospital use, [Rₑ](#g-re), the economy and [satisfaction](#g-satisfaction), with the change from last week, a short **intelligence report** (a summary of what happened and any warnings), and a **reflection question** to think or talk about. If any [consultant](#g-consultant)'s call was checked that week, the intelligence report says what they said, what happened, and whether they were right.
@@ -435,7 +414,7 @@ You can **copy**, **download** (as a spreadsheet file or a data file) or **print
 
 ---
 
-## 12. Glossary
+## 11. Glossary
 
 | Term | Plain-English meaning |
 |---|---|
@@ -488,7 +467,7 @@ You can **copy**, **download** (as a spreadsheet file or a data file) or **print
 | <a id="g-satisfaction"></a>**Satisfaction (Public Satisfaction)** | A score from 0 to 100 for how happy the public is with your handling of the crisis |
 | <a id="g-scenario"></a>**Scenario** | Which disease, with which characteristics, you are facing |
 | <a id="g-seed"></a>**Seed** | A word that fixes which planned events happen in which weeks |
-| <a id="g-seir"></a>**SEIR model** | A model that sorts people into Susceptible, Exposed, Infectious and Recovered [compartments](#g-compartment) and tracks how they move between them |
+| <a id="g-seir-model"></a>**SEIR model** | A model that sorts people into [Susceptible](#g-susceptible), [Exposed](#g-exposed), [Infectious](#g-infectious) and [Recovered](#g-recovered) [compartments](#g-compartment) and tracks how they move between them |
 | <a id="g-shielding"></a>**Shielding** | Protecting vulnerable people specifically, instead of the whole city |
 | <a id="g-super-spreader"></a>**Super-spreader** | One event or place that infects an unusually large number of people |
 | <a id="g-surge-capacity"></a>**Surge capacity** | Temporary extra hospital beds, for one week only |

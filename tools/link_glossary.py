@@ -31,7 +31,7 @@ OVR = {
  'Cumulative (cum.)':['cumulative','cum.'], 'Capture / captured':['capture','captured'],
  'Capture / capture spread':['capture','captured','capture spread'],
  'Immune / immunity':['immune','immunity'], 'Satisfaction (Public Satisfaction)':['satisfaction','Public Satisfaction'],
- 'Port of entry (POE)':['port of entry','port-of-entry','POE'], 'Port of entry':['port of entry','port-of-entry'],
+ 'Port of entry (POE)':['port of entry','ports of entry','port-of-entry','POE'], 'Port of entry':['port of entry','ports of entry','port-of-entry'],
  'Super-spreader':['super-spreader'], 'Super-spreader cluster':['super-spreader cluster','super-spreader'],
  'Composite score':['composite score','composite'], 'Hospital load':['hospital load','Hosp. Load'],
  'Seed':['seed','seeded'], 'Calibration':['calibration','calibrated','calibrate'],
