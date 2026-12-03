@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build Word (.docx) versions of the three guides in docs/ into docs/docx/,
-and of the lobby briefings in docs/briefings/ into docs/docx/briefings/.
+and of the lobby briefings in docs/briefings/ into docs/docx/briefings/,
+with the full User Guide appended to each briefing.
 
 Usage:  python3 tools/build_docx.py
 Needs:  pandoc (2.x or 3.x) and Pillow.
@@ -106,20 +107,33 @@ def main():
             print(f'{g}.docx  internal links: {n}  unresolved: {len(missing)} {missing[:10]}')
             ok &= not missing
         # Lobby briefings: title from the first heading; .md links become .docx links.
+        # Each briefing ends with an "Appendix: User Guide" section whose link line is
+        # replaced by the full User Guide, one heading level down, after a page break.
+        guide = open(os.path.join(DOCS, 'USER_GUIDE.md'), encoding='utf-8').read()
+        guide = re.sub(r'\A# [^\n]*\n+', '', guide)
+        guide = re.sub(r'(?m)^(#{2,5}) ', r'#\1 ', guide)
+        guide = re.sub(r'\]\((FACILITATOR_GUIDE|TECHNICAL_GUIDE)\.md', r'](../\1.md', guide)
+        pagebreak = '```{=openxml}\n<w:p><w:r><w:br w:type="page"/></w:r></w:p>\n```\n\n'
         bdir, bout = os.path.join(DOCS, 'briefings'), os.path.join(OUT, 'briefings')
         os.makedirs(bout, exist_ok=True)
         for name in sorted(f for f in os.listdir(bdir) if f.endswith('.md')):
             md = open(os.path.join(bdir, name), encoding='utf-8').read()
             title = re.match(r'# ([^\n]+)', md).group(1)
+            head, sep, tail = md.partition('\n## Appendix: User Guide\n')
+            if not sep: sys.exit(f'{name}: no "## Appendix: User Guide" section')
+            tail = re.sub(r'(?m)^[^\n]*\]\(\.\./USER_GUIDE\.md\)[^\n]*\n?', '', tail).strip()
+            md = head + '\n\n' + pagebreak + '## Appendix: User Guide\n\n' + tail + '\n\n' + guide
             md = re.sub(r'\]\(([^)#]+)\.md', r'](\1.docx', prepare(md))
             src = os.path.join(tmp, 'briefing-' + name)
             open(src, 'w', encoding='utf-8').write(md)
             out = os.path.join(bout, name[:-3] + '.docx')
-            subprocess.check_call(['pandoc', src, '-o', out, '--reference-doc', ref,
-                                   '-f', 'markdown+gfm_auto_identifiers+pipe_tables+raw_html-implicit_figures-tex_math_dollars-subscript-superscript',
+            subprocess.check_call(['pandoc', src, '-o', out, '--reference-doc', ref, '--resource-path', DOCS,
+                                   '-f', 'markdown+gfm_auto_identifiers+pipe_tables+raw_html+raw_attribute-implicit_figures-tex_math_dollars-subscript-superscript',
                                    '--metadata', 'title=' + title])
             finalise(out)
-            print(f'briefings/{name[:-3]}.docx')
+            n, missing = check_links(out)
+            print(f'briefings/{name[:-3]}.docx  internal links: {n}  unresolved: {len(missing)} {missing[:10]}')
+            ok &= not missing
     sys.exit(0 if ok else 1)
 
 if __name__ == '__main__':

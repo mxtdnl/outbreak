@@ -17,3 +17,9 @@ Your score is the **Satisfaction Index**, from 0 to 100: how the public feels ab
 ## What success looks like
 
 A public that feels it was treated fairly, kept informed and supported, and that still trusts its government when the twelve weeks are over.
+
+## Appendix: User Guide
+
+The User Guide is written for the person at the controls, which in Classroom mode is the Government team: where it says "you", read "the Government". Your team does not enter decisions, but the guide explains what the Government can decide, what each choice costs, and how the scores that judge it are worked out.
+
+Read the [User Guide](../USER_GUIDE.md). In the Word version of this briefing, the full guide follows here.

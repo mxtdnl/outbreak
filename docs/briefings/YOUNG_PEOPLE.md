@@ -17,3 +17,9 @@ Your score is **Education & Freedom**: how lightly the government's restrictions
 ## What success looks like
 
 A generation whose education and freedoms were taken seriously, and whose sacrifices, where they were asked to make them, were proportionate and brief.
+
+## Appendix: User Guide
+
+The User Guide is written for the person at the controls, which in Classroom mode is the Government team: where it says "you", read "the Government". Your team does not enter decisions, but the guide explains what the Government can decide, what each choice costs, and how the scores that judge it are worked out.
+
+Read the [User Guide](../USER_GUIDE.md). In the Word version of this briefing, the full guide follows here.

@@ -21,3 +21,9 @@ The scorecard also reports whether your government was **"captured"**, meaning t
 ## What success looks like
 
 A government that every group can accept: one that listened, explained its choices, and left no part of the city abandoned, even where it could not give anyone everything they asked for.
+
+## Appendix: User Guide
+
+The User Guide explains every control your team uses, what each choice costs, and how the results and scores are shown.
+
+Read the [User Guide](../USER_GUIDE.md). In the Word version of this briefing, the full guide follows here.
