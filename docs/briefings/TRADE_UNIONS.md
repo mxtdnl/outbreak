@@ -184,7 +184,7 @@ Finding infected people quickly and tracing their contacts (the people they have
 Available from **week 4** (week 5 in Fast & Deadly). Each level vaccinates more people each week. [Vaccinated](#g-vaccinated) people become **[immune](#g-immune)**, meaning protected against catching it.
 > [Immunity](#g-immune) **wears off over time** ("[waning immunity](#g-waning-immunity)"). In this game, vaccine [immunity](#g-immune) wears off more slowly than [immunity](#g-immune) from having had the disease. In Slow Burn both wear off quickly.
 
-Below the slider, choose the [vaccination priority](#g-vaccination-priority), which group is vaccinated first:
+Below the slider, choose the [vaccination priority](#g-vaccination-priority), which group is [vaccinated](#g-vaccinated) first:
 - **Elderly first:** the vulnerable group first.
 - **Workers first:** the general group first.
 - **Balanced:** both groups at once.
@@ -276,20 +276,20 @@ Support absorbs part of the economic damage caused by your restrictions; Full ab
 ### 8. Reading the numbers and charts
 
 #### How the disease spreads: the SEIR model
-The simulation uses an **[SEIR model](#g-seir)**, a standard way for [epidemiologists](#g-epidemiologist) to describe an outbreak. It sorts everyone into [compartments](#g-compartment), or groups, according to where they are in the course of the disease, and tracks how many people move between them each day:
+The simulation uses an **[SEIR model](#g-seir-model)**, a standard way for [epidemiologists](#g-epidemiologist) to describe an outbreak. It sorts everyone into [compartments](#g-compartment), or groups, according to where they are in the course of the disease, and tracks how many people move between them each day:
 
 - **S, [Susceptible](#g-susceptible):** has not caught the [pathogen](#g-pathogen) (the germ that causes the disease) and could catch it.
 - **E, [Exposed](#g-exposed):** has caught it but cannot yet pass it on.
-- **I, [Infectious](#g-infectious):** can pass it on to susceptible people.
-- **R, [Recovered](#g-recovered):** has had the disease and is no longer infectious. In textbook models R often also includes the dead ("Removed"); this game counts deaths separately.
+- **I, [Infectious](#g-infectious):** can pass it on to [susceptible](#g-susceptible) people.
+- **R, [Recovered](#g-recovered):** has had the disease and is no longer [infectious](#g-infectious). In textbook models R often also includes the dead ("Removed"); this game counts deaths separately.
 
-People move S → E → I → R. Policies that reduce contact slow the move from S to E. This game adds two features: a separate **[Vaccinated](#g-vaccinated)** compartment for people made [immune](#g-immune) by vaccine, and [waning immunity](#g-waning-immunity), which moves people from Recovered and Vaccinated back to Susceptible over time. It also runs the model separately for the general and vulnerable groups.
+People move S → E → I → R. Policies that reduce contact slow the move from S to E. This game adds two features: a separate **[Vaccinated](#g-vaccinated)** [compartment](#g-compartment) for people made [immune](#g-immune) by vaccine, and [waning immunity](#g-waning-immunity), which moves people from [Recovered](#g-recovered) and [Vaccinated](#g-vaccinated) back to [Susceptible](#g-susceptible) over time. It also runs the model separately for the general and vulnerable groups.
 
 #### Latent period
-The **[latent period](#g-latent-period)** is the time between catching the disease and becoming able to pass it on: the time a person spends in the Exposed compartment. It is not the same as the **[incubation period](#g-incubation-period)**, the time between catching the disease and showing symptoms. In many real diseases the latent period is shorter than the incubation period, so people can spread the disease before they feel ill. This game does not model symptoms; it tracks only when people become infectious. The time a person then stays able to pass it on is the **[infectious period](#g-infectious-period)**.
+The **[latent period](#g-latent-period)** is the time between catching the disease and becoming able to pass it on: the time a person spends in the [Exposed](#g-exposed) [compartment](#g-compartment). It is not the same as the **[incubation period](#g-incubation-period)**, the time between catching the disease and showing symptoms. In many real diseases the [latent period](#g-latent-period) is shorter than the [incubation period](#g-incubation-period), so people can spread the disease before they feel ill. This game does not model symptoms; it tracks only when people become [infectious](#g-infectious). The time a person then stays able to pass it on is the **[infectious period](#g-infectious-period)**.
 
 #### Herd immunity
-**[Herd immunity](#g-herd-immunity)** is when enough people are [immune](#g-immune), through infection or vaccination, that an infected person meets too few [susceptible](#g-susceptible) people to pass the disease to more than one other on average. [Rₑ](#g-re) then falls below 1 and the outbreak shrinks, even without restrictions. The more contagious the disease (the higher its [R₀](#g-r0)), the larger the share of people who must be immune. Because immunity wears off, herd immunity is not permanent: as immune people become susceptible again, Rₑ can rise above 1 once more.
+**[Herd immunity](#g-herd-immunity)** is when enough people are [immune](#g-immune), through infection or vaccination, that an infected person meets too few [susceptible](#g-susceptible) people to pass the disease to more than one other on average. [Rₑ](#g-re) then falls below 1 and the outbreak shrinks, even without restrictions. The more contagious the disease (the higher its [R₀](#g-r0)), the larger the share of people who must be [immune](#g-immune). Because [immunity](#g-immune) wears off, [herd immunity](#g-herd-immunity) is not permanent: as [immune](#g-immune) people become [susceptible](#g-susceptible) again, [Rₑ](#g-re) can rise above 1 once more.
 
 #### The seven numbers along the top
 Everyone in the city is in one of these groups:
@@ -519,7 +519,7 @@ You can **copy**, **download** (as a spreadsheet file or a data file) or **print
 | <a id="g-satisfaction"></a>**Satisfaction (Public Satisfaction)** | A score from 0 to 100 for how happy the public is with your handling of the crisis |
 | <a id="g-scenario"></a>**Scenario** | Which disease, with which characteristics, you are facing |
 | <a id="g-seed"></a>**Seed** | A word that fixes which planned events happen in which weeks |
-| <a id="g-seir"></a>**SEIR model** | A model that sorts people into Susceptible, Exposed, Infectious and Recovered [compartments](#g-compartment) and tracks how they move between them |
+| <a id="g-seir-model"></a>**SEIR model** | A model that sorts people into [Susceptible](#g-susceptible), [Exposed](#g-exposed), [Infectious](#g-infectious) and [Recovered](#g-recovered) [compartments](#g-compartment) and tracks how they move between them |
 | <a id="g-shielding"></a>**Shielding** | Protecting vulnerable people specifically, instead of the whole city |
 | <a id="g-super-spreader"></a>**Super-spreader** | One event or place that infects an unusually large number of people |
 | <a id="g-surge-capacity"></a>**Surge capacity** | Temporary extra hospital beds, for one week only |
