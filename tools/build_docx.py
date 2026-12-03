@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build Word (.docx) versions of the three guides in docs/ into docs/docx/,
 and of the lobby briefings in docs/briefings/ into docs/docx/briefings/,
-with the full User Guide appended to each briefing.
+each with the User Guide appendix that tools/append_guide.py writes.
 
 Usage:  python3 tools/build_docx.py
 Needs:  pandoc (2.x or 3.x) and Pillow.
@@ -19,6 +19,8 @@ DOCS  = os.path.join(ROOT, 'docs')
 OUT   = os.path.join(DOCS, 'docx')
 GUIDES = ['USER_GUIDE', 'FACILITATOR_GUIDE', 'TECHNICAL_GUIDE']
 MAX_W_IN = 6.3          # usable width on A4 with 1in margins (~6.27in)
+SECT_PR = ('<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" '
+           'w:left="1440" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr>')   # A4, 1in margins
 PX_PER_IN = 192         # screenshots are captured at 2x device pixels (96 dpi x 2)
 
 def reference_docx(tmp):
@@ -60,7 +62,7 @@ def prepare(md):
     md = re.sub(r'(?m)^((?![ \t]*([-*]|\d+\.) )(?!\|)(?!>)\S[^\n]*)\n([ \t]*(?:[-*]|\d+\.) )', r'\1\n\n\3', md)
     md = re.sub(r'<a id="([^"]+)"></a>', r'[]{#\1}', md)                       # glossary anchors -> bookmarks
     md = re.sub(r'\]\((USER_GUIDE|FACILITATOR_GUIDE|TECHNICAL_GUIDE)\.md', r'](\1.docx', md)   # cross-guide links
-    md = re.sub(r'!\[([^\]]*)\]\((images/[^)]+)\)', lambda m: f'![{m.group(1)}]({m.group(2)}){{width={image_width(m.group(2))}}}', md)
+    md = re.sub(r'!\[([^\]]*)\]\((?:\.\./)?(images/[^)]+)\)', lambda m: f'![{m.group(1)}]({m.group(2)}){{width={image_width(m.group(2))}}}', md)
     return md
 
 def finalise(path):
@@ -78,6 +80,12 @@ def finalise(path):
                     if f'Extension="{ext}"' not in ct:
                         ct = ct.replace('<Default ', f'<Default Extension="{ext}" ContentType="{mime}" /><Default ', 1)
                 data = ct.encode('utf-8')
+            elif info.filename == 'word/document.xml':
+                # Pandoc writes an empty final sectPr, so the reference doc's A4 page and margins are lost.
+                x = data.decode('utf-8')
+                x = re.sub(r'<w:sectPr\s*/>', SECT_PR, x)
+                if SECT_PR not in x: sys.exit(f'{path}: no empty sectPr to replace')
+                data = x.encode('utf-8')
             z.writestr(info, data)
 
 def check_links(path):
@@ -107,22 +115,14 @@ def main():
             print(f'{g}.docx  internal links: {n}  unresolved: {len(missing)} {missing[:10]}')
             ok &= not missing
         # Lobby briefings: title from the first heading; .md links become .docx links.
-        # Each briefing ends with an "Appendix: User Guide" section whose link line is
-        # replaced by the full User Guide, one heading level down, after a page break.
-        guide = open(os.path.join(DOCS, 'USER_GUIDE.md'), encoding='utf-8').read()
-        guide = re.sub(r'\A# [^\n]*\n+', '', guide)
-        guide = re.sub(r'(?m)^(#{2,5}) ', r'#\1 ', guide)
-        guide = re.sub(r'\]\((FACILITATOR_GUIDE|TECHNICAL_GUIDE)\.md', r'](../\1.md', guide)
+        # The User Guide appendix (written by tools/append_guide.py) starts on a new page.
         pagebreak = '```{=openxml}\n<w:p><w:r><w:br w:type="page"/></w:r></w:p>\n```\n\n'
         bdir, bout = os.path.join(DOCS, 'briefings'), os.path.join(OUT, 'briefings')
         os.makedirs(bout, exist_ok=True)
         for name in sorted(f for f in os.listdir(bdir) if f.endswith('.md')):
             md = open(os.path.join(bdir, name), encoding='utf-8').read()
             title = re.match(r'# ([^\n]+)', md).group(1)
-            head, sep, tail = md.partition('\n## Appendix: User Guide\n')
-            if not sep: sys.exit(f'{name}: no "## Appendix: User Guide" section')
-            tail = re.sub(r'(?m)^[^\n]*\]\(\.\./USER_GUIDE\.md\)[^\n]*\n?', '', tail).strip()
-            md = head + '\n\n' + pagebreak + '## Appendix: User Guide\n\n' + tail + '\n\n' + guide
+            md = md.replace('\n## Appendix: User Guide\n', '\n' + pagebreak + '## Appendix: User Guide\n', 1)
             md = re.sub(r'\]\(([^)#]+)\.md', r'](\1.docx', prepare(md))
             src = os.path.join(tmp, 'briefing-' + name)
             open(src, 'w', encoding='utf-8').write(md)
